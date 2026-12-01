@@ -47,7 +47,8 @@ def normalize(src, dst):
         return
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
           f"fps={FPS},format=yuv420p,setsar=1")
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", vf,
+    # iPhone : plusieurs pistes audio/données -> on garde la 1re vidéo et la 1re piste audio
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-map", "0:v:0", "-map", "0:a:0?", "-vf", vf,
          "-c:v", "libx264", "-preset", "fast", "-crf", "17",
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
          "-movflags", "+faststart", str(dst)])
