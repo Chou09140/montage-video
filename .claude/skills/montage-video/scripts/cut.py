@@ -214,6 +214,25 @@ def apply_corrections(work, words):
                 w["w"] = new
         if w["w"] in rep:
             w["w"] = rep[w["w"]]
+    # phrases réécrites dans l'éditeur : on retrouve la suite de mots par son texte
+    for ph in c.get("phrases", []):
+        target = ph["avant"].split()
+        n = len(target)
+        for i in range(len(words) - n + 1):
+            if [w["w"] for w in words[i:i + n]] == target:
+                new_toks = ph["apres"].split()
+                if not new_toks:
+                    del words[i:i + n]
+                    break
+                s0, e0 = words[i]["s"], words[i + n - 1]["e"]
+                tot = sum(len(t) + 1 for t in new_toks)
+                acc, rep = 0, []
+                for t in new_toks:
+                    a = s0 + (e0 - s0) * acc / tot
+                    acc += len(t) + 1
+                    rep.append({"w": t, "s": round(a, 3), "e": round(s0 + (e0 - s0) * acc / tot, 3), "clip": words[i].get("clip")})
+                words[i:i + n] = rep
+                break
     for ins in c.get("inserer", []):
         for i, w in enumerate(words):
             nxt = words[i + 1]["w"] if i + 1 < len(words) else ""
