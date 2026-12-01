@@ -9,11 +9,15 @@
 - Polices : titres Archivo Black · sous-titres Open Sans MAJUSCULES · texte Merriweather · légendes Dancing Script.
 - Sous-titres : phrase par phrase, un peu sous le centre, les mots se dévoilent avec la voix.
 - Intro : simple titre animé sur la première phrase.
-- Lower third : « Maritchu · Coach Instagram ».
+- ~~Lower third « Maritchu · Coach Instagram »~~ → supprimé, voir préférences apprises.
 - Pas de logo, pas de musique. Effets sonores : oui.
 - Appel à l'action : à lui demander à chaque vidéo.
 - 2e référence (01/12/2026) : vidéo « Faut-il être anti Black Friday » — style plus doux : titres gras + sous-ligne manuscrite, sticker « -50% », liste manuscrite, B-roll en incrustation ou plein écran.
 - Référence de style : vidéo « Commente montage… » (mots-clés géants en haut, to-do qui se coche, cartes animées, zooms avec viseur, transitions plein écran, bouton CTA cliqué).
 
 ## Préférences apprises
-_(rien pour l'instant)_
+- 01/12/2026 — **Jamais de lower third** (« Maritchu · Coach… ») : à retirer à chaque vidéo.
+- 01/12/2026 — Sous-titres plus petits, en minuscules, mot prononcé surligné en **bleu** (pas d'orange).
+- 01/12/2026 — Légendes manuscrites en bleu sur fond clair.
+- 01/12/2026 — Couper les blancs plus serré (réglages par défaut : max_pause 0.08, pad_before 0.05, pad_after 0.1).
+- 01/12/2026 — Fournir **à chaque fois** le kit CapCut (sans animations, calque fond vert, effets sonores, .srt).

@@ -67,13 +67,13 @@ Structure :
 ```json
 {
   "sous_titres": true,
-  "lower_third": {"nom": "Maritchu", "titre": "Coach Instagram", "start": 2.8, "end": 6.3},
+  "lower_third": null,
   "events": [ {"type": "titre_intro", "start": 0, "end": 2.4, "surtitre": "...", "titre": "..."}, ... ]
 }
 ```
 Règles de style (dans l'esprit de la vidéo de référence) :
 - **Titre d'intro** sur la 1re phrase (0 s → fin de la 1re phrase, max 3 s) : 1 à 2 mots forts + surtitre.
-- **Lower third** juste après l'intro (≈ 3,5 s), pas en même temps qu'un autre élément en bas.
+- **Pas de lower third** (« Maritchu · Coach Instagram ») : elle n'en veut plus (01/12/2026). Mets toujours `"lower_third": null`, sauf si elle le redemande pour une vidéo précise.
 - Un élément graphique toutes les **4 à 7 secondes** environ — jamais deux éléments dans la zone du haut en même temps ; ≥ 0,3 s entre deux.
 - Chaque élément démarre **sur le mot prononcé** (`s` du mot dans words_cut.json), dure le temps de l'idée (1,5–3 s).
 - **Chiffre cité** (« 3 astuces », « 10 000 abonnés », « 50 % ») → `chiffre` systématiquement.

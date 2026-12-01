@@ -36,7 +36,7 @@ Effets sonores automatiques : whoosh (intro, transitions, flash), pop (mots-clé
 ```json
 {
   "sous_titres": true,
-  "lower_third": {"nom": "Maritchu", "titre": "Coach Instagram", "start": 2.8, "end": 6.3},
+  "lower_third": null,
   "events": [
     {"type": "titre_intro", "start": 0, "end": 2.6, "surtitre": "3 erreurs qui tuent", "titre": "tes Reels"},
     {"type": "chiffre", "start": 7.1, "end": 9.2, "valeur": 3, "legende": "erreurs à éviter"},
