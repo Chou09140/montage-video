@@ -7,7 +7,7 @@ Ce texte sert de base au `brief` de chaque slide envoyée à Canva : recopie le 
 > Slide de carrousel Instagram portrait, style chaleureux, naturel, très HUMAIN, univers montagne / tourisme / outdoor.
 > Textes posés sur des ÉTIQUETTES VERT SAUGE (≈ #5f6f52) aux bords irréguliers façon papier déchiré ou ruban adhésif, légèrement inclinées, texte crème. Second niveau de texte sur étiquette crème / blanc cassé (≈ #f3eee5) avec texte vert foncé.
 > Typographie : serif élégante et fine pour les phrases ; serif italique (effet manuscrit) pour les mots forts ; petites capitales espacées pour les sous-titres. Pas de police grasse type « impact ».
-> Petits éléments dessinés à la main en blanc ou vert : flèche courbe en bas à droite (invite à swiper), traits d'accent « \ | / » près des titres.
+> Petits éléments dessinés à la main en blanc ou vert : flèche courbe en bas à droite (invite à swiper), traits d'accent « \ | / » près des titres, mot-clé entouré ou souligné à la main. Texture papier légèrement grainée plutôt qu'un aplat lisse.
 > Beaucoup d'air, lisible sur téléphone. Fond crème #f3eee5 quand il n'y a pas de photo plein cadre. Aucun logo, aucun texte en dehors de ceux fournis.
 
 ## Types de slides (bloc à ajouter selon la slide)
@@ -34,8 +34,29 @@ Ce texte sert de base au `brief` de chaque slide envoyée à Canva : recopie le 
 - Toujours de vraies photos (elle, ses lieux, ses clients). **Jamais de visage généré par IA** pour la représenter : si aucune photo d'elle ne convient, prends un paysage/lieu ou une slide fond crème, et dis-le-lui.
 - Une photo différente par slide photo ; garde les plus expressives (visage, regard) pour la couverture et l'appel à l'action.
 
-## Exemples de composition qu'elle aime (Instagram)
-Liens donnés le 01/12/2026, pas encore analysés (Instagram n'est pas accessible depuis la session). Quand elle envoie des captures, décris leur composition ici.
+## Compositions inspirées de ses exemples préférés (01/12/2026)
+Captures dans `exemples/` (regarde-les avec Read si tu as un doute). Ce sont des slides d'autres créatrices : on reprend leur **composition**, pas leurs couleurs — toujours en vert sauge / crème / photos humaines.
+
+Ce qu'elle aime dans ces exemples :
+- **Texture de papier** : fond papier kraft / crème légèrement grainé, ou page de carnet lignée, plutôt qu'un aplat lisse.
+- **Bord déchiré** qui sépare un haut « papier » (le texte) et un bas **photo** (≈ 35–45 % de la hauteur) : fleurs, mug, paysage, mains… Ça donne l'humain même sur une slide de contenu.
+- **Deux voix typographiques** : un titre fort (numéroté, souligné) + un corps de texte en **écriture manuscrite type feutre**, aéré, interlettrage large, comme une note écrite à la main.
+- **Annotations à la main** sur le texte : mot-clé **entouré**, mots **soulignés** d'un trait irrégulier, petites **flèches courbes** qui relient deux idées ou pointent vers une image.
+- **Stickers / collage** discrets : un trèfle, une étoile, une épingle à nourrice, un bout de scotch, un polaroïd… 1 à 3 par slide maximum.
+- **Ligne « → Action : »** en gras à la fin d'une slide conseil : ce qu'il faut faire concrètement.
+- **Une seule couleur de texte** par slide (monochrome) : ça fait propre et « fait main ».
+- **Téléphone mockup** à côté d'un texte manuscrit, avec une flèche dessinée qui va du texte vers l'écran (pour montrer un exemple de post, une story, un profil).
+
+Pour les appliquer, ajoute au brief de la slide les éléments voulus, par exemple : « fond papier kraft grainé, bord déchiré horizontal aux 2/3, photo en bas ; corps de texte en écriture manuscrite feutre vert sauge ; mot "réserver" entouré à la main ; petite flèche courbe ; sticker étoile ».
+
+### Types de slides supplémentaires
+**papier-dechire** — haut papier crème/kraft grainé avec titre numéroté souligné (« 2. ALGORITHME » → chez elle en serif vert sauge), corps en manuscrit feutre, ligne « → Action : … » en gras avec un mot entouré ; bord déchiré ; bas = photo (fleurs, nature, mug, lieu) ; 1 sticker posé à cheval sur la déchirure. (cf. `exemples/papier-dechire-fleurs.webp`)
+
+**carnet** — haut = page de carnet lignée beige avec texte manuscrit, mots entourés/soulignés, petites flèches ; une épingle ou un scotch qui « tient » la feuille ; bas = photo prise sur le vif (mains, tasse, bureau). Idéal pour une slide 2 « confidence ». (cf. `exemples/carnet-photo-mug.png`)
+
+**fond-uni-telephone** — fond uni grainé (chez elle : vert sauge foncé ou crème), grand titre avec un mot en italique et un mot souligné à la main, texte manuscrit à gauche, téléphone avec capture d'écran à droite, flèche dessinée du texte vers le téléphone. (cf. `exemples/fond-uni-telephone.webp`)
+
+## Liens Instagram d'origine
 - https://www.instagram.com/p/Dd8npQRiJ4G/
 - https://www.instagram.com/p/DXoXYaCiEtp/
 - https://www.instagram.com/p/DOvVXmyiPCu/

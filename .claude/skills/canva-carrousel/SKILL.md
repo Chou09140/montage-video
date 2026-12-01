@@ -28,7 +28,7 @@ L'**appel à l'action final change à chaque carrousel** : propose-en un adapté
 ## 2. Écrire le carrousel (avant de toucher à Canva)
 Nombre de slides **variable selon le sujet** : autant que d'idées vraiment utiles, en général 5 à 10. Six slides denses valent mieux que dix creuses.
 
-Choisis pour chaque slide un **type** de `STYLE.md` (couverture-reflexion, couverture-chiffre, couverture-question, conseil, liste, coulisses, mockup, erreurs, appel-action). Varie les types : alterne slides photo et slides fond crème pour garder du rythme et de l'humain.
+Choisis pour chaque slide un **type** de `STYLE.md` (couverture-reflexion, couverture-chiffre, couverture-question, conseil, papier-dechire, carnet, fond-uni-telephone, liste, coulisses, mockup, erreurs, appel-action). Varie les types : alterne slides photo plein cadre, slides papier + photo (papier-dechire, carnet) et slides fond crème, pour garder du rythme et de l'humain. Pour les slides de contenu, préfère `papier-dechire` ou `carnet` (elle aime ces compositions) dès qu'une photo est disponible.
 
 Ton de sa marque (inspiré de ses couvertures) : **voix personnelle, à la 1re personne, conversationnelle**, comme une confidence ou une réflexion à voix haute — « Je me faisais une réflexion… », « Il y a un truc que je ne comprends pas… », « Si j'étais à ta place… », « Je vais peut-être dire un truc qui ne plaît pas… », « On en parle ? ». Tutoiement, phrases courtes, points de suspension bienvenus, chaleureux et un peu complice. Pas de jargon marketing creux, pas d'emojis dans les slides. Pas de chiffres inventés présentés comme des faits.
 
