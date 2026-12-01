@@ -264,7 +264,7 @@ export const Annotation: React.FC<{ texte: string; x?: number; y?: number; flech
             fontFamily: FONTS.script,
             fontWeight: 700,
             fontSize: 62,
-            color: theme === "clair" ? COLORS.rust : COLORS.gold,
+            color: theme === "clair" ? COLORS.teal : COLORS.gold,
             whiteSpace: "nowrap",
             clipPath: `inset(0 ${100 - reveal}% 0 0)`,
             textShadow: t.shadow,
@@ -278,7 +278,7 @@ export const Annotation: React.FC<{ texte: string; x?: number; y?: number; flech
             <path
               d={arrowPath}
               fill="none"
-              stroke={theme === "clair" ? COLORS.rust : COLORS.gold}
+              stroke={theme === "clair" ? COLORS.teal : COLORS.gold}
               strokeWidth={6}
               strokeLinecap="round"
               strokeLinejoin="round"

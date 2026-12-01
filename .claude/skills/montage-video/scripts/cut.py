@@ -12,7 +12,9 @@
 - Écrit montage_travail/words_cut.json (mots re-minutés sur le montage)
   et montage_travail/cuts.json (ce qui a été coupé, pour le résumé).
 """
-import json, math, subprocess, sys
+import json, math, re, subprocess, sys
+
+FILLERS = {"euh", "heu", "euhh", "euuh", "hum", "hmm", "mmh", "mh", "hein", "bah", "beh", "ben"}
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -111,9 +113,17 @@ def compute(edl, files):
             if not c.get("keep", True):
                 reason = c.get("reason") or "phrase retirée"
             elif j in drops:
-                reason = "hésitation"
+                bare = re.sub(r"[^\wà-ÿ]", "", w["w"].lower())
+                reason = "hésitation" if bare in FILLERS else "faux départ / reprise"
+            # Whisper "étire" parfois un mot sur une hésitation non transcrite ("au……… niveau") :
+            # on limite la durée d'un mot à une durée plausible pour sa longueur.
+            letters = len([ch for ch in w["w"] if ch.isalpha()])
+            cap = st.get("max_word_base", 0.25) + st.get("max_word_per_letter", 0.08) * letters
+            w2 = dict(w)
+            if w2["e"] - w2["s"] > cap:
+                w2["e"] = round(w2["s"] + cap, 3)
             by_file.setdefault(c["file"], []).append(
-                dict(w, keep=keep, reason=reason, clip=c["id"]))
+                dict(w2, keep=keep, reason=reason, clip=c["id"]))
 
     intervals = []  # (file, a, b, [words])
     for f in sorted(by_file):
@@ -186,6 +196,38 @@ def removed_ranges(intervals, by_file, files):
     return res
 
 
+def apply_corrections(work, words):
+    """Corrections de transcription conservées d'un découpage à l'autre (montage_travail/corrections.json) :
+    {"remplacer": {"démocler": "des mots-clés"},
+     "selon_suivant": [["des", "offres,", "tes"]],          # remplace "des" par "tes" quand le mot suivant est "offres,"
+     "inserer": [{"avant": "aussi", "apres_mot": "qu'il", "mots": ["les", "choses"], "duree": 0.5}]}"""
+    p = work / "corrections.json"
+    if not p.exists():
+        return words
+    c = json.loads(p.read_text())
+    rep = c.get("remplacer", {})
+    ctx = c.get("selon_suivant", [])
+    for i, w in enumerate(words):
+        nxt = words[i + 1]["w"] if i + 1 < len(words) else ""
+        for old, follow, new in ctx:
+            if w["w"] == old and nxt == follow:
+                w["w"] = new
+        if w["w"] in rep:
+            w["w"] = rep[w["w"]]
+    for ins in c.get("inserer", []):
+        for i, w in enumerate(words):
+            nxt = words[i + 1]["w"] if i + 1 < len(words) else ""
+            if w["w"] == ins["avant"] and (not ins.get("apres_mot") or nxt == ins["apres_mot"]):
+                d = ins.get("duree", 0.5)
+                n = len(ins["mots"])
+                new = [{"w": m, "s": round(w["s"] - d + k * d / n, 3), "e": round(w["s"] - d + (k + 1) * d / n - 0.02, 3),
+                        "clip": w.get("clip")} for k, m in enumerate(ins["mots"])]
+                words[i:i] = new
+                break
+    print(f"Corrections de transcription appliquées ({p.name})")
+    return words
+
+
 def main():
     global WORK
     folder = Path(sys.argv[1]).expanduser().resolve()
@@ -230,6 +272,7 @@ def main():
             s = iv["out"] + max(0.0, w["s"] - iv["a"])
             e = iv["out"] + min(iv["b"] - iv["a"], w["e"] - iv["a"])
             words.append({"w": w["w"], "s": round(s, 3), "e": round(max(e, s + 0.05), 3), "clip": w["clip"]})
+    words = apply_corrections(work, words)
     total = intervals[-1]["out"] + intervals[-1]["b"] - intervals[-1]["a"]
     (work / "words_cut.json").write_text(json.dumps({"duration": round(total, 3), "fps": FPS, "words": words},
                                                     ensure_ascii=False, indent=1))

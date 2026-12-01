@@ -49,8 +49,15 @@ $PY $SKILL/scripts/cut.py "<dossier>"
 → `montage_travail/cut.mp4` + `timeline.txt` (texte du montage avec minutages **de la vidéo coupée**).
 
 ## 3 bis. Corriger les fautes de transcription (sous-titres)
-Relis `timeline.txt` : Whisper fait des erreurs (mots mal entendus, accords, noms propres comme « Canva », « CapCut », « Reels »).
-Corrige directement le champ `"w"` des mots concernés dans `montage_travail/words_cut.json` **sans toucher aux minutages** (petit script Python). Si un mot mal entendu doit devenir deux mots, garde-le en un seul `"w"` avec un espace. Ne réécris pas son style oral : corrige seulement ce qui est faux.
+Relis `timeline.txt` : Whisper fait des erreurs (mots mal entendus, « des »/« tes », noms propres comme « Canva », « stories », « mots-clés »).
+Ne modifie **jamais** `words_cut.json` à la main (il est réécrit à chaque découpe). Écris plutôt `montage_travail/corrections.json`, appliqué automatiquement par cut.py :
+```json
+{"remplacer": {"démocler": "des mots-clés", "l'historie": "les stories"},
+ "selon_suivant": [["des", "offres,", "tes"]],
+ "inserer": [{"avant": "aussi", "apres_mot": "qu'il", "mots": ["les", "choses"], "duree": 0.5}]}
+```
+puis relance `cut.py`. En cas de doute sur un passage, réécoute-le : re-transcris `cut.mp4` (fonctions `load_model` / `load_audio` de prepare.py) et compare — cela révèle aussi les répétitions que Whisper a sautées (ex. « les choses… les choses »).
+Ne réécris pas son style oral : corrige seulement ce qui est faux.
 
 ## 4. Écrire le plan d'animations `montage_travail/motion.json`
 Lis `timeline.txt` et `words_cut.json` (minutage exact de chaque mot). Tous les temps sont en **secondes dans la vidéo coupée**.

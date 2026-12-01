@@ -108,7 +108,7 @@ export const SectionTitle: React.FC<{
                   fontFamily: FONTS.script,
                   fontWeight: 700,
                   fontSize: 54,
-                  color: theme === "clair" ? COLORS.rust : COLORS.white,
+                  color: theme === "clair" ? COLORS.teal : COLORS.white,
                   textShadow: theme === "clair" ? "none" : "0 3px 12px rgba(0,0,0,0.6)",
                   letterSpacing: "0.02em",
                 }}

@@ -114,7 +114,7 @@ export const Montage: React.FC<MontageProps> = ({ mode, video, theme, words, mot
   const z = zoomAt(t, zooms);
   // pas de sous-titres pendant les transitions plein écran et l'appel à l'action
   const hidden: [number, number][] = events
-    .filter((e) => e.type === "transition" || e.type === "cta" || e.sous_titres === false)
+    .filter((e) => e.sous_titres === false || ((e.type === "transition" || e.type === "cta") && e.sous_titres !== true))
     .map((e) => [e.start, endOf(e)]);
 
   return (

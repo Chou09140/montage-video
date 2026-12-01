@@ -156,7 +156,7 @@ def describe(ev):
     if t == "pastilles": return ", ".join(ev.get("mots", []))
     if t == "legende": return ev.get("texte", "")
     if t == "zoom": return f"{ev.get('style', 'doux')} ×{ev.get('force', '')}".rstrip("×")
-    if t == "titre_section": return f"« {ev.get('titre', '')} » {ev.get('sous_titre', '')}".strip()
+    if t == "titre_section": return f"« {ev.get('titre', '').replace(chr(10), ' ')} » {ev.get('sous_titre', '')}".strip()
     if t == "liste_manuscrite": return ", ".join(i["texte"] for i in ev.get("items", []))
     if t == "sticker": return ev.get("texte", "")
     if t == "image": return f"{ev.get('fichier')} ({ev.get('mode', 'plein')})"
