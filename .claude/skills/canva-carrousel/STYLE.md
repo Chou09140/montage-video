@@ -33,3 +33,9 @@ Ce texte sert de base au `brief` de chaque slide envoyée à Canva : recopie le 
 ## Photos
 - Toujours de vraies photos (elle, ses lieux, ses clients). **Jamais de visage généré par IA** pour la représenter : si aucune photo d'elle ne convient, prends un paysage/lieu ou une slide fond crème, et dis-le-lui.
 - Une photo différente par slide photo ; garde les plus expressives (visage, regard) pour la couverture et l'appel à l'action.
+
+## Exemples de composition qu'elle aime (Instagram)
+Liens donnés le 01/12/2026, pas encore analysés (Instagram n'est pas accessible depuis la session). Quand elle envoie des captures, décris leur composition ici.
+- https://www.instagram.com/p/Dd8npQRiJ4G/
+- https://www.instagram.com/p/DXoXYaCiEtp/
+- https://www.instagram.com/p/DOvVXmyiPCu/
