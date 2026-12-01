@@ -20,7 +20,7 @@
 - 01/12/2026 — Sous-titres plus petits, en minuscules, mot prononcé surligné en **bleu** (pas d'orange).
 - 01/12/2026 — Légendes manuscrites en bleu sur fond clair.
 - 01/12/2026 — **Sous-titres plus bas** (LAYOUT.subtitleY = 1400 dans brand.ts) ; le bouton d'appel à l'action est remonté au-dessus (ctaY = 880).
-- 01/12/2026 — Retouches : elle utilise le **Studio montage** (https://claude.ai/artifact/E2v7mJLCgRpoFUQJsW7S7v) — y mettre chaque nouvelle vidéo (voir SKILL.md §7 bis).
+- 01/12/2026 — Pas de Studio montage (éditeur en ligne) : elle ne l'aime pas. Les retouches se demandent dans la conversation.
 - 01/12/2026 — Couper les blancs plus serré (réglages par défaut : max_pause 0.08, pad_before 0.05, pad_after 0.1).
 - 01/12/2026 — Fournir **à chaque fois** le kit CapCut, **dans un seul dossier compressé** (`_kit_capcut.zip`) + la vidéo finale.
 - 01/12/2026 — Elle travaille CapCut sur **ordinateur (Mac)**. Rappeler de ne pas double-cliquer sur le .srt.
