@@ -17,7 +17,7 @@ Zones de l'écran : **haut** (titres, mots-clés, chiffres, to-do, cartes, étiq
 | `zoom` | zoom sur le visage | `style` : `doux` (progressif), `punch` (immédiat), `viseur` (zoom + cadre caméra REC) ; `force` (1.08–1.3) | 1,5–4 s |
 | `transition` | écran plein aux couleurs de la marque entre 2 parties | `surtitre`, `mot`, `numero` (ex. « 02 ») | 1,0–1,4 s |
 | `flash` | balayage de bandes colorées | — | 0,4–0,6 s |
-| `cta` | bouton + curseur qui clique + flèche + phrase | `bouton`, `texte`, `icone` (lien/fleche/coeur/message/plus/cloche), `fleche` (true/false) | 3–5 s (jusqu'à la fin) |
+| `cta` | bouton + curseur qui clique + flèche + phrase | `bouton`, `texte`, `icone` (lien/fleche/coeur/message/plus/cloche/enregistrer/partage/aucune) — le texte change à chaque vidéo, demandé à Maritchu, `fleche` (true/false) | 3–5 s (jusqu'à la fin) |
 | `titre_section` | style « doux » (2e vidéo de référence) : titre gras + sous-ligne manuscrite qui s'écrit, sticker facultatif | `titre` (`\n` pour aller à la ligne), `sous_titre`, `sticker` (ex. « -50% »), `align` (centre/gauche), `y` | 2,5–4 s |
 | `liste_manuscrite` | liste « – texte » écrite à la main au fil de la voix | `titre`, `items`: [{`texte`, `at`}], `y` | toute l'énumération + 1 s |
 | `sticker` | pastille ronde inclinée qui « pop » | `texte`, `x`, `y` (0–1), `taille` (px, défaut 150), `couleur` (orange/teal/navy/gold/rust ou #hex) | 1,5–2,5 s |
@@ -45,7 +45,7 @@ Effets sonores automatiques : whoosh (intro, transitions, flash), pop (mots-clé
     {"type": "mot_cle", "start": 14.2, "end": 15.8, "surtitre": "pas de", "mot": "accroche", "style": "orange"},
     {"type": "todo", "start": 30.0, "end": 36.5, "titre": "Ta checklist", "items": [
       {"texte": "Une accroche en 2 s", "at": 30.4}, {"texte": "Des sous-titres", "at": 32.1}, {"texte": "Un appel à l'action", "at": 34.0}]},
-    {"type": "cta", "start": 52.3, "end": 56.0, "bouton": "Ma méthode", "texte": "Toutes les infos en description"}
+    {"type": "cta", "start": 52.3, "end": 56.0, "bouton": "Commente GUIDE", "icone": "message", "texte": "et je t'envoie le guide en DM"}
   ]
 }
 ```

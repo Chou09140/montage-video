@@ -290,7 +290,7 @@ export const CTA: React.FC<{ bouton: string; texte?: string; icone?: string; dur
   const arrow = interpolate(frame, [clickAt + 6, clickAt + 22], [1, 0], { ...clamp, easing: easeOut });
   const txt = interpolate(frame, [clickAt + 14, clickAt + 26], [0, 1], clamp);
   const out = exit(frame, dur, 8);
-  const icons: Record<string, string> = { lien: "🔗", fleche: "➜", coeur: "♥", message: "💬", plus: "＋", cloche: "🔔" };
+  const icons: Record<string, string> = { lien: "🔗", fleche: "➜", coeur: "♥", message: "💬", plus: "＋", cloche: "🔔", enregistrer: "🔖", partage: "➤", aucune: "" };
   return (
     <AbsoluteFill style={{ alignItems: "center", top: LAYOUT.ctaY, opacity: out }}>
       <div style={{ position: "relative", transform: `scale(${pop * press})` }}>

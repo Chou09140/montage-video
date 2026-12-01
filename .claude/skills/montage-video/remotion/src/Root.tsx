@@ -22,7 +22,7 @@ const demo: MontageProps = {
       { type: "mot_cle", start: 7, end: 9, surtitre: "c'est juste", mot: "GÉNIAL", style: "or" },
       { type: "chiffre", start: 9.5, end: 12, valeur: 10000, suffixe: "", legende: "abonnés en 3 mois" },
       { type: "transition", start: 12.5, end: 13.8, surtitre: "étape", mot: "2", numero: "02" },
-      { type: "cta", start: 15, end: 19, bouton: "Ma méthode", texte: "Toutes les infos en description" },
+      { type: "cta", start: 15, end: 19, bouton: "Commente GUIDE", icone: "message", texte: "et je t'envoie le guide en DM" },
     ],
   },
 };

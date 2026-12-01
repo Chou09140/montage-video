@@ -22,7 +22,16 @@ L'utilisatrice n'est **pas développeuse** : parle-lui simplement, en français,
 - Repère le dossier de rushes (chemin donné, ou demande-le). Les fichiers sont pris **dans l'ordre alphabétique** des noms.
 
 ## 1. Questions à poser AVANT de monter (une seule fois, groupées)
-1. **L'appel à l'action de fin** (obligatoire, change à chaque vidéo) : texte du bouton + petite phrase. Ex. bouton « MA MÉTHODE », phrase « Toutes les infos en description ». Propose 2 idées adaptées au sujet si elle n'en a pas.
+1. **L'appel à l'action de fin** (obligatoire, **différent à chaque vidéo** — ne réutilise JAMAIS celui d'une vidéo précédente, « MA MÉTHODE » n'est pas un réglage par défaut) : demande-lui ce qu'elle veut que les gens fassent, puis le texte. Propose 2 idées adaptées au sujet de la vidéo. Choisis la forme selon le type :
+   | Type | `bouton` (exemple) | `icone` | `texte` (exemple) |
+   |---|---|---|---|
+   | Commenter un mot | « COMMENTE GUIDE » | `message` | « et je t'envoie le guide en DM » |
+   | S'abonner | « S'ABONNER » | `plus` | « pour d'autres conseils Instagram » |
+   | Enregistrer la vidéo | « ENREGISTRE » | `enregistrer` | « pour la retrouver plus tard » |
+   | Partager | « PARTAGE » | `partage` | « à une amie entrepreneuse » |
+   | Lien en bio / description | « LIEN EN BIO » | `lien` | « toutes les infos y sont » |
+   | Autre | ce qu'elle dit | `fleche` ou `aucune` | — |
+   Si elle ne veut pas d'appel à l'action pour une vidéo, n'en mets pas.
 2. (Facultatif) Un titre d'accroche particulier ? Sinon tu le choisis d'après la première phrase.
 Ne pose pas d'autres questions : tout le reste est décidé par ce skill et ses préférences.
 

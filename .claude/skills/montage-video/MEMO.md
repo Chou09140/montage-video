@@ -13,7 +13,7 @@ Rien à installer : le montage se fait sur une machine dans le cloud.
    Tu peux aussi joindre des photos ou vidéos d'illustration en précisant « B-roll ».
 2. Écris simplement :
    > **Monte cette vidéo**
-3. Claude te demande **ton appel à l'action** (ex. bouton « MA MÉTHODE » + « Toutes les infos en description »).
+3. Claude te demande **ton appel à l'action pour cette vidéo** (commenter un mot, s'abonner, enregistrer, lien en bio…) et te propose 2 idées. Il change à chaque vidéo.
 4. Quelques minutes plus tard, tu reçois :
    - **la vidéo finale** prête à publier ;
    - la version **sans animations** et la piste des **effets sonores** (pour CapCut) ;

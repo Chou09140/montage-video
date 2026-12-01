@@ -11,7 +11,7 @@
 - Intro : simple titre animé sur la première phrase.
 - ~~Lower third « Maritchu · Coach Instagram »~~ → supprimé, voir préférences apprises.
 - Pas de logo, pas de musique. Effets sonores : oui.
-- Appel à l'action : à lui demander à chaque vidéo.
+- Appel à l'action : **différent à chaque vidéo**, à lui demander à chaque fois (type + texte). Jamais de bouton par défaut (« MA MÉTHODE » n'était que pour la vidéo test).
 - 2e référence (01/12/2026) : vidéo « Faut-il être anti Black Friday » — style plus doux : titres gras + sous-ligne manuscrite, sticker « -50% », liste manuscrite, B-roll en incrustation ou plein écran.
 - Référence de style : vidéo « Commente montage… » (mots-clés géants en haut, to-do qui se coche, cartes animées, zooms avec viseur, transitions plein écran, bouton CTA cliqué).
 
