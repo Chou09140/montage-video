@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLORS, FONTS, LAYOUT } from "../brand";
+import { COLORS, FONTS, LAYOUT, SUBTITLES } from "../brand";
 import { clamp } from "./anim";
 import { Word } from "../types";
 
@@ -8,7 +8,7 @@ import { Word } from "../types";
  * SOUS-TITRES — phrase par phrase, Open Sans en MAJUSCULES, un peu sous le centre.
  * Les mots se dévoilent au rythme de la voix ; le mot en cours est surligné en or.
  */
-const MAX_CHARS = 26; // caractères max par groupe (≈ 2 lignes)
+const MAX_CHARS = 32; // caractères max par groupe (≈ 2 lignes)
 const MAX_WORDS = 6;
 
 type Group = { words: Word[]; s: number; e: number };
@@ -56,7 +56,7 @@ export const Subtitles: React.FC<{ words: Word[]; hidden: [number, number][] }> 
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          columnGap: 24,
+          columnGap: 18,
           rowGap: 2,
           transform: `scale(${0.94 + 0.06 * gIn})`,
         }}
@@ -70,16 +70,21 @@ export const Subtitles: React.FC<{ words: Word[]; hidden: [number, number][] }> 
               style={{
                 fontFamily: FONTS.subs,
                 fontWeight: 800,
-                fontSize: 64,
-                lineHeight: 1.12,
-                textTransform: "uppercase",
-                color: active ? COLORS.gold : COLORS.white,
+                fontSize: SUBTITLES.fontSize,
+                lineHeight: 1.25,
+                textTransform: SUBTITLES.uppercase ? "uppercase" : "none",
+                color: active ? SUBTITLES.highlightText : SUBTITLES.textColor,
+                background: active ? SUBTITLES.highlightBg : "transparent",
+                borderRadius: 12,
+                padding: "0 10px",
+                margin: "0 -10px",
                 opacity: p,
-                transform: `translateY(${(1 - p) * 14}px) scale(${active ? 1.06 : 1})`,
+                transform: `translateY(${(1 - p) * 10}px) scale(${active ? 1.04 : 1})`,
                 display: "inline-block",
-                WebkitTextStroke: `7px ${COLORS.ink}`,
+                WebkitTextStroke: active ? "0px transparent" : `5px ${COLORS.ink}`,
                 paintOrder: "stroke fill",
-                textShadow: "0 6px 18px rgba(0,0,0,0.45)",
+                textShadow: active ? "none" : "0 4px 14px rgba(0,0,0,0.45)",
+                boxShadow: active ? "0 6px 16px rgba(0,0,0,0.3)" : "none",
               }}
             >
               {clean(w.w)}

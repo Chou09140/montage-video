@@ -38,3 +38,12 @@ export const LAYOUT = {
 };
 
 export const SFX_VOLUME = 0.32;
+
+// Sous-titres (préférence du 01/12/2026 : plus petits, minuscules, mot en cours surligné en bleu)
+export const SUBTITLES = {
+  fontSize: 46, // taille du texte (avant : 64)
+  uppercase: false, // true = MAJUSCULES
+  textColor: COLORS.white,
+  highlightBg: COLORS.teal, // fond du mot prononcé (bleu canard)
+  highlightText: COLORS.white,
+};
