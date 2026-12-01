@@ -11,7 +11,7 @@ L'utilisatrice n'est **pas développeuse** : parle-lui simplement, en français,
 `SKILL` = le dossier qui contient ce fichier (`~/.claude/skills/montage-video` ou `<dépôt>/.claude/skills/montage-video`) — `PY=$SKILL/.venv/bin/python`
 
 ### Où arrivent les rushes ?
-- **Session cloud (claude.ai/code, cas habituel de Maritchu)** : elle envoie les vidéos en pièces jointes ; elles sont dans `/root/.claude/uploads/<session>/` (le chemin apparaît dans son message avec `@`). Copie-les dans un dossier de travail `~/montages/<nom-court>/` en les renommant `01.mp4`, `02.mp4`… **dans l'ordre où elle les a envoyées** (ignore les doublons identiques : compare avec `md5sum`). Les images/vidéos d'illustration qu'elle désigne comme B-roll vont dans `~/montages/<nom-court>/broll/`.
+- **Session cloud (claude.ai/code, cas habituel de Maritchu)** : vidéos lourdes → elle envoie un **lien Dropbox** : télécharge-le avec `curl -L` en remplaçant `www.dropbox.com` par `dl.dropboxusercontent.com` et `dl=0` par `dl=1` (l'autre adresse de redirection est bloquée). Sinon elle les envoie en pièces jointes ; elles sont dans `/root/.claude/uploads/<session>/` (le chemin apparaît dans son message avec `@`). Copie-les dans un dossier de travail `~/montages/<nom-court>/` en les renommant `01.mp4`, `02.mp4`… **dans l'ordre où elle les a envoyées** (ignore les doublons identiques : compare avec `md5sum`). Les images/vidéos d'illustration qu'elle désigne comme B-roll vont dans `~/montages/<nom-court>/broll/`.
 - **Sur un ordinateur** : le dossier qu'elle indique.
 - À la fin, en cloud, **envoie-lui les fichiers** avec l'outil SendUserFile (la vidéo finale d'abord, puis la version sans animations et les effets sonores si elle retouche dans CapCut) et colle le résumé dans ta réponse.
 
@@ -100,6 +100,7 @@ Produit dans `<dossier>/exports/` (**à envoyer à chaque fois**, c'est son « k
 - `_effets_sonores.wav` — les bruitages seuls
 - `_sous_titres.srt` — les sous-titres en texte, importables et modifiables dans CapCut
 - `_resume.md` — coupes, ajouts, mode d'emploi CapCut
+- **`_kit_capcut.zip`** — UN SEUL dossier compressé avec les fichiers CapCut numérotés (1_video, 2_animations_fond_vert, 3_effets_sonores, .srt facultatif) + LISEZ-MOI. **C'est ce fichier qu'il faut lui envoyer** (avec la vidéo finale), elle préfère un seul dossier.
 
 Options :
 - `--seulement final` : ne refait que la vidéo finale (retouches, plus rapide).

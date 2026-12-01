@@ -37,7 +37,7 @@ Parle normalement, par exemple :
 Après chaque correction, Claude te propose de **retenir ta préférence** : réponds « oui » et elle est enregistrée dans ton dépôt GitHub pour toutes tes prochaines vidéos.
 
 ## 4. Retoucher dans CapCut (kit fourni à chaque montage)
-Tu reçois toujours, en plus de la vidéo finale :
+Tu reçois toujours, en plus de la vidéo finale, **un seul dossier compressé `…_kit_capcut.zip`** (double-clique dessus pour l'ouvrir) qui contient :
 - `…_sans_animations.mp4` : le montage brut (coupes faites)
 - `…_animations_fond_vert.mp4` : les animations et sous-titres sur fond vert
 - `…_effets_sonores.wav` : les bruitages

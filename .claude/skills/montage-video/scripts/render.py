@@ -152,6 +152,38 @@ def main():
         remotion(["render"] + common + [str(exports / f"{name}_effets_sonores.wav"), f"--props={props('sfx')}", "--codec=wav"] + pub)
 
     write_summary(folder, work, exports, name, motion, wc)
+    make_capcut_kit(exports, name)
+
+
+def make_capcut_kit(exports, name):
+    """Dossier « kit CapCut » (et sa version .zip) : les fichiers à importer dans CapCut + le mode d'emploi."""
+    import zipfile
+    kit = exports / f"{name}_kit_capcut"
+    if kit.exists():
+        shutil.rmtree(kit)
+    kit.mkdir()
+    order = [("_sans_animations.mp4", "1_video_sans_animations.mp4"),
+             ("_animations_fond_vert.mp4", "2_animations_fond_vert.mp4"),
+             ("_effets_sonores.wav", "3_effets_sonores.wav"),
+             ("_sous_titres.srt", "sous_titres_facultatif.srt")]
+    for suffix, new in order:
+        src = exports / f"{name}{suffix}"
+        if src.exists():
+            shutil.copy(src, kit / new)
+    (kit / "LISEZ-MOI.txt").write_text(
+        "KIT CAPCUT - tout est deja synchronise, tout se place a 0:00\n\n"
+        "1. Ouvre CapCut > Creer un projet > Importer : selectionne les fichiers 1, 2 et 3.\n"
+        "2. Glisse 1_video_sans_animations.mp4 sur la ligne de montage, tout a gauche.\n"
+        "3. Glisse 2_animations_fond_vert.mp4 AU-DESSUS, tout a gauche.\n"
+        "   Clique dessus > Supprimer l'arriere-plan > Incrustation chromatique > pipette sur le vert > intensite 20-30.\n"
+        "4. Glisse 3_effets_sonores.wav en dessous, tout a gauche.\n\n"
+        "Le fichier .srt est facultatif : ne pas double-cliquer dessus.\n"
+        "Il sert seulement a importer les sous-titres en texte dans CapCut (Texte > Sous-titres > Importer).\n", encoding="utf-8")
+    zp = exports / f"{name}_kit_capcut.zip"
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_STORED) as z:
+        for f in sorted(kit.iterdir()):
+            z.write(f, f"{kit.name}/{f.name}")
+    print(f"Kit CapCut : {zp.name} ({zp.stat().st_size / 1e6:.0f} Mo)")
 
 
 LABELS = {
