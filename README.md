@@ -56,3 +56,23 @@ Pour retoucher le texte des sous-titres toi-même : demande « le calque sans so
 - Tout est **gratuit** (Whisper, FFmpeg, Remotion — licence gratuite pour les indépendants).
 - Une vidéo d'1 min 30 prend environ **10 minutes** en tout (transcription + rendu).
 - Les deux styles de référence sont enregistrés : **dynamique** (vidéo « Claude ») et **doux** (vidéo « Black Friday »).
+
+---
+
+# 🖼️ Mémo — Ton skill de carrousels Canva
+
+## Créer un carrousel
+Dans une session (même dépôt), écris simplement par exemple :
+> **Fais-moi un carrousel sur les 5 erreurs des CM freelance quand ils fixent leurs tarifs**
+
+Tu peux aussi donner tes notes en vrac, le texte d'un Reel ou une légende existante.
+1. Claude te propose **le plan, les textes de chaque slide, la légende et les hashtags**.
+2. Tu corriges ce que tu veux, puis tu dis « ok ».
+3. Claude duplique **ton carrousel modèle** dans Canva, remplit les textes et te donne **le lien Canva**. Ton modèle n'est jamais modifié.
+
+## Retouches
+« Change l'accroche », « la slide 3 est trop longue », « ajoute un conseil sur… » : Claude modifie le carrousel déjà créé.
+Comme pour les vidéos, il te propose de **retenir tes préférences** pour les prochains carrousels.
+
+## Ton modèle
+Ton carrousel modèle s'appelle **« MODÈLE — Carrousel Maritchu »** dans Canva. Tu peux changer ses couleurs, polices, décors : les prochains carrousels suivront. Si tu ajoutes ou supprimes des pages, préviens Claude (« j'ai modifié mon modèle ») pour qu'il le relise.
