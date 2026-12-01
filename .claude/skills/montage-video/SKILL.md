@@ -114,7 +114,11 @@ Court et clair : durée avant → après, ce qui a été coupé (prises ratées 
 
 ## 7 bis. Studio montage (éditeur en ligne de Maritchu)
 Page : **https://claude.ai/artifact/E2v7mJLCgRpoFUQJsW7S7v** (artifact privé, base de données `videos`, un document par vidéo).
-Elle y modifie elle-même les animations (texte, moment, durée, suppression, ajout), les sous-titres et les coupes.
+Elle y modifie elle-même les animations (texte, moment, durée, suppression, ajout), les sous-titres, les coupes,
+et la **frise vidéo** (allonger / raccourcir / supprimer un morceau, couper un passage précis). Elle peut aussi laisser des
+**suggestions** sur chaque élément et une remarque générale : `editor_sync.py import` les affiche à la fin — applique-les
+toi-même (motion.json, brand.ts…), puis dis-lui en une phrase ce que tu as fait pour chacune.
+Les retouches de frise sont enregistrées dans `edl.json` → `manuel` (plages des rushes à ajouter/retirer) et conservées aux découpes suivantes.
 
 **Après chaque rendu**, mets la vidéo dans le Studio :
 1. Aperçu léger : `ffmpeg -i montage_travail/cut.mp4 -vf scale=540:960 -c:v libx264 -crf 30 -preset slow -c:a aac -b:a 96k -movflags +faststart apercu.mp4`

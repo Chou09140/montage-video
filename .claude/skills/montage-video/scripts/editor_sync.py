@@ -15,7 +15,7 @@ import json, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-INTERNAL = {"supprime", "ajoute"}
+INTERNAL = {"supprime", "ajoute", "suggestion"}
 
 
 def groups_of(words):
@@ -51,8 +51,10 @@ def export(folder, vid, titre, video_url):
                for g in groups_of(wc["words"])]
     clips = [{"id": c["id"], "texte": c["text"], "keep": bool(c.get("keep", True)), "reason": c.get("reason", "")}
              for c in edl["clips"]]
+    segs = json.loads((work / "segments.json").read_text()) if (work / "segments.json").exists() else []
     doc = {"titre": titre, "duree": wc["duration"], "theme": theme or "sombre", "video_url": video_url,
-           "motion": motion, "phrases": phrases, "clips": clips, "statut": "nouveau",
+           "motion": motion, "phrases": phrases, "clips": clips, "segments": segs,
+           "retouches": {"segs": {}, "coupes": []}, "note": "", "statut": "nouveau",
            "maj": datetime.now(timezone.utc).isoformat()}
     out = work / "editeur_doc.json"
     out.write_text(json.dumps(doc, ensure_ascii=False))
@@ -67,6 +69,7 @@ def do_import(folder, doc_path):
 
     # 1. Animations
     m = doc["motion"]
+    orig_events = [dict(e) for e in m.get("events", [])]
     kept = []
     for e in m.get("events", []):
         if e.get("supprime"):
@@ -101,9 +104,49 @@ def do_import(folder, doc_path):
                 e["reason"] = e.get("reason") or "coupée par Maritchu"
             cuts_changed = True
             report.append(("phrase remise : « " if c["keep"] else "phrase coupée : « ") + c["texte"] + " »")
+
+    # 4. Retouches de la frise vidéo -> plages à ajouter / retirer (temps des rushes)
+    segs = doc.get("segments", [])
+    ret = doc.get("retouches") or {}
+    man = edl.setdefault("manuel", {"ajouter": [], "retirer": []})
+    man.setdefault("ajouter", []); man.setdefault("retirer", [])
+    for k, r in (ret.get("segs") or {}).items():
+        sg = segs[int(k)]
+        f, a, b = sg["file"], sg["a"], sg["b"]
+        if r.get("supprime"):
+            man["retirer"].append({"file": f, "a": a, "b": b}); report.append(f"morceau {int(k)+1} supprimé"); cuts_changed = True
+            continue
+        d0, d1 = r.get("debut", 0) or 0, r.get("fin", 0) or 0
+        if d0 > 0: man["ajouter"].append({"file": f, "a": a - d0, "b": a})
+        if d0 < 0: man["retirer"].append({"file": f, "a": a, "b": a - d0})
+        if d1 > 0: man["ajouter"].append({"file": f, "a": b, "b": b + d1})
+        if d1 < 0: man["retirer"].append({"file": f, "a": b + d1, "b": b})
+        if d0 or d1:
+            report.append(f"morceau {int(k)+1} : début {d0:+.2f} s, fin {d1:+.2f} s"); cuts_changed = True
+    for c in ret.get("coupes") or []:
+        for sg in segs:
+            lo, hi = max(c["de"], sg["out"]), min(c["a"], sg["out"] + sg["b"] - sg["a"])
+            if hi > lo:
+                man["retirer"].append({"file": sg["file"], "a": sg["a"] + lo - sg["out"], "b": sg["a"] + hi - sg["out"]})
+        report.append(f"passage coupé : {c['de']} s → {c['a']} s"); cuts_changed = True
     (work / "edl.json").write_text(json.dumps(edl, ensure_ascii=False, indent=1))
 
+    # 5. Suggestions à traiter par Claude
+    sugg = []
+    if (doc.get("note") or "").strip():
+        sugg.append(f"REMARQUE GÉNÉRALE : {doc['note'].strip()}")
+    for e in orig_events:
+        if e.get("suggestion"):
+            sugg.append(f"SUGGESTION sur {e['type']} à {e['start']} s ({e.get('titre') or e.get('mot') or e.get('texte') or e.get('bouton') or ''}) : {e['suggestion']}")
+    for k, r in (ret.get("segs") or {}).items():
+        if r.get("suggestion"):
+            sg = segs[int(k)]
+            sugg.append(f"SUGGESTION sur le morceau {int(k)+1} ({sg['out']} s dans le montage) : {r['suggestion']}")
+
     print("\n".join(report) or "Aucune modification.")
+    if sugg:
+        print("\n--- Suggestions de Maritchu (à appliquer à la main, puis lui dire ce qui a été fait) ---")
+        print("\n".join(sugg))
     print("COUPES_MODIFIEES" if cuts_changed else "COUPES_INCHANGEES")
 
 

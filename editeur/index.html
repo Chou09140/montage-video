@@ -61,6 +61,20 @@ button.danger{color:var(--red)}
 .clip.cut .txt{text-decoration:line-through;color:var(--soft)}
 .clip .meta{font-size:13px;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin:0 0 10px}
+.vbar{position:relative;height:64px;background:var(--panel);border-radius:10px;display:flex;overflow:hidden;cursor:pointer;margin-bottom:10px}
+.vbar .seg{position:relative;height:100%;border-right:2px solid var(--bg);background:color-mix(in srgb,var(--teal) 55%,var(--panel));font-size:10px;color:#fff;overflow:hidden}
+.vbar .seg:nth-child(even){background:color-mix(in srgb,var(--teal) 80%,var(--panel))}
+.vbar .seg.sel{outline:3px solid var(--orange);outline-offset:-3px;z-index:1}
+.vbar .seg.del{background:repeating-linear-gradient(45deg,#b3261e 0 6px,#e57373 6px 12px)}
+.vbar .cutz{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(179,38,30,.85) 0 6px,rgba(229,115,115,.85) 6px 12px)}
+.vbar .ext{position:absolute;top:0;bottom:0;width:5px;background:#2e7d32}
+.vbar .head{position:absolute;top:0;bottom:0;width:2px;background:var(--orange);z-index:2}
+.vbar .mk{position:absolute;top:0;bottom:0;background:rgba(255,153,25,.35);z-index:1}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.box h3{font:16px 'Archivo Black',sans-serif;margin:0 0 8px}
+.sugg{margin-top:8px}
+.sugg textarea{border-color:var(--orange)}
+.badge{font-size:12px;background:var(--orange);color:#111;border-radius:10px;padding:1px 7px;font-weight:700}
 .banner{background:var(--panel);border-left:4px solid var(--teal);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-size:14px}
 </style>
 
@@ -73,6 +87,7 @@ button.danger{color:var(--red)}
     <button class="primary" id="done">C'est bon, refais la vidéo</button>
   </header>
   <div class="banner" id="banner" hidden></div>
+  <details class="box" id="notebox"><summary><b>Une remarque générale pour Claude</b> (facultatif)</summary><textarea id="note" rows="2" placeholder="Ex. : je trouve le rythme un peu lent au milieu, mets plus de zooms…" style="margin-top:8px"></textarea></details>
   <div class="grid">
     <div class="previewcol">
       <div class="phone" id="phone">
@@ -89,6 +104,7 @@ button.danger{color:var(--red)}
     </div>
     <div>
       <div class="tabs" role="tablist">
+        <button role="tab" id="t-video" aria-selected="false">Vidéo</button>
         <button role="tab" id="t-anim" aria-selected="true">Animations</button>
         <button role="tab" id="t-subs" aria-selected="false">Sous-titres</button>
         <button role="tab" id="t-cuts" aria-selected="false">Coupes</button>
@@ -100,6 +116,11 @@ button.danger{color:var(--red)}
           <button data-add="sticker">Sticker</button><button data-add="legende">Légende</button>
           <button data-add="zoom">Zoom</button></div>
         <div id="cards"></div>
+      </section>
+      <section id="p-video" hidden>
+        <p class="note">Chaque bloc est un morceau de ta vidéo. Clique sur un bloc pour le choisir, puis allonge, raccourcis ou supprime-le. Pour couper un passage précis : place-toi au début, clique « Début ici », puis à la fin, « Fin ici ».</p>
+        <div class="vbar" id="vbar" aria-label="Frise de la vidéo"></div>
+        <div id="vctl"></div>
       </section>
       <section id="p-subs" hidden><p class="note">Corrige le texte d'une phrase : il remplacera les sous-titres à ce moment-là.</p><div id="phrases"></div></section>
       <section id="p-cuts" hidden><p class="note">Barré = coupé. Remettre une phrase allonge la vidéo ; les animations suivantes se décalent toutes seules.</p><div id="clips"></div></section>
@@ -116,7 +137,7 @@ const NAME={titre_section:'Titre',titre_intro:'Titre d\'intro',mot_cle:'Mot-clé
 const TXT=[['surtitre','Petit texte au-dessus'],['titre','Titre'],['mot','Mot'],['sous_titre','Ligne manuscrite'],['texte','Texte'],['sticker','Sticker (vide = aucun)'],['bouton','Bouton'],['legende','Légende'],['prefixe','Avant le chiffre'],['valeur','Chiffre'],['suffixe','Après le chiffre']];
 const fmt=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=(t%60).toFixed(1).replace('.',',');return m+':'+(t%60<10?'0':'')+s};
 const r2=x=>Math.round(x*100)/100;
-let db=null,docs=[],cur=null,D=null,hist=[],sel=-1,tab='anim',saving=false,dirty=false,timer=null;
+let db=null,docs=[],cur=null,D=null,hist=[],sel=-1,tab='anim',saving=false,dirty=false,timer=null,openSug=null,vsel=-1,markIn=null,markOut=null;
 const vid=$('#vid'),ov=$('#ov');
 
 function setStatus(t){$('#status').textContent=t}
@@ -162,7 +183,7 @@ function drawOverlay(){
   }
   ov.innerHTML=h;vid.style.transform=`scale(${z})`;
   $('#time').textContent=fmt(t);$('#seek').value=t;$('#addat').textContent=fmt(t);
-  const hd=$('#tl .head');if(hd)hd.style.left=(t/(D.duree||60)*100)+'%';
+  const hd=$('#tl .head');if(hd)hd.style.left=(t/(D.duree||60)*100)+'%';const vh=$('#vbar .head');if(vh)vh.style.left=(t/(D.duree||60)*100)+'%';
 }
 
 /* ---------- édition ---------- */
@@ -171,7 +192,7 @@ function queueSave(){setStatus('Modifications non enregistrées…');clearTimeou
 async function save(){
   if(!db||!cur||!dirty)return;if(saving){queueSave();return}
   saving=true;dirty=false;setStatus('Enregistrement…');
-  try{D.maj=new Date().toISOString();if(D.statut!=='pret')D.statut='modifie';await db.doc('videos/'+cur).update({motion:D.motion,phrases:D.phrases,clips:D.clips,statut:D.statut,maj:D.maj});setStatus(D.statut==='pret'?'Envoyé à Claude ✓':'Enregistré ✓')}
+  try{D.maj=new Date().toISOString();if(D.statut!=='pret')D.statut='modifie';await db.doc('videos/'+cur).update({motion:D.motion,phrases:D.phrases,clips:D.clips,retouches:D.retouches,note:D.note||'',statut:D.statut,maj:D.maj});setStatus(D.statut==='pret'?'Envoyé à Claude ✓':'Enregistré ✓')}
   catch(err){dirty=true;setStatus(err?.code==='not_granted'||err?.code==='permission_denied'?'Lecture seule : tu ne peux pas enregistrer ici':'Pas enregistré, nouvel essai…');setTimeout(queueSave,3000)}
   saving=false;
 }
@@ -180,7 +201,7 @@ function renderTimeline(){
   const tl=$('#tl'),T=D.duree||60,lanes={};let lane=0;
   tl.innerHTML=evs().map((e,i)=>{
     const L=['zoom'].includes(e.type)?2:['cta','transition','flash'].includes(e.type)?1:0;
-    return `<div class="blk${i===sel?' sel':''}" data-i="${i}" style="left:${e.start/T*100}%;width:${Math.max(1.2,(endOf(e)-e.start)/T*100)}%;top:${6+L*22}px;background:${COL[e.type]||'#5a7385'};${e.supprime?'opacity:.3;':''}" title="${esc(NAME[e.type]||e.type)}">${esc(e.titre||e.mot||e.texte||e.bouton||NAME[e.type]||'')}</div>`}).join('')+'<div class="head"></div>';
+    return `<div class="blk${i===sel?' sel':''}" data-i="${i}" style="left:${e.start/T*100}%;width:${Math.max(1.2,(endOf(e)-e.start)/T*100)}%;top:${6+L*22}px;background:${COL[e.type]||'#5a7385'};${e.supprime?'opacity:.3;':''}" title="${esc(NAME[e.type]||e.type)}">${e.suggestion?'✏️ ':''}${esc(e.titre||e.mot||e.texte||e.bouton||NAME[e.type]||'')}</div>`}).join('')+'<div class="head"></div>';
 }
 function fieldsFor(e,i){
   let h='';
@@ -198,7 +219,9 @@ function renderCards(){
   $('#cards').innerHTML=evs().map((e,i)=>`<div class="card${i===sel?' sel':''}${e.supprime?' off':''}" id="c${i}">
     <div class="top"><span class="kind"><span class="chip" style="background:${COL[e.type]||'#5a7385'}"></span>${esc(NAME[e.type]||e.type)}</span>
       <button class="time" data-go="${i}">${fmt(e.start)} → ${fmt(endOf(e))}</button>
-      ${e.supprime?`<button data-del="${i}">Rétablir</button>`:`<button class="danger" data-del="${i}">Supprimer</button>`}</div>
+      ${e.supprime?`<button data-del="${i}">Rétablir</button>`:`<button class="danger" data-del="${i}">Supprimer</button>`}
+      <button data-sug="ev:${i}">✏️ Suggérer une modification</button>${e.suggestion?'<span class="badge">suggestion</span>':''}</div>
+    ${(e.suggestion!=null||openSug==='ev:'+i)?`<div class="sugg"><textarea data-sugtxt="ev:${i}" rows="2" placeholder="Dis à Claude ce que tu veux changer ici (couleur, animation, position…)">${esc(e.suggestion||'')}</textarea></div>`:''}
     ${e.supprime?'':`<div class="fields">${fieldsFor(e,i)}</div>
     ${(e.items)?`<div class="items">${e.items.map((it,j)=>`<div class="it"><input type="text" data-i="${i}" data-item="${j}" value="${esc(it.texte)}" aria-label="Ligne ${j+1}"><button class="time" data-goat="${it.at}">${fmt(it.at)}</button><button class="danger" data-rmitem="${i}:${j}" aria-label="Retirer la ligne">✕</button></div>`).join('')}<div><button data-additem="${i}">+ Ligne à ${fmt(vid.currentTime)}</button></div></div>`:''}
     <div class="row"><button data-mv="${i}:-0.5">◀ 0,5 s</button><button data-mv="${i}:0.5">0,5 s ▶</button>
@@ -213,12 +236,32 @@ function renderClips(){
   $('#clips').innerHTML=(D.clips||[]).map((c,i)=>`<div class="clip${c.keep?'':' cut'}"><span class="tm">${c.keep?'gardée':'coupée'}</span><div><div class="txt">${esc(c.texte)}</div>
     <div class="meta">${c.keep?'':esc(c.reason||'coupée')} <button data-clip="${i}">${c.keep?'Couper cette phrase':'Remettre cette phrase'}</button></div></div></div>`).join('');
 }
+function segText(sg){return (D.phrases||[]).filter(p=>p.s<sg.out+(sg.b-sg.a)&&p.e>sg.out).map(p=>p.texte_modifie??p.texte).join(' ')}
+function renderVideo(){
+  const S=D.segments||[],T=D.duree||60,R=D.retouches;
+  if(!S.length){$('#vbar').innerHTML='';$('#vctl').innerHTML='<p class="note">La frise de la vidéo apparaîtra au prochain montage.</p>';return}
+  $('#vbar').innerHTML=S.map((sg,i)=>{const L=sg.b-sg.a,r=R.segs[i]||{};
+    return `<div class="seg${i===vsel?' sel':''}${r.supprime?' del':''}" data-seg="${i}" style="width:${L/T*100}%" title="${fmt(sg.out)}">${(r.debut||0)>0?'<span class="ext" style="left:0"></span>':''}${(r.fin||0)>0?'<span class="ext" style="right:0"></span>':''}${(r.debut||0)<0?`<span class="cutz" style="left:0;width:${-r.debut/L*100}%"></span>`:''}${(r.fin||0)<0?`<span class="cutz" style="right:0;width:${-r.fin/L*100}%"></span>`:''}</div>`}).join('')+
+    R.coupes.map(c=>`<span class="cutz" style="left:${c.de/T*100}%;width:${(c.a-c.de)/T*100}%"></span>`).join('')+
+    (markIn!=null?`<span class="mk" style="left:${markIn/T*100}%;width:${Math.max(.3,((markOut??markIn)-markIn)/T*100)}%"></span>`:'')+'<div class="head"></div>';
+  let h='';
+  if(vsel>=0&&S[vsel]){const sg=S[vsel],r=R.segs[vsel]||{},sx=v=>v?(v>0?'+':'')+v.toFixed(2).replace('.',',')+' s':'—';
+    h+=`<div class="box"><h3>Morceau ${vsel+1} · ${fmt(sg.out)} → ${fmt(sg.out+sg.b-sg.a)}</h3><p class="note">« ${esc(segText(sg)||'…')} »</p>
+    <div class="row"><b style="align-self:center">Début (${sx(r.debut)})</b><button data-sd="${vsel}:debut:0.25">◀ Allonger</button><button data-sd="${vsel}:debut:-0.25">Raccourcir ▶</button></div>
+    <div class="row"><b style="align-self:center">Fin (${sx(r.fin)})</b><button data-sd="${vsel}:fin:-0.25">◀ Raccourcir</button><button data-sd="${vsel}:fin:0.25">Allonger ▶</button></div>
+    <div class="row">${r.supprime?`<button data-sdel="${vsel}">Rétablir ce morceau</button>`:`<button class="danger" data-sdel="${vsel}">Supprimer ce morceau</button>`}<button data-sug="seg:${vsel}">✏️ Suggérer une modification</button></div>
+    ${(r.suggestion!=null||openSug==='seg:'+vsel)?`<div class="sugg"><textarea data-sugtxt="seg:${vsel}" rows="2" placeholder="Ex. : coupe le « euh » au milieu, garde plus de respiration…">${esc(r.suggestion||'')}</textarea></div>`:''}</div>`}
+  h+=`<div class="box"><h3>Couper un passage précis</h3><div class="row"><button data-mark="in">Début ici (${fmt(vid.currentTime)})</button><button data-mark="out">Fin ici</button>
+    ${markIn!=null&&markOut!=null&&markOut>markIn?`<button class="danger" data-mark="cut">Couper ${fmt(markIn)} → ${fmt(markOut)}</button>`:''}${markIn!=null?'<button data-mark="clear">Effacer</button>':''}</div>
+    ${R.coupes.map((c,j)=>`<div class="row"><span class="time" style="align-self:center">Coupé : ${fmt(c.de)} → ${fmt(c.a)}</span><button data-rmcut="${j}">Remettre</button></div>`).join('')}</div>`;
+  $('#vctl').innerHTML=h;
+}
 function render(){
   if(!D)return;
-  renderTimeline();renderCards();renderPhrases();renderClips();drawOverlay();
+  renderTimeline();renderCards();renderPhrases();renderClips();renderVideo();drawOverlay();
   const b=$('#banner');
   if(D.statut==='pret'){b.hidden=false;b.textContent='Envoyé ! Dis simplement à Claude « c\'est bon » dans la conversation : il refera la vidéo avec tes changements.'}
-  else if((D.clips||[]).some(c=>c.keep!==c.keep_initial)){b.hidden=false;b.textContent='Les coupes ont changé : l\'aperçu montre encore l\'ancien montage, la vraie vidéo sera recalée.'}
+  else if((D.clips||[]).some(c=>c.keep!==c.keep_initial)||Object.keys(D.retouches.segs).length||D.retouches.coupes.length){b.hidden=false;b.textContent='Les coupes ont changé : l\'aperçu montre encore l\'ancien montage, la vraie vidéo sera recalée.'}
   else b.hidden=true;
 }
 
@@ -226,6 +269,14 @@ function render(){
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b||!D&&b.id!=='play')return;
   const d=b.dataset;
+  if(d.sug){openSug=openSug===d.sug?null:d.sug;render();setTimeout(()=>document.querySelector(`[data-sugtxt="${d.sug}"]`)?.focus(),30);return}
+  if(d.sd){const[i,k,dx]=d.sd.split(':');return change(()=>{const r=D.retouches.segs[i]=D.retouches.segs[i]||{};r[k]=r2((r[k]||0)+(+dx));if(r[k]===0)delete r[k]})}
+  if(d.sdel!==undefined)return change(()=>{const r=D.retouches.segs[d.sdel]=D.retouches.segs[d.sdel]||{};r.supprime=!r.supprime;if(!r.supprime)delete r.supprime});
+  if(d.mark==='in'){markIn=r2(vid.currentTime);if(markOut!=null&&markOut<=markIn)markOut=null;render();return}
+  if(d.mark==='out'){markOut=r2(vid.currentTime);if(markIn==null||markOut<=markIn){markIn=markOut;markOut=null}render();return}
+  if(d.mark==='clear'){markIn=markOut=null;render();return}
+  if(d.mark==='cut')return change(()=>{D.retouches.coupes.push({de:markIn,a:markOut});markIn=markOut=null});
+  if(d.rmcut!==undefined)return change(()=>D.retouches.coupes.splice(+d.rmcut,1));
   if(d.go!==undefined){sel=+d.go;vid.currentTime=evs()[sel].start+.05;render();return}
   if(d.goat!==undefined){vid.currentTime=+d.goat+.02;drawOverlay();return}
   if(d.del!==undefined)return change(()=>{const e=evs()[+d.del];e.supprime=!e.supprime});
@@ -247,14 +298,22 @@ document.addEventListener('change',ev=>{
   const el=ev.target,d=el.dataset;if(!D)return;
   if(d.k!==undefined)return change(()=>{const e=evs()[+d.i];let v=el.value;if(d.k==='valeur'||d.k==='force'){v=parseFloat(String(v).replace(',','.'));if(isNaN(v))return}e[d.k]=v===''&&d.k==='sticker'?undefined:v});
   if(d.item!==undefined)return change(()=>{evs()[+d.i].items[+d.item].texte=el.value});
+  if(d.sugtxt){const[kind,i]=d.sugtxt.split(':');return change(()=>{const v=el.value.trim()||null;if(kind==='ev')evs()[+i].suggestion=v;else{const r=D.retouches.segs[i]=D.retouches.segs[i]||{};r.suggestion=v}})}
+  if(el.id==='note')return change(()=>{D.note=el.value});
   if(d.ph!==undefined)return change(()=>{const p=D.phrases[+d.ph];p.texte_modifie=el.value===p.texte?null:el.value});
+});
+$('#vbar').addEventListener('click',ev=>{
+  const sg=ev.target.closest('.seg');if(!D)return;
+  if(sg){vsel=+sg.dataset.seg;vid.currentTime=D.segments[vsel].out+.03}
+  else{const r=$('#vbar').getBoundingClientRect();vid.currentTime=(ev.clientX-r.left)/r.width*(D.duree||60)}
+  render();
 });
 $('#tl').addEventListener('click',ev=>{
   const blk=ev.target.closest('.blk'),r=$('#tl').getBoundingClientRect();
   if(blk){sel=+blk.dataset.i;vid.currentTime=evs()[sel].start+.05;showTab('anim');render();$('#c'+sel)?.scrollIntoView({block:'nearest',behavior:'smooth'})}
   else{vid.currentTime=(ev.clientX-r.left)/r.width*(D?.duree||60);drawOverlay()}
 });
-function showTab(n){tab=n;for(const x of['anim','subs','cuts']){$('#p-'+x).hidden=x!==n;$('#t-'+x).setAttribute('aria-selected',x===n)}}
+function showTab(n){tab=n;for(const x of['video','anim','subs','cuts']){$('#p-'+x).hidden=x!==n;$('#t-'+x).setAttribute('aria-selected',x===n)}}
 $('#seek').addEventListener('input',e=>{vid.currentTime=+e.target.value;drawOverlay()});
 vid.addEventListener('timeupdate',drawOverlay);vid.addEventListener('seeked',drawOverlay);
 vid.addEventListener('play',()=>{$('#play').textContent='❚❚';const loop=()=>{drawOverlay();if(!vid.paused)requestAnimationFrame(loop)};loop()});
@@ -267,6 +326,7 @@ function open(id){
   if(dirty)save();
   cur=id;D=structuredClone(s.data());hist=[];sel=-1;$('#undo').disabled=true;
   (D.clips||[]).forEach(c=>{if(c.keep_initial===undefined)c.keep_initial=c.keep});
+  D.retouches=D.retouches||{segs:{},coupes:[]};D.retouches.segs=D.retouches.segs||{};D.retouches.coupes=D.retouches.coupes||[];$('#note').value=D.note||'';
   $('#empty').hidden=!!D.video_url;
   if(D.video_url&&/^\/_blob\/|^https:\/\//.test(D.video_url)&&vid.getAttribute('src')!==D.video_url)vid.src=D.video_url;
   $('#seek').max=D.duree||60;setStatus(D.statut==='pret'?'Envoyé à Claude ✓':'À jour');render();

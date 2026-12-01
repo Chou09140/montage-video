@@ -99,6 +99,50 @@ def refine_with_energy(intervals, files, pb, pa, mp):
     return out
 
 
+def apply_manual(intervals, man, by_file, files):
+    """manuel = {"ajouter": [{file,a,b}], "retirer": [{file,a,b}]} : force à garder / à couper des plages."""
+    add, rem = man.get("ajouter", []), man.get("retirer", [])
+    if not add and not rem:
+        return intervals
+    per = {}
+    for iv in intervals:
+        per.setdefault(iv["file"], []).append([iv["a"], iv["b"]])
+    for r in add:
+        per.setdefault(r["file"], []).append([max(0.0, r["a"]), min(files[r["file"]]["duration"], r["b"])])
+    out = []
+    for f in sorted(per):
+        spans = sorted(per[f])
+        merged = []
+        for a, b in spans:
+            if merged and a <= merged[-1][1] + 0.01:
+                merged[-1][1] = max(merged[-1][1], b)
+            else:
+                merged.append([a, b])
+        for r in [r for r in rem if r["file"] == f]:
+            nxt = []
+            for a, b in merged:
+                if r["b"] <= a or r["a"] >= b:
+                    nxt.append([a, b]); continue
+                if r["a"] > a: nxt.append([a, r["a"]])
+                if r["b"] < b: nxt.append([r["b"], b])
+            merged = [m for m in nxt if m[1] - m[0] > 0.04]
+        ivs = [{"file": f, "a": a, "b": b, "words": [], "last_e": b} for a, b in merged]
+        prev_kept = {id(w) for iv in intervals if iv["file"] == f for w in iv["words"]}
+        for w in by_file.get(f, []):
+            m = (w["s"] + w["e"]) / 2
+            if not ivs:
+                break
+            best = min(ivs, key=lambda P: 0 if P["a"] <= m <= P["b"] else min(abs(m - P["a"]), abs(m - P["b"])))
+            dist = 0 if best["a"] <= m <= best["b"] else min(abs(m - best["a"]), abs(m - best["b"]))
+            # mot déjà gardé avant : on le garde s'il est encore (presque) dans un morceau ; sinon seulement s'il est dedans
+            if (id(w) in prev_kept and dist <= 0.35) or dist == 0:
+                best["words"].append(w)
+        for iv in ivs:
+            iv["clip"] = iv["words"][0]["clip"] if iv["words"] else None
+        out += ivs
+    return out
+
+
 def compute(edl, files):
     st = edl.get("settings", {})
     pb, pa, mp = st.get("pad_before", 0.08), st.get("pad_after", 0.14), st.get("max_pause", 0.2)
@@ -154,6 +198,9 @@ def compute(edl, files):
 
     # Affinage avec l'énergie du son : Whisper décale parfois ses minutages
     intervals = refine_with_energy(intervals, files, pb, pa, mp)
+
+    # Retouches manuelles faites dans le Studio (temps des rushes d'origine)
+    intervals = apply_manual(intervals, edl.get("manuel", {}), by_file, files)
 
     # Calage sur les images + éviter les chevauchements
     out, t = [], 0.0
@@ -343,6 +390,8 @@ def main():
 
     rem = removed_ranges(intervals, by_file, files)
     src_total = sum(f["duration"] for f in files)
+    (work / "segments.json").write_text(json.dumps(
+        [{"file": iv["file"], "a": round(iv["a"], 3), "b": round(iv["b"], 3), "out": round(iv["out"], 3)} for iv in intervals]))
     (work / "cuts.json").write_text(json.dumps({"source_duration": round(src_total, 2),
                                                 "cut_duration": round(total, 2), "removed": rem},
                                                ensure_ascii=False, indent=1))
