@@ -142,7 +142,7 @@ Quand elle demande une modification, applique-la puis refais seulement ce qui es
 | « plus de coupes » / « coupe plus les blancs » | `max_pause` 0.04, `pad_before` 0.04, `pad_after` 0.08 (attention à ne pas couper la fin des mots : vérifie en re-transcrivant cut.mp4) |
 | « remets la phrase … » | `keep: true` sur le clip concerné |
 | « change la couleur des titres » | une vidéo : `"style"` ou `"theme"` dans motion.json ; toujours : `remotion/src/brand.ts` |
-| « sous-titres plus petits / ailleurs » | `remotion/src/components/Subtitles.tsx` (`fontSize`) ou `LAYOUT.subtitleY` dans brand.ts |
+| « sous-titres plus petits / ailleurs » (actuellement en bas, subtitleY 1400 ; ne pas descendre sous ~1480 à cause de l'interface Instagram) | `remotion/src/components/Subtitles.tsx` (`fontSize`) ou `LAYOUT.subtitleY` dans brand.ts |
 | « moins d'animations » | retire des events dans motion.json |
 | « titres en blanc » | `"theme": "sombre"` dans motion.json (`"clair"` = textes bleu nuit) |
 

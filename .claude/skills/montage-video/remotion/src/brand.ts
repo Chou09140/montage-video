@@ -31,9 +31,9 @@ export const VIDEO = { width: 1080, height: 1920, fps: 30 };
 export const LAYOUT = {
   titleTop: 300, // haut des titres / mots-clés
   cardTop: 230, // haut des cartes / to-do
-  subtitleY: 1160, // centre des sous-titres (un peu sous le milieu)
+  subtitleY: 1400, // sous-titres plus bas (préférence du 01/12/2026)
   lowerThirdY: 1400, // haut du lower third
-  ctaY: 1330,
+  ctaY: 880, // au-dessus des sous-titres
   side: 70, // marge latérale
 };
 

@@ -171,7 +171,7 @@ function drawOverlay(){
     }else if(e.type==='chiffre'){
       h+=`<div class="t" style="top:${sz(280)};font:${sz(200)} 'Archivo Black';color:#fcb72e">${esc((e.prefixe||'')+(e.valeur??'')+(e.suffixe||''))}</div>`+(e.legende?`<div class="t" style="top:${sz(500)};font:700 ${sz(60)} 'Dancing Script';color:#fff">${esc(e.legende)}</div>`:'');
     }else if(e.type==='cta'){
-      h+=`<div class="t" style="top:${sz(1330)}"><span style="display:inline-block;background:#fff;border:${sz(4)} solid #ff9919;border-radius:${sz(60)};padding:${sz(20)} ${sz(40)};font:${sz(50)} 'Archivo Black';color:#103e5b">🔗 ${esc(String(e.bouton||'').toUpperCase())}</span><div style="font:800 ${sz(28)} 'Open Sans';letter-spacing:.25em;color:#fff;margin-top:${sz(150)};text-transform:uppercase">${esc(e.texte)}</div></div>`;
+      h+=`<div class="t" style="top:${sz(880)}"><span style="display:inline-block;background:#fff;border:${sz(4)} solid #ff9919;border-radius:${sz(60)};padding:${sz(20)} ${sz(40)};font:${sz(50)} 'Archivo Black';color:#103e5b">🔗 ${esc(String(e.bouton||'').toUpperCase())}</span><div style="font:800 ${sz(28)} 'Open Sans';letter-spacing:.25em;color:#fff;margin-top:${sz(150)};text-transform:uppercase">${esc(e.texte)}</div></div>`;
     }else{
       h+=`<div class="t" style="top:${sz(300)}"><span style="background:rgba(16,62,91,.85);color:#fff;border-radius:6px;padding:4px 8px;font-size:12px">${esc(NAME[e.type]||e.type)} ${esc(e.mot||e.titre||'')}</span></div>`;
     }
@@ -179,7 +179,7 @@ function drawOverlay(){
   if(D.motion?.sous_titres!==false){
     const p=(D.phrases||[]).find(p=>t>=p.s-.05&&t<p.e+.3);
     if(p&&!evs().some(e=>!e.supprime&&e.type==='cta'&&!e.sous_titres&&t>=e.start&&t<=endOf(e)))
-      h+=`<div class="t" style="top:${Math.round(1100*k)}px"><span style="font:800 ${Math.round(46*k)}px/1.3 'Open Sans';color:#fff;-webkit-text-stroke:${Math.max(1,5*k)}px #0b2233;paint-order:stroke fill">${esc(p.texte_modifie??p.texte)}</span></div>`;
+      h+=`<div class="t" style="top:${Math.round(1330*k)}px"><span style="font:800 ${Math.round(46*k)}px/1.3 'Open Sans';color:#fff;-webkit-text-stroke:${Math.max(1,5*k)}px #0b2233;paint-order:stroke fill">${esc(p.texte_modifie??p.texte)}</span></div>`;
   }
   ov.innerHTML=h;vid.style.transform=`scale(${z})`;
   $('#time').textContent=fmt(t);$('#seek').value=t;$('#addat').textContent=fmt(t);
