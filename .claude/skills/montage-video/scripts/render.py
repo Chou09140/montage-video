@@ -168,15 +168,28 @@ def make_capcut_kit(exports, name):
              ("_sous_titres.srt", "sous_titres_facultatif.srt")]
     for suffix, new in order:
         src = exports / f"{name}{suffix}"
-        if src.exists():
+        if not src.exists():
+            continue
+        wav = exports / f"{name}_effets_sonores.wav"
+        if suffix == "_animations_fond_vert.mp4" and wav.exists():
+            # les effets sonores sont AUSSI intégrés au calque : ils restent synchronisés si on le déplace
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-i", str(wav), "-map", "0:v", "-map", "1:a",
+                            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(kit / new)], check=True)
+        elif suffix == "_effets_sonores.wav":
+            # MP3 : CapCut refuse parfois les WAV
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-c:a", "libmp3lame", "-b:a", "192k",
+                            str(kit / "3_effets_sonores.mp3")], check=True)
+        else:
             shutil.copy(src, kit / new)
     (kit / "LISEZ-MOI.txt").write_text(
         "KIT CAPCUT - tout est deja synchronise, tout se place a 0:00\n\n"
-        "1. Ouvre CapCut > Creer un projet > Importer : selectionne les fichiers 1, 2 et 3.\n"
+        "1. Ouvre CapCut > Creer un projet > Importer : selectionne les fichiers 1 et 2.\n"
         "2. Glisse 1_video_sans_animations.mp4 sur la ligne de montage, tout a gauche.\n"
         "3. Glisse 2_animations_fond_vert.mp4 AU-DESSUS, tout a gauche.\n"
         "   Clique dessus > Supprimer l'arriere-plan > Incrustation chromatique > pipette sur le vert > intensite 20-30.\n"
-        "4. Glisse 3_effets_sonores.wav en dessous, tout a gauche.\n\n"
+        "4. Les effets sonores sont DEJA dans le fichier 2 (rien a faire).\n"
+        "   Le fichier 3_effets_sonores.mp3 est la meme piste seule, si tu preferes la gerer a part\n"
+        "   (dans ce cas, coupe le son du fichier 2).\n\n"
         "Le fichier .srt est facultatif : ne pas double-cliquer dessus.\n"
         "Il sert seulement a importer les sous-titres en texte dans CapCut (Texte > Sous-titres > Importer).\n", encoding="utf-8")
     zp = exports / f"{name}_kit_capcut.zip"

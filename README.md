@@ -40,13 +40,13 @@ Après chaque correction, Claude te propose de **retenir ta préférence** : ré
 Tu reçois toujours, en plus de la vidéo finale, **un seul dossier compressé `…_kit_capcut.zip`** (double-clique dessus pour l'ouvrir) qui contient :
 - `…_sans_animations.mp4` : le montage brut (coupes faites)
 - `…_animations_fond_vert.mp4` : les animations et sous-titres sur fond vert
-- `…_effets_sonores.wav` : les bruitages
+- `3_effets_sonores.mp3` : les bruitages seuls (ils sont aussi déjà inclus dans le fichier 2)
 - `…_sous_titres.srt` : les sous-titres en texte
 
 Dans CapCut (téléphone ou ordinateur), tout se place à **0:00** :
 1. Nouveau projet → importe `…_sans_animations.mp4`.
 2. **Superposition** → ajoute `…_animations_fond_vert.mp4`, mets-le en plein écran, puis **Supprimer l'arrière-plan → Incrustation chromatique** (Chroma key) → touche le vert → intensité ≈ 20–30.
-3. **Audio** → ajoute `…_effets_sonores.wav`.
+3. Les effets sonores sont déjà dans le calque vert : rien à faire.
 4. Tu peux maintenant déplacer, couper, ajouter de la musique…
 Pour retoucher le texte des sous-titres toi-même : demande « le calque sans sous-titres », puis dans CapCut **Texte → Sous-titres → Importer** le fichier `.srt`.
 
