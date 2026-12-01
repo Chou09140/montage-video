@@ -1,42 +1,48 @@
-# 🎬 Mémo — Ton skill de montage vidéo
+# 🎬 Mémo — Ton skill de montage vidéo (version cloud)
 
-## 1. Monter une vidéo
-1. Mets tes rushes (une ou plusieurs prises) dans **un dossier par vidéo**.
-   Si tu as plusieurs fichiers, nomme-les dans l'ordre : `01.mov`, `02.mov`…
-2. Ouvre Claude Code et écris simplement :
-   > **Monte la vidéo du dossier Vidéos/astuces-reels**
-3. Claude te demandera **ton appel à l'action** (ex. bouton « MA MÉTHODE » + « Toutes les infos en description »).
-4. Attends quelques minutes. Tu reçois dans le dossier `exports/` :
-   - `…_final.mp4` → **la vidéo prête à publier**
-   - `…_sans_animations.mp4` → le montage brut (coupes seulement)
-   - `…_animations.mov` → les animations + sous-titres **sur fond transparent**
-   - `…_effets_sonores.wav` → les bruitages seuls
-   - `…_resume.md` → ce qui a été coupé et ajouté, avec les minutages
+Tout se passe sur **claude.ai/code**, depuis ton ordinateur (navigateur) **ou ton téléphone** (app Claude, onglet Code).
+Rien à installer : le montage se fait sur une machine dans le cloud.
 
-## 2. Demander des modifications
+## 1. Démarrer une session de montage
+1. Ouvre **claude.ai/code** et crée une **nouvelle session**.
+2. Choisis l'environnement **« montage-video »** et le dépôt **Chou09140/montage-video**.
+   (La 1re minute, la session installe les outils toute seule : c'est normal.)
+
+## 2. Monter une vidéo
+1. Ajoute tes rushes en **pièces jointes** (une ou plusieurs prises, dans l'ordre).
+   Tu peux aussi joindre des photos ou vidéos d'illustration en précisant « B-roll ».
+2. Écris simplement :
+   > **Monte cette vidéo**
+3. Claude te demande **ton appel à l'action** (ex. bouton « MA MÉTHODE » + « Toutes les infos en description »).
+4. Quelques minutes plus tard, tu reçois :
+   - **la vidéo finale** prête à publier ;
+   - la version **sans animations** et la piste des **effets sonores** (pour CapCut) ;
+   - **le résumé** : ce qui a été coupé et ajouté, avec les minutages.
+   Sur demande : les **animations seules sur fond transparent** (fichier lourd).
+
+💡 Filme en **1080p** plutôt qu'en 4K : les fichiers s'envoient beaucoup plus vite et la qualité reste parfaite pour les Reels.
+
+## 3. Demander des modifications
 Parle normalement, par exemple :
-- « Moins de coupes, c'est trop rapide »
-- « Plus nerveux, coupe davantage »
+- « Moins de coupes, c'est trop rapide » / « Plus nerveux »
 - « Remets la phrase sur les hashtags »
-- « Change la couleur des titres en orange »
-- « Mets les titres en blanc »
+- « Change la couleur des titres en orange » / « Mets les titres en blanc »
 - « Sous-titres plus petits »
-- « Enlève la to-do liste et mets plutôt des pastilles »
+- « Plus doux, comme ma vidéo Black Friday » / « Plus dynamique, comme la vidéo Claude »
+- « Enlève la to-do liste et mets une liste manuscrite »
 - « Ajoute un zoom quand je dis "le plus important" »
 - « Change l'appel à l'action : bouton "COMMENTE REELS" »
-- « Refais juste la vidéo finale »
+- « Donne-moi aussi les animations sur fond transparent »
 
-Après chaque correction, Claude te proposera de **retenir ta préférence** pour les prochaines vidéos. Réponds « oui » et ce sera mémorisé.
+Après chaque correction, Claude te propose de **retenir ta préférence** : réponds « oui » et elle est enregistrée dans ton dépôt GitHub pour toutes tes prochaines vidéos.
 
-## 3. Retoucher dans CapCut
+## 4. Retoucher dans CapCut
 1. Importe `…_sans_animations.mp4` sur la piste principale.
-2. Ajoute `…_animations.mov` **par-dessus**, à 0:00 (fond transparent : on voit ta vidéo dessous).
+2. (Si tu l'as demandé) ajoute `…_animations.mov` par-dessus, à 0:00.
 3. Ajoute `…_effets_sonores.wav` en piste audio, à 0:00.
-Tout est déjà synchronisé. Les zooms, eux, ne sont que dans la version finale : le résumé indique leurs minutages si tu veux les refaire dans CapCut.
+Tout est déjà synchronisé.
 
-## 4. Bon à savoir
-- Tout est **gratuit** et fonctionne **sur ton Mac** : tes vidéos ne sont envoyées nulle part.
-- La première transcription télécharge un modèle (~1,5 Go), une seule fois.
-- Le rendu prend environ 5 à 10 fois la durée de la vidéo (1 min de vidéo ≈ 5 à 10 min).
-- Tu peux supprimer le dossier `montage_travail/` une fois la vidéo validée.
-- Pour changer ton identité visuelle de façon permanente (couleurs, polices, nom du lower third), dis-le simplement à Claude.
+## 5. Bon à savoir
+- Tout est **gratuit** (Whisper, FFmpeg, Remotion — licence gratuite pour les indépendants).
+- Une vidéo d'1 min 30 prend environ **10 minutes** en tout (transcription + rendu).
+- Les deux styles de référence sont enregistrés : **dynamique** (vidéo « Claude ») et **doux** (vidéo « Black Friday »).
