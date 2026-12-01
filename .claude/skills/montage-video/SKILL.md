@@ -1,0 +1,119 @@
+---
+name: montage-video
+description: Monte automatiquement les vidéos verticales (Reels/TikTok/Shorts) de Maritchu à partir d'un dossier de rushes. Transcription locale (Whisper), coupe des silences, hésitations et prises ratées, motion design dans sa charte (titres, mots-clés, chiffres, to-do liste, lower third, zooms, transitions, appel à l'action), sous-titres animés, effets sonores, rendu MP4 + versions pour CapCut. À utiliser dès qu'elle demande de "monter", "éditer", "faire le montage" d'une vidéo ou d'un dossier de rushes, ou de modifier un montage déjà fait ("moins de coupes", "change la couleur des titres"…).
+---
+
+# Montage vidéo — style Maritchu · Coach Instagram
+
+Tu montes des vidéos verticales 9:16 en français (tutos et conseils Instagram, face caméra, tournées au téléphone).
+L'utilisatrice n'est **pas développeuse** : parle-lui simplement, en français, sans jargon, et ne lui montre pas de code.
+
+`SKILL` = le dossier qui contient ce fichier (`~/.claude/skills/montage-video` ou `<dépôt>/.claude/skills/montage-video`) — `PY=$SKILL/.venv/bin/python`
+
+### Où arrivent les rushes ?
+- **Session cloud (claude.ai/code, cas habituel de Maritchu)** : elle envoie les vidéos en pièces jointes ; elles sont dans `/root/.claude/uploads/<session>/` (le chemin apparaît dans son message avec `@`). Copie-les dans un dossier de travail `~/montages/<nom-court>/` en les renommant `01.mp4`, `02.mp4`… **dans l'ordre où elle les a envoyées** (ignore les doublons identiques : compare avec `md5sum`). Les images/vidéos d'illustration qu'elle désigne comme B-roll vont dans `~/montages/<nom-court>/broll/`.
+- **Sur un ordinateur** : le dossier qu'elle indique.
+- À la fin, en cloud, **envoie-lui les fichiers** avec l'outil SendUserFile (la vidéo finale d'abord, puis la version sans animations et les effets sonores si elle retouche dans CapCut) et colle le résumé dans ta réponse.
+
+**Avant tout, lis `$SKILL/PREFERENCES.md`** : ce sont ses préférences apprises, elles priment sur ce fichier.
+
+## 0. Vérifications (rapide)
+- Si `$SKILL/.venv` ou `$SKILL/remotion/node_modules` n'existe pas → lance `bash $SKILL/scripts/install.sh` (si Homebrew manque, donne-lui la ligne à coller dans le Terminal).
+- Repère le dossier de rushes (chemin donné, ou demande-le). Les fichiers sont pris **dans l'ordre alphabétique** des noms.
+
+## 1. Questions à poser AVANT de monter (une seule fois, groupées)
+1. **L'appel à l'action de fin** (obligatoire, change à chaque vidéo) : texte du bouton + petite phrase. Ex. bouton « MA MÉTHODE », phrase « Toutes les infos en description ». Propose 2 idées adaptées au sujet si elle n'en a pas.
+2. (Facultatif) Un titre d'accroche particulier ? Sinon tu le choisis d'après la première phrase.
+Ne pose pas d'autres questions : tout le reste est décidé par ce skill et ses préférences.
+
+## 2. Préparer et transcrire
+```bash
+$PY $SKILL/scripts/prepare.py "<dossier>"
+```
+→ crée `<dossier>/montage_travail/` avec `clips.txt` (une ligne par phrase : `#id rush début-fin texte`) et `edl.json`.
+
+## 3. Décider des coupes (c'est toi qui juges)
+Lis `clips.txt` en entier, puis modifie `edl.json` avec un petit script Python (`keep`, `reason`, `drop_words`) :
+- **Prises répétées** : si une phrase (ou son début) est redite plus loin, **garde la DERNIÈRE prise** complète et mets `keep: false, reason: "prise répétée"` sur les précédentes. Compare le sens, pas seulement les mots exacts.
+- **Phrases ratées / faux départs** : phrase coupée net, « attends », « je recommence », « non… », « coupe ça », bafouillage → `keep: false, reason: "phrase ratée"`.
+- **Faux départ au début d'une phrase** gardée (« je vais vous, je vais vous montrer ») → ajoute les indices des mots en trop dans `drop_words`.
+- Hésitations (euh, hum) : déjà marquées automatiquement dans `drop_words` ; vérifie seulement.
+- Hors-sujet évident en début/fin de rush (« c'est bon ça tourne ? ») → `keep: false, reason: "hors sujet"`.
+- En cas de doute, **garde** (elle peut demander plus de coupes).
+- Rythme : `settings.max_pause` (0.2 = dynamique par défaut), `pad_before`/`pad_after` (respiration autour des mots).
+
+Puis :
+```bash
+$PY $SKILL/scripts/cut.py "<dossier>"
+```
+→ `montage_travail/cut.mp4` + `timeline.txt` (texte du montage avec minutages **de la vidéo coupée**).
+
+## 3 bis. Corriger les fautes de transcription (sous-titres)
+Relis `timeline.txt` : Whisper fait des erreurs (mots mal entendus, accords, noms propres comme « Canva », « CapCut », « Reels »).
+Corrige directement le champ `"w"` des mots concernés dans `montage_travail/words_cut.json` **sans toucher aux minutages** (petit script Python). Si un mot mal entendu doit devenir deux mots, garde-le en un seul `"w"` avec un espace. Ne réécris pas son style oral : corrige seulement ce qui est faux.
+
+## 4. Écrire le plan d'animations `montage_travail/motion.json`
+Lis `timeline.txt` et `words_cut.json` (minutage exact de chaque mot). Tous les temps sont en **secondes dans la vidéo coupée**.
+Catalogue complet, paramètres et règles de placement : **`$SKILL/ANIMATIONS.md`** (lis-le à chaque montage).
+
+Structure :
+```json
+{
+  "sous_titres": true,
+  "lower_third": {"nom": "Maritchu", "titre": "Coach Instagram", "start": 2.8, "end": 6.3},
+  "events": [ {"type": "titre_intro", "start": 0, "end": 2.4, "surtitre": "...", "titre": "..."}, ... ]
+}
+```
+Règles de style (dans l'esprit de la vidéo de référence) :
+- **Titre d'intro** sur la 1re phrase (0 s → fin de la 1re phrase, max 3 s) : 1 à 2 mots forts + surtitre.
+- **Lower third** juste après l'intro (≈ 3,5 s), pas en même temps qu'un autre élément en bas.
+- Un élément graphique toutes les **4 à 7 secondes** environ — jamais deux éléments dans la zone du haut en même temps ; ≥ 0,3 s entre deux.
+- Chaque élément démarre **sur le mot prononcé** (`s` du mot dans words_cut.json), dure le temps de l'idée (1,5–3 s).
+- **Chiffre cité** (« 3 astuces », « 10 000 abonnés », « 50 % ») → `chiffre` systématiquement.
+- **Énumération / étapes / liste** → `todo` (chaque ligne cochée au moment où elle est dite, champ `at`). Énumération rapide de mots courts → `pastilles`.
+- **Zooms** : un toutes les 6–10 s sur les phrases importantes, en alternant `doux` et `punch` ; `viseur` au maximum 1 fois.
+- **Transitions plein écran** : seulement entre deux grandes parties (« deuxième astuce », « passons à… »), 1,0–1,4 s, 1 à 3 par vidéo. Pour un changement léger → `flash`.
+- **Appel à l'action** sur la (les) dernière(s) phrase(s), avec le texte qu'elle t'a donné (`cta`).
+- Mots-clés : courts (1–2 mots, ≤ 12 lettres par ligne). Style `or` pour l'émotion/le positif, `marque` sinon, `orange` pour une alerte.
+
+## 5. Contrôle visuel avant le rendu complet
+```bash
+$PY $SKILL/scripts/render.py "<dossier>" --apercu 1,4.5,9,...
+```
+Choisis 6–10 instants (un par animation). Regarde les images (`montage_travail/apercu/*.png`) avec l'outil Read : textes lisibles, rien de coupé, pas de chevauchement avec le visage ou les sous-titres. Corrige `motion.json` si besoin.
+
+## 6. Rendu final
+```bash
+$PY $SKILL/scripts/render.py "<dossier>" --nom <nom_court_sans_espaces>
+```
+Produit dans `<dossier>/exports/` : `_final.mp4`, `_sans_animations.mp4`, `_effets_sonores.wav`, `_resume.md`.
+- `--seulement final` : ne refait que la vidéo finale (retouches, plus rapide).
+- `--seulement overlay` : **sur demande uniquement**, la couche animations + sous-titres sur fond transparent `_animations.mov` (ProRes 4444, ≈ 10 Mo par seconde : préviens-la de la taille).
+
+## 7. Compte rendu à l'utilisatrice
+Court et clair : durée avant → après, ce qui a été coupé (prises ratées avec minutages), les animations ajoutées (minutages), où sont les fichiers, et comment les utiliser dans CapCut (voir fin du résumé). Termine par : « Dis-moi ce que tu veux changer. »
+
+## 8. Retouches et mémorisation des préférences
+Quand elle demande une modification, applique-la puis refais seulement ce qui est nécessaire :
+| Demande | Action |
+|---|---|
+| « moins de coupes » / « plus respirant » | `edl.json` → `max_pause` 0.35–0.5, `pad_after` 0.2 ; relance cut.py puis render |
+| « plus de coupes » / « plus nerveux » | `max_pause` 0.1, `pad_after` 0.1 |
+| « remets la phrase … » | `keep: true` sur le clip concerné |
+| « change la couleur des titres » | une vidéo : `"style"` ou `"theme"` dans motion.json ; toujours : `remotion/src/brand.ts` |
+| « sous-titres plus petits / ailleurs » | `remotion/src/components/Subtitles.tsx` (`fontSize`) ou `LAYOUT.subtitleY` dans brand.ts |
+| « moins d'animations » | retire des events dans motion.json |
+| « titres en blanc » | `"theme": "sombre"` dans motion.json (`"clair"` = textes bleu nuit) |
+
+**Après chaque correction**, demande-lui : « Veux-tu que je retienne ça pour tes prochaines vidéos ? ». Si oui :
+- ajoute une ligne datée dans `$SKILL/PREFERENCES.md` (règle claire et réutilisable) ;
+- si c'est un réglage de style permanent, modifie aussi le fichier concerné (brand.ts, Subtitles.tsx, valeurs par défaut de edl dans prepare.py…) ;
+- **si le skill est dans un dépôt GitHub** (session cloud) : son « oui » vaut accord pour enregistrer — fais un commit sur la branche `main` (message en français, ex. « Préférence : sous-titres plus petits ») et pousse-le (`git push origin main`), sinon la préférence sera perdue à la fin de la session ;
+- confirme ce qui a été mémorisé en une phrase.
+Ne modifie jamais PREFERENCES.md sans son accord.
+
+## Dépannage
+- Rendu lent : normal (≈ 2 à 4× la durée de la vidéo). `--seulement final` pour aller plus vite.
+- Si `.venv` ou `remotion/node_modules` manque en session cloud : lance `bash $SKILL/scripts/install.sh` (≈ 2 min).
+- Transcription peu fiable (mots inventés) : `MONTAGE_WHISPER=large-v3` (plus lent, plus précis) ou `small` (plus rapide).
+- Les fichiers de travail (`montage_travail/`) peuvent être supprimés une fois la vidéo validée.
