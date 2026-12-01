@@ -40,7 +40,7 @@ Lis `clips.txt` en entier, puis modifie `edl.json` avec un petit script Python (
 - Hésitations (euh, hum) : déjà marquées automatiquement dans `drop_words` ; vérifie seulement.
 - Hors-sujet évident en début/fin de rush (« c'est bon ça tourne ? ») → `keep: false, reason: "hors sujet"`.
 - En cas de doute, **garde** (elle peut demander plus de coupes).
-- Rythme : `settings.max_pause` (0.2 = dynamique par défaut), `pad_before`/`pad_after` (respiration autour des mots).
+- Rythme : `settings.max_pause` (0.08 = serré par défaut), `pad_before` 0.05 / `pad_after` 0.1 (respiration autour des mots).
 
 Puis :
 ```bash
@@ -93,9 +93,20 @@ Choisis 6–10 instants (un par animation). Regarde les images (`montage_travail
 ```bash
 $PY $SKILL/scripts/render.py "<dossier>" --nom <nom_court_sans_espaces>
 ```
-Produit dans `<dossier>/exports/` : `_final.mp4`, `_sans_animations.mp4`, `_effets_sonores.wav`, `_resume.md`.
+Produit dans `<dossier>/exports/` (**à envoyer à chaque fois**, c'est son « kit CapCut ») :
+- `_final.mp4` — la vidéo prête à publier
+- `_sans_animations.mp4` — le montage seul
+- `_animations_fond_vert.mp4` — animations + sous-titres sur fond vert (≈ 3 Mo, incrustation chromatique dans CapCut, marche aussi sur téléphone)
+- `_effets_sonores.wav` — les bruitages seuls
+- `_sous_titres.srt` — les sous-titres en texte, importables et modifiables dans CapCut
+- `_resume.md` — coupes, ajouts, mode d'emploi CapCut
+
+Options :
 - `--seulement final` : ne refait que la vidéo finale (retouches, plus rapide).
-- `--seulement overlay` : **sur demande uniquement**, la couche animations + sous-titres sur fond transparent `_animations.mov` (ProRes 4444, ≈ 10 Mo par seconde : préviens-la de la taille).
+- `--calque-sans-sous-titres` : couche fond vert SANS sous-titres (si elle refait les sous-titres dans CapCut avec le .srt).
+- `--seulement alpha` : sur demande, vraie transparence `_animations_transparentes.mov` (≈ 80 Mo/min).
+
+Si tu modifies les coupes après avoir écrit motion.json, `cut.py` **recale automatiquement** les animations sur la nouvelle timeline (vérifie quand même avec des aperçus).
 
 ## 7. Compte rendu à l'utilisatrice
 Court et clair : durée avant → après, ce qui a été coupé (prises ratées avec minutages), les animations ajoutées (minutages), où sont les fichiers, et comment les utiliser dans CapCut (voir fin du résumé). Termine par : « Dis-moi ce que tu veux changer. »
@@ -104,8 +115,8 @@ Court et clair : durée avant → après, ce qui a été coupé (prises ratées 
 Quand elle demande une modification, applique-la puis refais seulement ce qui est nécessaire :
 | Demande | Action |
 |---|---|
-| « moins de coupes » / « plus respirant » | `edl.json` → `max_pause` 0.35–0.5, `pad_after` 0.2 ; relance cut.py puis render |
-| « plus de coupes » / « plus nerveux » | `max_pause` 0.1, `pad_after` 0.1 |
+| « moins de coupes » / « plus respirant » | `edl.json` → `max_pause` 0.2–0.35, `pad_after` 0.14–0.2 ; relance cut.py puis render |
+| « plus de coupes » / « coupe plus les blancs » | `max_pause` 0.04, `pad_before` 0.04, `pad_after` 0.08 (attention à ne pas couper la fin des mots : vérifie en re-transcrivant cut.mp4) |
 | « remets la phrase … » | `keep: true` sur le clip concerné |
 | « change la couleur des titres » | une vidéo : `"style"` ou `"theme"` dans motion.json ; toujours : `remotion/src/brand.ts` |
 | « sous-titres plus petits / ailleurs » | `remotion/src/components/Subtitles.tsx` (`fontSize`) ou `LAYOUT.subtitleY` dans brand.ts |

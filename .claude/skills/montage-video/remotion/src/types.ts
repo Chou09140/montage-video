@@ -14,6 +14,7 @@ export type MontageProps = {
   duration: number; // secondes
   theme: "clair" | "sombre"; // clair = vidéo claire -> textes foncés
   words: Word[];
+  fond?: string; // couleur de fond en mode "overlay" (ex. "#00FF00" pour l'incrustation dans CapCut)
   motion: {
     sous_titres?: boolean;
     lower_third?: { nom: string; titre: string; start: number; end?: number } | null;

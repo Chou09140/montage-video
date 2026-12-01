@@ -36,11 +36,21 @@ Parle normalement, par exemple :
 
 Après chaque correction, Claude te propose de **retenir ta préférence** : réponds « oui » et elle est enregistrée dans ton dépôt GitHub pour toutes tes prochaines vidéos.
 
-## 4. Retoucher dans CapCut
-1. Importe `…_sans_animations.mp4` sur la piste principale.
-2. (Si tu l'as demandé) ajoute `…_animations.mov` par-dessus, à 0:00.
-3. Ajoute `…_effets_sonores.wav` en piste audio, à 0:00.
-Tout est déjà synchronisé.
+## 4. Retoucher dans CapCut (kit fourni à chaque montage)
+Tu reçois toujours, en plus de la vidéo finale :
+- `…_sans_animations.mp4` : le montage brut (coupes faites)
+- `…_animations_fond_vert.mp4` : les animations et sous-titres sur fond vert
+- `…_effets_sonores.wav` : les bruitages
+- `…_sous_titres.srt` : les sous-titres en texte
+
+Dans CapCut (téléphone ou ordinateur), tout se place à **0:00** :
+1. Nouveau projet → importe `…_sans_animations.mp4`.
+2. **Superposition** → ajoute `…_animations_fond_vert.mp4`, mets-le en plein écran, puis **Supprimer l'arrière-plan → Incrustation chromatique** (Chroma key) → touche le vert → intensité ≈ 20–30.
+3. **Audio** → ajoute `…_effets_sonores.wav`.
+4. Tu peux maintenant déplacer, couper, ajouter de la musique…
+Pour retoucher le texte des sous-titres toi-même : demande « le calque sans sous-titres », puis dans CapCut **Texte → Sous-titres → Importer** le fichier `.srt`.
+
+ℹ️ Un vrai « projet CapCut » tout prêt n'est pas possible : CapCut garde son format de projet fermé et chiffré. Le kit ci-dessus est la solution la plus proche.
 
 ## 5. Bon à savoir
 - Tout est **gratuit** (Whisper, FFmpeg, Remotion — licence gratuite pour les indépendants).

@@ -228,6 +228,48 @@ def apply_corrections(work, words):
     return words
 
 
+def retime_motion(work, old_words, new_words):
+    """Après un nouveau découpage, recale motion.json sur la nouvelle timeline (en suivant les mots)."""
+    import difflib
+    mp = work / "motion.json"
+    if not mp.exists() or not old_words:
+        return
+    a = [w["w"] for w in old_words]
+    b = [w["w"] for w in new_words]
+    pairs = []
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            pairs.append((old_words[blk.a + k]["s"], new_words[blk.b + k]["s"]))
+    if len(pairs) < 2:
+        return
+    pairs.sort()
+    xs, ys = [p[0] for p in pairs], [p[1] for p in pairs]
+
+    def f(t):
+        import bisect
+        i = bisect.bisect_left(xs, t)
+        if i <= 0:
+            return max(0.0, ys[0] + (t - xs[0]))
+        if i >= len(xs):
+            return ys[-1] + (t - xs[-1])
+        x0, x1, y0, y1 = xs[i - 1], xs[i], ys[i - 1], ys[i]
+        return y0 + (t - x0) if t - x0 < x1 - t else y1 - (x1 - t)
+
+    m = json.loads(mp.read_text())
+    evs = list(m.get("events", []))
+    if m.get("lower_third"):
+        evs.append(m["lower_third"])
+    for ev in evs:
+        old_start, old_end = ev["start"], ev.get("end")
+        ev["start"] = round(f(old_start), 2)
+        if old_end is not None:
+            ev["end"] = round(max(ev["start"] + 0.4, f(old_end)), 2)
+        for it in ev.get("items", []):
+            it["at"] = round(f(it["at"]), 2)
+    mp.write_text(json.dumps(m, ensure_ascii=False, indent=1))
+    print("Animations recalées sur le nouveau montage (motion.json)")
+
+
 def main():
     global WORK
     folder = Path(sys.argv[1]).expanduser().resolve()
@@ -273,6 +315,9 @@ def main():
             e = iv["out"] + min(iv["b"] - iv["a"], w["e"] - iv["a"])
             words.append({"w": w["w"], "s": round(s, 3), "e": round(max(e, s + 0.05), 3), "clip": w["clip"]})
     words = apply_corrections(work, words)
+    old_wc = work / "words_cut.json"
+    old_words = json.loads(old_wc.read_text())["words"] if old_wc.exists() else []
+    retime_motion(work, old_words, words)
     total = intervals[-1]["out"] + intervals[-1]["b"] - intervals[-1]["a"]
     (work / "words_cut.json").write_text(json.dumps({"duration": round(total, 3), "fps": FPS, "words": words},
                                                     ensure_ascii=False, indent=1))

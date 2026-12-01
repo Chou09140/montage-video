@@ -102,7 +102,7 @@ const Graphic: React.FC<{ ev: MotionEvent; dur: number; theme: "clair" | "sombre
   }
 };
 
-export const Montage: React.FC<MontageProps> = ({ mode, video, theme, words, motion }) => {
+export const Montage: React.FC<MontageProps> = ({ mode, video, theme, words, motion, fond }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -118,7 +118,7 @@ export const Montage: React.FC<MontageProps> = ({ mode, video, theme, words, mot
     .map((e) => [e.start, endOf(e)]);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: mode === "final" ? "#000" : "transparent" }}>
+    <AbsoluteFill style={{ backgroundColor: mode === "final" ? "#000" : fond ?? "transparent" }}>
       {mode === "final" ? (
         <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "50% 38%" }}>
           <OffthreadVideo src={staticFile(video)} />

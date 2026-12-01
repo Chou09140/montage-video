@@ -179,7 +179,7 @@ def main():
         c["id"] = k
 
     (work / "transcript.json").write_text(json.dumps({"files": files}, ensure_ascii=False, indent=1))
-    edl = {"settings": {"pad_before": 0.08, "pad_after": 0.14, "max_pause": 0.2},
+    edl = {"settings": {"pad_before": 0.05, "pad_after": 0.1, "max_pause": 0.08},
            "clips": clips}
     (work / "edl.json").write_text(json.dumps(edl, ensure_ascii=False, indent=1))
 

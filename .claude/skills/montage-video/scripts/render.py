@@ -62,8 +62,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--apercu", default="")
-    ap.add_argument("--seulement", default="", help="final, overlay, sfx, plain (séparés par des virgules) ; défaut : final,plain,sfx")
+    ap.add_argument("--seulement", default="", help="final, plain, sfx, overlay (fond vert), srt, alpha (transparent) ; défaut : final,plain,sfx,overlay,srt")
     ap.add_argument("--nom", default="")
+    ap.add_argument("--calque-sans-sous-titres", action="store_true",
+                    help="la couche CapCut (fond vert) sans les sous-titres (si elle les refait avec le .srt)")
     a = ap.parse_args()
 
     folder = Path(a.folder).expanduser().resolve()
@@ -118,7 +120,7 @@ def main():
         return
 
     # Par défaut : finale + sans animations + effets sonores. La couche transparente (très lourde) sur demande.
-    default = os.environ.get("MONTAGE_EXPORTS", "final,plain,sfx")
+    default = os.environ.get("MONTAGE_EXPORTS", "final,plain,sfx,overlay,srt")
     todo = set((a.seulement or default).split(","))
     if "final" in todo:
         print("Rendu de la vidéo finale…")
@@ -127,9 +129,24 @@ def main():
     if "plain" in todo:
         shutil.copy(work / "cut.mp4", exports / f"{name}_sans_animations.mp4")
     if "overlay" in todo:
+        # Kit CapCut : animations + sous-titres sur fond VERT (léger, compatible téléphone et ordinateur)
+        print("Rendu des animations sur fond vert (pour CapCut)…")
+        pv = work / "props_overlay_vert.json"
+        mo = dict(motion, sous_titres=False) if a.calque_sans_sous_titres else motion
+        pv.write_text(json.dumps(dict(base, mode="overlay", fond="#00FF00", motion=mo), ensure_ascii=False))
+        remotion(["render"] + common + [str(exports / f"{name}_animations_fond_vert.mp4"), f"--props={pv}",
+                  "--codec=h264", "--crf=18", "--pixel-format=yuv420p", "--muted"] + pub)
+    if "alpha" in todo:
+        # Sur demande : vraie transparence (codec Animation, ~80 Mo/min)
         print("Rendu des animations sur fond transparent…")
-        remotion(["render"] + common + [str(exports / f"{name}_animations.mov"), f"--props={props('overlay')}",
+        tmp = work / "animations_prores.mov"
+        remotion(["render"] + common + [str(tmp), f"--props={props('overlay')}",
                   "--codec=prores", "--prores-profile=4444", "--pixel-format=yuva444p10le", "--image-format=png", "--muted"] + pub)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-c:v", "qtrle", "-pix_fmt", "argb",
+                        str(exports / f"{name}_animations_transparentes.mov")], check=True)
+        tmp.unlink()
+    if "srt" in todo:
+        write_srt(wc["words"], exports / f"{name}_sous_titres.srt")
     if "sfx" in todo:
         print("Export de la piste d'effets sonores…")
         remotion(["render"] + common + [str(exports / f"{name}_effets_sonores.wav"), f"--props={props('sfx')}", "--codec=wav"] + pub)
@@ -162,6 +179,37 @@ def describe(ev):
     if t == "image": return f"{ev.get('fichier')} ({ev.get('mode', 'plein')})"
     if t == "cta": return f"bouton « {ev.get('bouton')} » — {ev.get('texte', '')}"
     return ""
+
+
+def write_srt(words, out):
+    """Sous-titres au format SRT (importables et modifiables dans CapCut), mêmes groupes que la vidéo."""
+    MAX_CHARS, MAX_WORDS = 32, 6
+    groups, cur = [], []
+    for w in words:
+        prev = cur[-1] if cur else None
+        ln = len(" ".join(x["w"] for x in cur)) + len(w["w"]) + 1
+        if prev and (ln > MAX_CHARS or len(cur) >= MAX_WORDS or w["s"] - prev["e"] > 0.35 or w.get("clip") != prev.get("clip")):
+            groups.append(cur); cur = []
+        cur.append(w)
+        if w["w"][-1:] in ".!?…":
+            groups.append(cur); cur = []
+        elif w["w"][-1:] in ",;:" and len(cur) >= 3 and len(" ".join(x["w"] for x in cur)) > 12:
+            groups.append(cur); cur = []
+    if cur:
+        groups.append(cur)
+
+    def ts(t):
+        ms = int(round(max(0, t) * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+    lines = []
+    for i, g in enumerate(groups):
+        end = g[-1]["e"] + 0.3
+        if i + 1 < len(groups):
+            end = min(end, groups[i + 1][0]["s"])
+        txt = " ".join(w["w"] for w in g).rstrip(".,;:")
+        lines += [str(i + 1), f"{ts(g[0]['s'])} --> {ts(end)}", txt, ""]
+    out.write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_summary(folder, work, exports, name, motion, wc):
@@ -207,12 +255,12 @@ def write_summary(folder, work, exports, name, motion, wc):
     for f in sorted(exports.glob(f"{name}_*")):
         if f.suffix != ".md":
             L.append(f"- `{f.name}` ({f.stat().st_size / 1e6:.1f} Mo)")
-    if (exports / f"{name}_animations.mov").exists():
-        L += ["", "> Pour CapCut : importer `_sans_animations.mp4` sur la piste principale, `_animations.mov` en superposition",
-              "> (au-dessus, à 0:00) et `_effets_sonores.wav` en piste audio à 0:00. Tout est déjà synchronisé."]
-    else:
-        L += ["", "> Pour retoucher dans CapCut : `_sans_animations.mp4` + `_effets_sonores.wav` (à 0:00).",
-              "> La couche d'animations sur fond transparent peut être générée sur demande (fichier lourd)."]
+    L += ["", "## 🎞️ Kit CapCut (tout est synchronisé, tout se place à 0:00)", "",
+          "1. `_sans_animations.mp4` sur la piste principale.",
+          "2. `_animations_fond_vert.mp4` en **superposition** (Incrustation) au-dessus, puis **Supprimer l'arrière-plan → Incrustation chromatique**, choisir le vert, intensité ≈ 20–30.",
+          "3. `_effets_sonores.wav` en piste audio.",
+          "4. (Facultatif) pour modifier le texte des sous-titres dans CapCut : importer `_sous_titres.srt` (Texte → Sous-titres → Importer) et demander à Claude une version des animations sans sous-titres.",
+          "", "> Vraie transparence (sans fond vert, ~80 Mo/min) disponible sur demande : `_animations_transparentes.mov`."]
     out = exports / f"{name}_resume.md"
     out.write_text("\n".join(L))
     print("\n".join(L))
