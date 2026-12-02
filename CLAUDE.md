@@ -41,6 +41,7 @@ tes skills, lis `.claude/skills/studio-carrousel/SKILL.md`) : il dit où on en e
 Si le studio de montage est aussi installé ici, le menu propose les deux : monter une vidéo, faire un carrousel,
 faire un set de stories.
 - Où on en est : `.studio/carrousel/progression.json`.
+- Ses carrousels et stories finis partent aussi dans son Canva (Importations), à chaque fois : `.claude/skills/studio-carrousel/reference/canva.md`.
 - Dossiers : `Carrousels/<date sujet>/` et `Stories/<date sujet>/` (images prêtes à poster),
   `Photos/` ses photos, `Ma marque/` son profil, `Direction artistique/` sa DA.
 <!-- /kit-carrousel -->

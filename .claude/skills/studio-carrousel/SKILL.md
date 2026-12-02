@@ -89,6 +89,7 @@ Les noms contiennent des espaces et des accents : dans les commandes, toujours e
 quelque chose, dis-lui où avec le vrai nom de son dossier (« Ton carrousel est rangé dans Création de contenu ›
 Carrousels › 2026-11-03 3 erreurs »). Ne crée pas d'autres dossiers à la racine sans lui demander.
 - Hors du dossier, dans `~/studio-outils/` : le Python du kit et ses polices (le même dossier que le kit Montage).
+- Ses images finies partent aussi dans son Canva, à chaque fois : [reference/canva.md](reference/canva.md).
 - Toutes les commandes : [reference/outils.md](reference/outils.md). Écrire des textes qui vendent :
   [reference/ecriture.md](reference/ecriture.md). Le format d'un carrousel ou d'un set de stories (les modèles de
   slides) : en tête de `.studio/carrousel/outils/fabriquer.py`, et des exemples dans [modeles/exemples/](modeles/exemples/).

@@ -84,6 +84,8 @@ propose de valider dès que ça lui plaît.
 `$PY -I $OUTILS/apercus.py choisir "Carrousels/<dossier>/propositions" <lettre>` → `slide-01.png`… dans
 `Carrousels/<dossier>/`. Ouvre ce dossier pour elle (Mac `open "<dossier>"`, Windows `explorer.exe "<dossier>"`) et
 dis-lui où il est avec le vrai nom de son dossier.
+**Toujours ensuite : envoie les images dans son Canva** (son choix permanent) : [reference/canva.md](reference/canva.md).
+Dans le cloud (pas de dossier à ouvrir) : envoie-lui aussi les images dans la conversation.
 **La description du post (la légende) : seulement si elle en a besoin** (choix de la créatrice du kit). Ne l'écris pas
 d'office : demande-lui (à cocher) « Tu veux qu'on regarde ensemble pour écrire la description de ton post ? » :
 « Oui, aide-moi » / « Non merci, je l'écris moi-même ». Si oui : écris-la avec ses mots (`legende` dans le `.json`
