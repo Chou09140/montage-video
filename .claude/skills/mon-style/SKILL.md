@@ -14,7 +14,7 @@ Avant chaque montage, lui demander (question à cocher) : **D — Animé et huma
 - **D — Animé et humain** (par défaut, [style.json](style.json)) : tutos, conseils, astuces. Sous-titres
   « signature » (petits mots + mot fort en grand dans Fraunces), mot dit souligné, cartes et checklist, grain léger.
 - **C — Confidence** : vidéos plus personnelles et posées. Mettre le contenu de [style-C.json](style-C.json) dans la
-  clé `"style"` de l'effets.json de la vidéo : sous-titres sur une ligne, mot souligné, mot fort en Manrope très gras,
+  clé `"style"` de l'effets.json de la vidéo : sous-titres sur une ligne, mot souligné, mot fort en Open Sans très gras,
   pas de rebond, peu d'effets (un titre et c'est tout).
 
 ## Règle d'or : doser selon le contenu
@@ -25,7 +25,7 @@ un titre et c'est tout). Les animations ne cachent jamais son visage.
 ## Sa DA (planche : Direction artistique/planche-da.png)
 - Couleurs : lin #F5F1EA (fond, ~60 %), bleu brume #DCE5EA (doux, ~25 %), bleu nuit #1F3A4D (titres et textes,
   ~10 %), terracotta #B3693A (accent, ~5 % : bouton, mot fort, point final), bleu ardoise #6B7F8C (textes secondaires).
-- Polices : Fraunces (titres), Manrope (textes et sous-titres), Caveat (accent : un mot écrit à la main par titre).
+- Polices : Fraunces (titres), Open Sans (textes et sous-titres), Caveat (accent : un mot écrit à la main par titre).
 - Signature des titres : un mot entre *étoiles* en Caveat, le point final en terracotta.
 - Mots à bien écrire : Maritchu.
 

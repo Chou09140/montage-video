@@ -1,0 +1,49 @@
+{
+ "titre": "Choisis tes polices",
+ "sousTitre": "Tes titres dans 3 polices qui ressemblent à Bugaki, tes textes en Open Sans.",
+ "rangees": [
+  {
+   "lettre": "A",
+   "nom": "Gloock",
+   "lignes": [
+    "La plus proche : large, bien noire, très chic."
+   ],
+   "images": [
+    ".studio/carrousel/apercus/images/duos-bugaki/A/slide-01.png",
+    ".studio/carrousel/apercus/images/duos-bugaki/A/slide-02.png",
+    ".studio/carrousel/apercus/images/duos-bugaki/A/story.png"
+   ]
+  },
+  {
+   "lettre": "B",
+   "nom": "Abril Fatface",
+   "lignes": [
+    "Plus contrastée, style magazine."
+   ],
+   "images": [
+    ".studio/carrousel/apercus/images/duos-bugaki/B/slide-01.png",
+    ".studio/carrousel/apercus/images/duos-bugaki/B/slide-02.png",
+    ".studio/carrousel/apercus/images/duos-bugaki/B/story.png"
+   ]
+  },
+  {
+   "lettre": "C",
+   "nom": "Rozha One",
+   "lignes": [
+    "Ronde et généreuse, un peu rétro."
+   ],
+   "images": [
+    ".studio/carrousel/apercus/images/duos-bugaki/C/slide-01.png",
+    ".studio/carrousel/apercus/images/duos-bugaki/C/slide-02.png",
+    ".studio/carrousel/apercus/images/duos-bugaki/C/story.png"
+   ]
+  }
+ ],
+ "couleurs": {
+  "fond": "#F5F1EA",
+  "fonce": "#1F3A4D",
+  "accent": "#B3693A",
+  "surAccent": "#FFFFFF"
+ },
+ "ecrit": 1796211662.2795577
+}

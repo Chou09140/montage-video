@@ -1,0 +1,14 @@
+{
+ "marque": "Maritchu Community manager",
+ "titre": "Proches de Bugaki, en gratuit",
+ "sousTitre": "Tes titres dans 3 polices qui ressemblent à Bugaki, tes textes en Open Sans.",
+ "palette": {"fond": "#F5F1EA", "doux": "#DCE5EA", "fonce": "#1F3A4D", "accent": "#B3693A", "surAccent": "#FFFFFF", "nuance": "#6B7F8C"},
+ "titre_exemple": "",
+ "titre": "3 erreurs qui vident ton *gîte*.",
+ "texte": "Tes futurs vacanciers veulent voir [qui les accueille] avant de réserver.",
+ "duos": [
+  {"lettre": "A", "nom": "Gloock", "lignes": ["La plus proche : large, bien noire, très chic."], "titre": "Gloock", "texte": "Open Sans", "accent": "Caveat"},
+  {"lettre": "B", "nom": "Abril Fatface", "lignes": ["Plus contrastée, style magazine."], "titre": "Abril Fatface", "texte": "Open Sans", "accent": "Caveat"},
+  {"lettre": "C", "nom": "Rozha One", "lignes": ["Ronde et généreuse, un peu rétro."], "titre": "Rozha One", "texte": "Open Sans", "accent": "Caveat"}
+ ]
+}
