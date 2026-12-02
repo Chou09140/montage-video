@@ -16,8 +16,10 @@ des prestations de CM aux hébergeurs, gîtes et prestataires d'activités, sûr
 Publie sur Instagram, Facebook, TikTok ; ton chaleureux et proche, tutoiement.
 Appel à l'action : différent à chaque vidéo, à lui demander.
 Son studio tourne dans le cloud (claude.ai/code, environnement « montage-video ») : son Mac de 2015 ne peut pas
-installer l'app Claude. Installation : `bash .studio/moteur/outils/installer-linux.sh tout` (Python du studio :
-`~/studio-outils/python/bin/python`). Pas de panneau de droite : les aperçus se montrent en page publiée (Artifact) ou en image.
+installer l'app Claude. Les outils s'installent tout seuls au début de chaque session (script de l'environnement) ;
+à la main : `bash .studio/moteur/outils/installer-linux.sh tout` (Python du studio :
+`~/studio-outils/python/bin/python`). Pas de panneau de droite ni d'éditeur visuel : les aperçus s'envoient en image (`apercus.py png`) ou en petite vidéo
+(`apercus.py mp4 styles`), et les retouches se demandent dans la conversation.
 
 ## Ma marque et mon style
 - Profil : `Ma marque/profil.md` — inspirations : `Ma marque/inspirations.md`
