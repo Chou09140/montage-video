@@ -42,6 +42,7 @@ un titre et c'est tout). Les animations ne cachent jamais son visage.
 ## Activé (à doser selon le contenu)
 - Sous-titres (D) : forme signature, mot fort dans la police de titre, mot dit souligné, taille normale.
 - Accroche : **selon le contenu, à décider avec elle à chaque vidéo** (résultat + phrase choc, question, ou direct).
+- Accroche sans sur-titre : **jamais de petit texte en capitales au-dessus du titre** (mettre `"surtitre": ""` dans l'effets.json ; son choix du 02/12/2026). Le titre seul, sans point final.
 - Animations qu'elle a choisies : 1 Accroche (le titre s'écrit au début), 2 Slide titre plein écran sur fond lin,
   5 Chiffre qui défile, 6 Checklist (vidéo en petit, liste cochée sur sa voix), 7 Note façon iPhone qui se coche
   (`bibliotheque` type `note`), 8 Titre autocollant (`bibliotheque` type `autocollant`).
