@@ -7,3 +7,13 @@ __pycache__/
 Carrousels/
 Stories/
 .studio/carrousel/apercus/
+
+# Vidéos trop lourdes pour la mémoire du dossier (limite GitHub) : seuls les fichiers de montage légers sont gardés
+Montage/1. Vidéos brutes/*.MOV
+Montage/1. Vidéos brutes/*.mov
+Montage/1. Vidéos brutes/*.mp4
+Montage/En cours/*/*.mov
+Montage/En cours/*/*.wav
+Montage/En cours/*/images/
+Montage/En cours/*/images2/
+Montage/Vidéos finies/*.mp4

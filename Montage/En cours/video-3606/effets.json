@@ -1,0 +1,18 @@
+{
+  "video": "derush.mov",
+  "duree": 132.667,
+  "texte": "Aujourd'hui on va parler d'un sujet qui est quand même assez [important] quand vous avez une activité, un hébergement. La première chose c'est déjà de construire une [stratégie] de création de contenu assez forte pour vous permettre après par la suite de justement pouvoir avoir plus de [facilité] à créer votre contenu, mais aussi que ce dernier ait plus d'[impact] aux yeux des personnes qui vont le voir. Donc il y a une chose qui est très importante quand on débute là-dedans, ça va être de venir construire en fait un petit peu tout ça. La première chose je pense qui est [clé] dans une stratégie de communication c'est avec les _piliers_ que vous allez mettre en avant. Donc on peut en avoir trois, on peut en avoir quatre, on peut en avoir cinq. Sur un hébergement c'est quand même bien d'en avoir [trois] on va dire. On pourrait par exemple mettre en pilier un, ça va être tout ce qui est votre [hébergement] en fait, ce que vous proposez, l'offre, on va avoir les chambres, les différents services, etc. En pilier deux, moi j'aime bien quand même parler aussi de ce qu'il y a à faire dans les [alentours]. Pourquoi ? Parce que c'est quand même un point assez important. Les personnes, quand vous avez un hébergement [insolite] bien évidemment, qui vont venir pour une expérience, mais quand vous avez un hébergement si je peux dire classique entre guillemets, l'avantage qu'ils vont faire en fait qu'ils vont aussi venir chez vous, c'est les services que vous allez proposer bien évidemment, mais aussi le [cadre] dans lequel ils vont se retrouver. Et dans ce cadre on parle aussi bien de [nature], d'activité à faire à proximité. Donc c'est quelque chose qui est assez important je pense à mettre en avant. Bien évidemment, comme je le répète souvent aux prestataires, ce n'est pas votre pilier numéro un, il faut bien entendre ça, c'est un pilier qui va venir justement [compléter] un petit peu la mise en avant de votre hébergement. Si vous avez besoin d'avoir un petit peu plus de renseignements par rapport à ce que vous proposez etc, je vous laisse m'envoyer un [_message_] et puis on pourra peut-être en discuter [ensemble] si vous le souhaitez.",
+  "accroche": {"start": 0, "end": "@hébergement", "surtitre": "Hébergeurs · votre contenu", "titre": "Vos *piliers*."},
+  "chiffres": [{"start": "@trois#2", "end": "@dire+1.2", "valeur": 3, "label": "piliers, c'est l'idéal", "y": 0.12}],
+  "bibliotheque": [
+    {"type": "note", "start": "@pilier", "end": "@important#2", "titre": "Vos piliers",
+     "items": [{"texte": "Pilier 1 : votre hébergement, votre offre", "at": "@hébergement#3"},
+               {"texte": "Pilier 2 : ce qu'il y a à faire autour", "at": "@alentours"}]}
+  ],
+  "titres": [{"start": "@n'est", "end": "@numéro+0.7", "texte": "Ce n'est *pas* votre pilier n°1.", "fond": "blanc"}],
+  "zooms": [
+    {"start": "@clé-0.1", "end": "@clé+0.8", "force": 0.2},
+    {"start": "@cadre-0.1", "end": "@cadre+0.8", "force": 0.2}
+  ],
+  "legende": "Vous avez un gîte, une chambre d'hôtes ou un hébergement et vous ne savez jamais quoi poster ? 🏡\n\nTout commence par vos piliers de contenu : 3 grands thèmes qui guident chacune de vos publications.\n\n👉 Pilier 1 : votre hébergement et votre offre (les chambres, les services…)\n👉 Pilier 2 : ce qu'il y a à faire autour (nature, activités, balades) : il complète, il ne passe jamais devant !\n\nBesoin d'aide pour construire les vôtres ? Envoyez-moi un message, on en discute ensemble ☕\n\n#communitymanager #hebergementtouristique #gite #chambredhotes #tourisme"
+}
