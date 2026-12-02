@@ -2,3 +2,8 @@
 node_modules/
 __pycache__/
 .DS_Store
+
+# Carrousels et stories finis : gardés dans son Canva, pas dans la mémoire du dossier (son choix, 02/12/2026)
+Carrousels/
+Stories/
+.studio/carrousel/apercus/
