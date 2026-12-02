@@ -11,7 +11,11 @@ Ne jamais modifier ni supprimer ses vidéos originales (`Montage/1. Vidéos brut
 supprimer quoi que ce soit.
 
 ## Qui je suis
-(rempli par Claude pendant l'accueil et les questions sur le projet : prénom, activité, offre, cible, appel à l'action)
+Maritchu, community manager freelance spécialisée tourisme et outdoor (hébergeurs, gîtes, prestataires d'activités).
+Appel à l'action : différent à chaque vidéo, à lui demander.
+Son studio tourne dans le cloud (claude.ai/code, environnement « montage-video ») : son Mac de 2015 ne peut pas
+installer l'app Claude. Installation : `bash .studio/moteur/outils/installer-linux.sh tout` (Python du studio :
+`~/studio-outils/python/bin/python`). Pas de panneau de droite : les aperçus se montrent en page publiée (Artifact) ou en image.
 
 ## Ma marque et mon style
 - Profil : `Ma marque/profil.md` — inspirations : `Ma marque/inspirations.md`
