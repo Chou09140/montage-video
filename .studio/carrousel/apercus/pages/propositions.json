@@ -1,0 +1,65 @@
+{
+ "titre": "Ton carrousel : Pont Ascension 2027",
+ "sousTitre": "Trois propositions, l'une au-dessous de l'autre. Zoome et déplace-toi librement.",
+ "rangees": [
+  {
+   "lettre": "A",
+   "nom": "Visuel de A, textes de B",
+   "lignes": [
+    "Tes photos de montagne et les petits bouts d'interface de A.",
+    "Les textes plus clairs de B."
+   ],
+   "images": [
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/A/slide-01.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/A/slide-02.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/A/slide-03.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/A/slide-04.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/A/slide-05.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/A/slide-06.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/A/slide-07.png"
+   ]
+  },
+  {
+   "lettre": "B",
+   "nom": "Blocs de couleur",
+   "lignes": [
+    "Chaque slide sur un fond franc différent, les dates en énorme.",
+    "Une conversation avec une vacancière pour la petite attention."
+   ],
+   "images": [
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/B/slide-01.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/B/slide-02.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/B/slide-03.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/B/slide-04.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/B/slide-05.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/B/slide-06.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/B/slide-07.png"
+   ]
+  },
+  {
+   "lettre": "C",
+   "nom": "Douce et aérée",
+   "lignes": [
+    "Plus éditoriale : beaucoup d'air, la montagne en ouverture.",
+    "Une note scotchée pour ton plan de la semaine."
+   ],
+   "images": [
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/C/slide-01.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/C/slide-02.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/C/slide-03.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/C/slide-04.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/C/slide-05.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/C/slide-06.png",
+    "Carrousels/2026-12-02 Pont Ascension 2027/propositions/C/slide-07.png"
+   ]
+  }
+ ],
+ "couleurs": {
+  "fond": "#F5F1EA",
+  "fonce": "#1F3A4D",
+  "accent": "#B3693A",
+  "surAccent": "#FFFFFF"
+ },
+ "format": "carrousel",
+ "ecrit": 1796212631.5766573
+}

@@ -1,0 +1,23 @@
+{
+ "format": "carrousel", "style": "moderne",
+ "nom": "Blocs de couleur",
+ "lignes": ["Chaque slide sur un fond franc différent, les dates en énorme.", "Une conversation avec une vacancière pour la petite attention."],
+ "slides": [
+  {"modele": "texte", "fond": "fonce", "grand": true, "titre": "Le pont de l'Ascension 2027 peut durer [4 jours].",
+   "texte": "Si c'était mon gîte, voilà ce que je posterais dès maintenant.", "annotation": "note-le vite"},
+  {"modele": "chiffre", "fond": "doux", "chiffre": "6 + 7", "titre": "mai : jeudi férié, vendredi *posé*.",
+   "texte": "4 jours pour s'évader en couple, entre amis ou en famille."},
+  {"modele": "chiffre", "fond": "accent", "chiffre": "17", "titre": "mai : lundi de *Pentecôte*.",
+   "texte": "Un deuxième week-end de 3 jours."},
+  {"modele": "texte", "fond": "fond", "titre": "Cette semaine : *1 post* simple.",
+   "texte": "Les dates précises encore libres. Les week-ends prolongés se réservent [maintenant]."},
+  {"modele": "texte", "fond": "doux", "disposition": "liste", "titre": "La semaine prochaine : *4 jours* chez nous.",
+   "points": ["La balade", "Le marché", "La terrasse au soleil", "L'activité du coin"], "petit": "(en photos ou en reel)"},
+  {"modele": "messages", "fond": "fonce", "titre": "Une petite *attention*.",
+   "messages": [{"de": "elle", "nom": "Julie", "texte": "Il vous reste de la place pour le pont ?"},
+                {"de": "moi", "texte": "Oui ! Et en réservant en direct, le petit-déj' du premier matin est offert"},
+                {"de": "moi", "texte": "Ou une bouteille du coin, au choix"}]},
+  {"modele": "photo", "disposition": "plein", "photo": "maritchu-pensive.jpg", "cadrage": [0.55, 0.3], "zone": "bas",
+   "titre": "Tes ponts de mai sont *déjà* remplis ?", "texte": "Les ponts se réservent 4 à 6 semaines avant.", "bouton": "Écris-moi en message privé"}
+ ]
+}
