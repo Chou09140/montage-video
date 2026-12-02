@@ -10,6 +10,12 @@ Elle débute : français simple, tutoiement, questions à cocher, une étape à 
 Ne jamais modifier ni supprimer ses vidéos originales (`Montage/1. Vidéos brutes/`). Toujours demander avant de
 supprimer quoi que ce soit.
 
+**Garder la version principale à jour (son choix permanent, 02/12/2026)** : chaque nouvelle conversation repart de la
+branche `main`. Quand une conversation a modifié son dossier (DA, style, kit, contenus finis…), à la fin de chaque étape
+terminée : commit, push sur la branche de la session, puis ouvre une pull request vers `main` et fusionne-la
+(`gh api -X PUT repos/Chou09140/montage-video/pulls/<n>/merge -f merge_method=merge`), sans lui redemander. Dis-le-lui en
+une phrase simple (« C'est enregistré pour tes prochaines conversations »).
+
 ## Qui je suis
 Maritchu, community manager freelance spécialisée tourisme et outdoor : elle se lance (pas encore de clients), propose
 des prestations de CM aux hébergeurs, gîtes et prestataires d'activités, sûrement des formations plus tard.
