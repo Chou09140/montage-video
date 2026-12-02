@@ -1,0 +1,103 @@
+{
+ "texte": "Voici comment je crée [trois] Reels pour ton _gîte_ en une heure",
+ "variantes": [
+  {
+   "lettre": "D",
+   "nom": "Animé · checklist",
+   "boucle": [
+    0,
+    4.2
+   ],
+   "effets": {
+    "accroche": {
+     "start": 0,
+     "end": 1.6,
+     "surtitre": "Mon astuce",
+     "titre": "3 Reels en *une* heure."
+    },
+    "cartes": [
+     {
+      "type": "checklist",
+      "start": 2.0,
+      "end": 4.2,
+      "titre": "Ton Reel",
+      "items": [
+       {
+        "texte": "L'accroche",
+        "at": 2.4
+       },
+       {
+        "texte": "Le rythme",
+        "at": 2.9
+       },
+       {
+        "texte": "Ta DA",
+        "at": 3.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lettre": "D",
+   "nom": "Animé · chiffre",
+   "boucle": [
+    0,
+    4.2
+   ],
+   "effets": {
+    "chiffres": [
+     {
+      "start": 0.4,
+      "end": 2.0,
+      "valeur": 3,
+      "suffixe": " Reels",
+      "label": "en une heure",
+      "y": 0.3
+     }
+    ],
+    "bibliotheque": [
+     {
+      "type": "autocollant",
+      "start": 2.3,
+      "end": 4.2,
+      "texte": "COULISSES",
+      "sousTexte": "ce que tes voyageurs adorent",
+      "y": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "lettre": "C",
+   "nom": "Confidence",
+   "boucle": [
+    0,
+    4.2
+   ],
+   "style": {
+    "sousTitres": {
+     "mise": "ligne",
+     "motActif": "trait",
+     "motsCles": "texte-black"
+    },
+    "animations": {
+     "rebond": false,
+     "entree3D": false,
+     "particules": false
+    }
+   },
+   "effets": {
+    "titres": [
+     {
+      "start": 2.4,
+      "end": 3.9,
+      "texte": "Simple, *et* chaleureux.",
+      "fond": "blanc"
+     }
+    ]
+   }
+  }
+ ]
+}

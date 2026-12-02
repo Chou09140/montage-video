@@ -61,15 +61,15 @@
     "volume": 1,
     "whoosh": {
       "src": "sons/studio/whoosh.wav",
-      "pic": 0.3
+      "pic": 0.32
     },
     "montee": {
       "src": "sons/studio/montee.wav",
-      "pic": 0.55
+      "pic": 0.64
     },
     "impact": {
       "src": "sons/studio/impact.wav",
-      "pic": 0.1
+      "pic": 0.08
     },
     "scintillement": {
       "src": "sons/studio/scintillement.wav",
@@ -77,11 +77,11 @@
     },
     "clic": {
       "src": "sons/studio/clic.wav",
-      "pic": 0.1
+      "pic": 0.0
     },
     "pop": {
       "src": "sons/studio/pop.wav",
-      "pic": 0.1
+      "pic": 0.01
     }
   },
   "musique": {
