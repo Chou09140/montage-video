@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aperçus</title>
+    <!-- couleurs et polices de la DA de la cliente (ou du style par défaut tant qu'elle n'en a pas) -->
+    <link rel="stylesheet" href="/theme.css" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--fonce); color: var(--clair); font-family: var(--police-texte); font-size: 15px; }
+      .attente { background: linear-gradient(110deg, var(--clair) 30%, var(--saisie) 50%, var(--clair) 70%); background-size: 250% 100%; animation: reflet 1.6s linear infinite; }
+      @keyframes reflet { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+    </style>
+  </head>
+  <body>
+    <div id="racine"></div>
+    <script type="module" src="/apercus.js"></script>
+  </body>
+</html>

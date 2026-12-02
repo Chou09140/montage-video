@@ -1,0 +1,36 @@
+{
+  "nom": "Style par défaut",
+  "marque": { "nom": "Mon studio", "logo": null },
+  "couleurs": {
+    "noir": "#222222",
+    "blanc": "#FFFFFF",
+    "accent": "#F5C542",
+    "surAccent": "#222222",
+    "doux": "#EDE9E3",
+    "grisTexte": "#222222",
+    "grisDiscret": "#6E6E6E",
+    "grisBordure": "#E6E6E6",
+    "grisFond": "#F5F5F5"
+  },
+  "polices": { "titre": "Montserrat", "texte": "Inter", "accentSerif": "Lora" },
+  "motsSurlignes": [],
+  "motsABienEcrire": [],
+  "signature": { "pointFinal": true, "contourPoint": false },
+  "sousTitres": { "mise": "signature", "motActif": "aucun", "motsCles": "titre", "hauteur": 0.64, "motsParBloc": 5 },
+  "animations": { "rebond": true, "entree3D": false, "particules": false },
+  "grandsTitres": { "fond": "blanc" },
+  "camera": { "recadrageAChaqueCoupe": true, "avanceLente": true, "zooms": false },
+  "transitions": false,
+  "ambiance": { "grain": false, "etalonnage": false, "chapitres": false, "carteFin": false },
+  "sons": {
+    "actifs": true,
+    "volume": 1,
+    "whoosh": { "src": "sons/studio/whoosh.wav", "pic": 0.3 },
+    "montee": { "src": "sons/studio/montee.wav", "pic": 0.55 },
+    "impact": { "src": "sons/studio/impact.wav", "pic": 0.1 },
+    "scintillement": { "src": "sons/studio/scintillement.wav", "pic": 0.01 },
+    "clic": { "src": "sons/studio/clic.wav", "pic": 0.1 },
+    "pop": { "src": "sons/studio/pop.wav", "pic": 0.1 }
+  },
+  "musique": { "active": false, "sousLaVoixDb": 20, "baisseQuandJeParleDb": 8 }
+}

@@ -1,0 +1,24 @@
+{
+  "titre": "Les animations",
+  "sousTitre": "Chacune tourne en boucle. Dis-moi celles que tu aimes : on n'en utilisera que 3 ou 4 par vidéo, choisies selon ce que tu dis.",
+  "colonnes": 4,
+  "texte": "Voici comment je monte mes [Reels] en cinq minutes avec mon _studio_",
+  "variantes": [
+    {"lettre": "1", "nom": "Accroche", "lignes": ["Le titre s'écrit lettre par lettre au début"], "boucle": [0, 3.4],
+     "effets": {"accroche": {"start": 0.2, "end": 3.4, "surtitre": "Mon astuce", "titre": "Monté en *5* minutes."}}},
+    {"lettre": "2", "nom": "Slide titre", "lignes": ["Une phrase forte, plein écran"], "boucle": [0.5, 2.8],
+     "effets": {"titres": [{"start": 1.0, "end": 2.8, "texte": "Simple, *et* soigné.", "fond": "blanc"}]}},
+    {"lettre": "3", "nom": "Titre sur la vidéo", "lignes": ["Ta vidéo floutée, le titre entre en 3D"], "boucle": [0.5, 2.8], "style": {"animations": {"entree3D": true}},
+     "effets": {"titres": [{"start": 1.0, "end": 2.8, "texte": "Et *là*, tout change.", "fond": "flou"}]}},
+    {"lettre": "4", "nom": "Icône", "lignes": ["Une icône qui rebondit, avec des étincelles"], "boucle": [0.5, 2.8], "style": {"animations": {"rebond": true, "particules": true}},
+     "effets": {"icones": [{"start": 1.0, "end": 2.8, "icone": "etoile", "x": 0.75, "y": 0.3}]}},
+    {"lettre": "5", "nom": "Chiffre", "lignes": ["Un chiffre qui défile jusqu'au bon nombre"], "boucle": [0.5, 3.0],
+     "effets": {"chiffres": [{"start": 0.8, "end": 3.0, "valeur": 97, "suffixe": " €", "label": "mon programme", "y": 0.3}]}},
+    {"lettre": "6", "nom": "Checklist", "lignes": ["Une liste qui se coche au fil de ta voix"], "boucle": [0.3, 3.6],
+     "effets": {"cartes": [{"type": "checklist", "start": 0.5, "end": 3.6, "titre": "Ton Reel", "items": [{"texte": "Les coupes", "at": 1.2}, {"texte": "Les sous-titres", "at": 1.8}, {"texte": "Les animations", "at": 2.4}]}]}},
+    {"lettre": "7", "nom": "Message", "lignes": ["Une conversation qui s'écrit"], "boucle": [0.2, 4.2],
+     "effets": {"cartes": [{"type": "chat", "start": 0.3, "end": 4.2, "assistant": "Claude", "message": "Monte ma vidéo", "reponse": "C'est fait : 3 prises coupées."}]}},
+    {"lettre": "8", "nom": "Gros chiffre", "lignes": ["Ta vidéo en petit, un chiffre en grand"], "boucle": [0.3, 3.6],
+     "effets": {"cartes": [{"type": "chiffre", "start": 0.5, "end": 3.6, "valeur": 120, "suffixe": " k", "label": "vues sur ce Reel"}]}}
+  ]
+}

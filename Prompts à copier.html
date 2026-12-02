@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts à copier · Studio Flow</title>
+<style>
+  :root { --fond: #FAFAF8; --carte: #FFFFFF; --texte: #1F1F1F; --doux: #6B6B6B; --ligne: #E7E5E0; --accent: #1F1F1F; }
+  @media (prefers-color-scheme: dark) { :root { --fond: #161616; --carte: #202020; --texte: #F2F2F2; --doux: #A5A5A5; --ligne: #333; --accent: #F2F2F2; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 34px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .intro { color: var(--doux); margin: 0 0 36px; }
+  .prompt { background: var(--carte); border: 1px solid var(--ligne); border-radius: 18px; padding: 22px 22px 18px; margin-bottom: 18px; }
+  .prompt h2 { font-size: 19px; margin: 0 0 4px; }
+  .quand { color: var(--doux); font-size: 15px; margin: 0 0 14px; }
+  .texte { background: var(--fond); border: 1px solid var(--ligne); border-radius: 12px; padding: 14px 16px; white-space: pre-wrap; font-size: 16px; }
+  button { margin-top: 12px; border: 0; border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--fond); }
+  button.ok { opacity: .7; }
+  .astuce { color: var(--doux); font-size: 15px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tes prompts à copier</h1>
+  <p class="intro">Clique sur « Copier », colle dans Claude (Cmd + V sur Mac, Ctrl + V sur PC), puis Entrée. Les mots entre [crochets] sont à remplacer par les tiens. Tu peux aussi simplement parler à Claude avec tes mots : ces prompts sont là pour t'aider à démarrer.</p>
+
+  <section class="prompt"><h2>1. Installe mon studio</h2><p class="quand">La toute première fois : tu as glissé Studio Flow.zip dans ton dossier « Création de contenu » et ouvert ce dossier dans Claude.</p>
+  <div class="texte">Bonjour ! Je viens de glisser Studio Flow.zip dans ce dossier. Décompresse-le directement ici (pas dans un sous-dossier), lis le fichier CLAUDE.md qui en sort et suis-le : installe mon studio de montage et guide-moi pas à pas.</div><button>Copier</button></section>
+
+  <section class="prompt"><h2>2. Monte ma vidéo</h2><p class="quand">Glisse ta vidéo brute dans la conversation, puis colle ce prompt.</p>
+  <div class="texte">Voici ma nouvelle vidéo. Monte-la avec mon style.</div><button>Copier</button></section>
+
+  <section class="prompt"><h2>3. Monte ces 5 vidéos</h2><p class="quand">Pour produire en série : glisse toutes tes vidéos dans la conversation d'un coup.</p>
+  <div class="texte">Voici [5] vidéos. Monte-les toutes avec mon style.</div><button>Copier</button></section>
+
+  <section class="prompt"><h2>4. Sors des extraits de ma vidéo longue</h2><p class="quand">Un live, une vidéo YouTube ou un podcast filmé à toi : glisse-le dans la conversation.</p>
+  <div class="texte">Voici une vidéo longue ([mon live / ma vidéo YouTube]). Trouve les meilleurs passages et sors-en des Reels avec mon style.</div><button>Copier</button></section>
+
+  <section class="prompt"><h2>5. Écris mon script de Reel</h2><p class="quand">Avant de te filmer.</p>
+  <div class="texte">Écris-moi un script de Reel sur ce sujet : [ton idée]. Garde ma façon de parler et finis avec mon appel à l'action.</div><button>Copier</button></section>
+
+  <section class="prompt"><h2>Bonus : les retouches</h2><p class="quand">Parle à Claude comme à une collègue. Par exemple :</p>
+  <div class="texte">Ouvre mon éditeur sur ma dernière vidéo.
+Enlève la phrase sur [le prix] et mets le titre un peu plus tôt.
+Refais la légende, plus courte.
+Je veux changer mes couleurs.</div><button>Copier</button></section>
+
+  <p class="astuce">Astuce : si Claude te pose une question à cocher et qu'aucune réponse ne te va, choisis « Autre » et écris ce que tu veux.</p>
+</main>
+<script>
+  document.querySelectorAll(".prompt button").forEach((b) => b.addEventListener("click", async () => {
+    const t = b.previousElementSibling.textContent;
+    try { await navigator.clipboard.writeText(t); }
+    catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); }
+    b.textContent = "Copié ✓"; b.classList.add("ok");
+    setTimeout(() => { b.textContent = "Copier"; b.classList.remove("ok"); }, 1800);
+  }));
+</script>
+</body>
+</html>

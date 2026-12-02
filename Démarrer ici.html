@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démarrer ici · Studio Flow</title>
+<style>
+  :root { --fond: #FAFAF8; --carte: #FFFFFF; --texte: #1F1F1F; --doux: #6B6B6B; --ligne: #E7E5E0; --pastille: #1F1F1F; --sur: #FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --fond: #161616; --carte: #202020; --texte: #F2F2F2; --doux: #A5A5A5; --ligne: #333; --pastille: #F2F2F2; --sur: #161616; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 17px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1 { font-size: 36px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .intro { color: var(--doux); margin: 0 0 28px; }
+  .avant { background: var(--carte); border: 1px solid var(--ligne); border-radius: 18px; padding: 18px 22px; margin-bottom: 30px; }
+  .avant h2 { font-size: 18px; margin: 0 0 6px; }
+  .avant ul { margin: 0; padding-left: 20px; }
+  ol.etapes { list-style: none; margin: 0; padding: 0; counter-reset: e; }
+  ol.etapes > li { counter-increment: e; position: relative; padding: 0 0 26px 60px; }
+  ol.etapes > li::before { content: counter(e); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 20px; background: var(--pastille); color: var(--sur); display: grid; place-items: center; font-weight: 700; }
+  .lecon { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+  h3 { font-size: 21px; margin: 2px 0 6px; }
+  ol.etapes ul { margin: 6px 0 0; padding-left: 20px; }
+  code { background: var(--carte); border: 1px solid var(--ligne); border-radius: 6px; padding: 1px 6px; font-size: 15px; }
+  .aide { background: var(--carte); border: 1px solid var(--ligne); border-radius: 18px; padding: 18px 22px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Démarrer ici</h1>
+  <p class="intro">Ton studio de montage dans Claude, en 6 étapes, dans l'ordre des vidéos de la formation. Tu n'as rien de technique à faire : Claude te guide, tu choisis.</p>
+
+  <div class="avant">
+    <h2>Avant de commencer</h2>
+    <ul>
+      <li>Un abonnement Claude payant et l'application Claude pour ordinateur (Mac ou PC Windows), avec l'onglet <b>Code</b>.</li>
+      <li>Environ 6 Go d'espace libre et une bonne connexion internet.</li>
+      <li>Une heure devant toi pour la première fois (installation, ta DA, ton style). Ensuite, c'est rapide.</li>
+      <li>Une vidéo de toi, brute, sur ton téléphone : tu la monteras à la fin.</li>
+    </ul>
+  </div>
+
+  <ol class="etapes">
+    <li><span class="lecon">Vidéo 1</span><h3>Installer ton studio</h3>
+      <ul>
+        <li>Sur ton Bureau, crée ton dossier de création de contenu (par exemple « Création de contenu ») et glisse <b>Studio Flow.zip</b> dedans, sans le décompresser.</li>
+        <li>Ouvre l'application Claude, onglet <b>Code</b>, et choisis ton dossier « Création de contenu ».</li>
+        <li>Colle le prompt n° 1 « Installe mon studio » (sous la vidéo 1 de ta formation). Claude déballe le kit et range tout dans ton dossier : Ma marque, Direction artistique, Montage, Scripts.</li>
+        <li>Claude se présente et te pose quelques questions sur toi et ton projet, pendant qu'il installe tes outils. Il te dit quand tu dois agir (ton mot de passe, une fenêtre à accepter).</li>
+      </ul></li>
+    <li><span class="lecon">Vidéo 2</span><h3>Ta direction artistique et ta planche</h3>
+      <ul>
+        <li>Tu as déjà tes couleurs et tes polices ? Donne-les à Claude : tes codes, ta page Notion, ou une capture de ta charte glissée dans la conversation.</li>
+        <li>Pas encore ? Choisis tes tons et ton ambiance : Claude t'affiche à droite des duos de polices, puis 3 carrousels d'essai dans tes couleurs.</li>
+        <li>Tu repars avec ta planche de DA (aussi enregistrée en image dans ton dossier <b>Direction artistique</b>).</li>
+      </ul></li>
+    <li><span class="lecon">Vidéo 3</span><h3>Ton style de montage</h3>
+      <ul>
+        <li>Colle les liens de 2 à 5 Reels dont tu aimes le montage (ou envoie un enregistrement d'écran) et dis à Claude ce que tu aimes ou pas.</li>
+        <li>Si tu veux, envoie 5 secondes de toi (pas besoin de parler) : les styles s'affichent sur toi.</li>
+        <li>Choisis ton style A, B ou C, puis tes réglages et tes animations : tout tourne en boucle à droite, tu n'as qu'à regarder.</li>
+        <li>Pour tes bruitages : télécharge 2 sons gratuits sur Pixabay (un swoosh doux, un clic) et glisse-les dans la conversation ; Claude en fabrique toute une famille.</li>
+      </ul></li>
+    <li><span class="lecon">Vidéo 4</span><h3>Ton éditeur et ton premier montage</h3>
+      <ul>
+        <li>Claude ouvre ton éditeur de montage, à tes couleurs, dans le panneau de droite (Cmd + Maj + B sur Mac si tu ne le vois pas).</li>
+        <li>Envoie ta vidéo brute sur ton ordinateur (AirDrop, câble ou Google Drive) et glisse-la dans la conversation. Laisse tout : les « euh », les blancs, les prises ratées.</li>
+        <li>Claude te pose quelques questions sur cette vidéo, puis te la livre montée dans ton éditeur. Tu ajustes (toi-même, ou en lui demandant), puis tu cliques sur <b>Exporter</b> : ta vidéo arrive dans <b>Montage › Vidéos finies</b>.</li>
+      </ul></li>
+    <li><span class="lecon">Vidéo 5</span><h3>Plusieurs Reels d'un coup</h3>
+      <ul>
+        <li>Glisse plusieurs vidéos dans la conversation et utilise le prompt n° 3 : Claude les monte toutes avec ton style.</li>
+        <li>Pour une retouche, parle à Claude comme à une collègue : « mets le titre plus tôt », « refais la légende ».</li>
+      </ul></li>
+    <li><span class="lecon">Vidéo 6</span><h3>Une vidéo longue en extraits</h3>
+      <ul>
+        <li>Un live ou une vidéo YouTube à toi : dépose-la dans <b>Montage › 1. Vidéos brutes</b> (ou glisse-la dans la conversation) et utilise le prompt n° 4. Claude te propose les meilleurs passages, tu choisis.</li>
+      </ul></li>
+  </ol>
+
+  <div class="aide"><b>Tu bloques ?</b> Dis-le simplement à Claude, avec tes mots : « je ne comprends pas », « ça ne marche pas ». Ton studio garde tout en mémoire : tu peux fermer et revenir quand tu veux, Claude reprend où vous vous étiez arrêtées.</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(zsh .studio/moteur/outils/installer-mac.sh:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .studio/moteur/outils/installer-windows.ps1:*)",
+      "Bash(~/studio-outils/python/bin/python -I:*)",
+      "Bash(~/studio-outils/python/Scripts/python.exe -I:*)",
+      "Bash(node ~/studio-outils/moteur/remotion/editeur/serveur.mjs:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(~/studio-outils/ffmpeg/bin/ffmpeg.exe:*)",
+      "Bash(~/studio-outils/ffmpeg/bin/ffprobe.exe:*)",
+      "Bash(curl -s http://localhost:3210:*)",
+      "Bash(open:*)",
+      "Bash(explorer.exe:*)"
+    ]
+  }
+}

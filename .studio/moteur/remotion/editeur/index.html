@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Montage</title>
+    <!-- couleurs et polices de la DA de la cliente, calculées par le serveur à partir de son style.json -->
+    <link rel="stylesheet" href="/theme.css" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--fonce); color: var(--clair); font-family: var(--police-texte); font-size: 15px; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      input[type="range"] { accent-color: var(--accent); width: 100%; }
+      input[type="checkbox"] { accent-color: var(--fonce); width: 18px; height: 18px; }
+      .halo { position: absolute; border-radius: 50%; filter: blur(90px); animation: derive ease-in-out infinite alternate; }
+      @keyframes derive { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vw, 4vh) scale(1.12); } }
+      @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+      @keyframes tourne { to { --angle: 360deg; } }
+      .lisere { padding: 1.5px; background: conic-gradient(from var(--angle), color-mix(in srgb, var(--accent) 10%, transparent) 0 68%, color-mix(in srgb, var(--accent) 95%, transparent) 82%, #fff 86%, color-mix(in srgb, var(--accent) 95%, transparent) 90%, color-mix(in srgb, var(--accent) 10%, transparent) 100%); animation: tourne 5s linear infinite; }
+      ::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+      /* aperçu en préparation : un reflet doux qui passe */
+      .attente { background: linear-gradient(110deg, var(--clair) 30%, var(--saisie) 50%, var(--clair) 70%); background-size: 250% 100%; animation: reflet 1.6s linear infinite; }
+      @keyframes reflet { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+    </style>
+  </head>
+  <body>
+    <div id="racine"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "titre": "Tes 3 styles de montage",
+  "sousTitre": "Regarde les trois tourner, puis dis-moi lequel te ressemble le plus. Tout est dans tes couleurs et tes polices ; on ajustera ensuite les détails.",
+  "texte": "Voici comment je monte mes [Reels] en cinq minutes avec mon _studio_",
+  "variantes": [
+    {"lettre": "A", "nom": "Sobre et premium",
+     "lignes": ["Petits sous-titres et un mot fort en grand", "Une slide pleine page sur la phrase forte", "Pas de rebond, des coupes invisibles"],
+     "style": {"sousTitres": {"mise": "signature", "motActif": "aucun", "motsCles": "titre"}, "animations": {"rebond": false, "entree3D": false, "particules": false}, "transitions": false},
+     "effets": {"titres": [{"start": 2.95, "end": 4.4, "texte": "Simple, *et* soigné.", "fond": "blanc"}]}},
+    {"lettre": "B", "nom": "Tuto dynamique",
+     "lignes": ["Le mot dit s'allume dans ta couleur", "Icônes et chiffres qui rebondissent", "Plus de rythme et de petits sons"],
+     "style": {"sousTitres": {"mise": "signature", "motActif": "couleur", "motsCles": "titre"}, "animations": {"rebond": true, "entree3D": false, "particules": true}},
+     "effets": {"icones": [{"start": 0.9, "end": 2.7, "icone": "eclair", "x": 0.78, "y": 0.3}], "chiffres": [{"start": 2.95, "end": 4.4, "valeur": 5, "suffixe": " min", "label": "par Reel", "y": 0.3}]}},
+    {"lettre": "C", "nom": "Confidence et émotion",
+     "lignes": ["Sous-titres sur une ligne, mot souligné", "Titres posés sur ta vidéo floutée", "Lent et posé, peu d'effets"],
+     "style": {"sousTitres": {"mise": "ligne", "motActif": "trait", "motsCles": "texte-black"}, "animations": {"rebond": false, "entree3D": true, "particules": false}},
+     "effets": {"titres": [{"start": 2.95, "end": 4.4, "texte": "Et *là*, tout change.", "fond": "flou"}]}}
+  ]
+}
