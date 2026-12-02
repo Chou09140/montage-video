@@ -26,7 +26,7 @@ un titre et c'est tout). Les animations ne cachent jamais son visage.
 - Couleurs : lin #F5F1EA (fond, ~60 %), bleu brume #DCE5EA (doux, ~25 %), bleu nuit #1F3A4D (titres et textes,
   ~10 %), terracotta #B3693A (accent, ~5 % : bouton, mot fort, point final), bleu ardoise #6B7F8C (textes secondaires).
 - Polices : Fraunces (titres), Open Sans (textes et sous-titres), Caveat (accent : un mot écrit à la main par titre).
-- Signature des titres : un mot entre *étoiles* en Caveat, le point final en terracotta.
+- Signature des titres : un mot entre *étoiles* en Caveat. **Pas de point final** (ni dans les titres, ni après les chiffres : son choix du 02/12/2026), et ne pas écrire de point à la fin des textes de titres.
 - Mots à bien écrire : Maritchu.
 
 ## Ce qu'elle aime (inspirations : Ma marque/inspirations.md)

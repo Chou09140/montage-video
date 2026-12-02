@@ -25,7 +25,7 @@
     "Maritchu"
   ],
   "signature": {
-    "pointFinal": true,
+    "pointFinal": false,
     "contourPoint": false
   },
   "sousTitres": {
