@@ -1,0 +1,109 @@
+{
+ "texte": "Voici comment je crée [trois] Reels pour ton _gîte_ en une heure",
+ "variantes": [
+  {
+   "lettre": "5",
+   "nom": "Chiffre",
+   "boucle": [
+    0.5,
+    3.0
+   ],
+   "effets": {
+    "chiffres": [
+     {
+      "start": 0.8,
+      "end": 3.0,
+      "valeur": 30,
+      "suffixe": " min",
+      "label": "par Reel",
+      "y": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "lettre": "6",
+   "nom": "Checklist",
+   "boucle": [
+    0.3,
+    3.6
+   ],
+   "effets": {
+    "cartes": [
+     {
+      "type": "checklist",
+      "start": 0.5,
+      "end": 3.6,
+      "titre": "Ton Reel",
+      "items": [
+       {
+        "texte": "L'accroche",
+        "at": 1.2
+       },
+       {
+        "texte": "Le rythme",
+        "at": 1.8
+       },
+       {
+        "texte": "Ta DA",
+        "at": 2.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lettre": "7",
+   "nom": "Note qui se coche",
+   "boucle": [
+    0.3,
+    3.6
+   ],
+   "effets": {
+    "bibliotheque": [
+     {
+      "type": "note",
+      "start": 0.5,
+      "end": 3.6,
+      "titre": "Mes Reels de la semaine",
+      "items": [
+       {
+        "texte": "la vue du matin",
+        "at": 1.2
+       },
+       {
+        "texte": "le petit-déj maison",
+        "at": 1.8
+       },
+       {
+        "texte": "un avis client",
+        "at": 2.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lettre": "8",
+   "nom": "Titre autocollant",
+   "boucle": [
+    0.3,
+    3.2
+   ],
+   "effets": {
+    "bibliotheque": [
+     {
+      "type": "autocollant",
+      "start": 0.5,
+      "end": 3.2,
+      "texte": "COULISSES",
+      "sousTexte": "ce que tes voyageurs adorent",
+      "y": 0.3
+     }
+    ]
+   }
+  }
+ ]
+}

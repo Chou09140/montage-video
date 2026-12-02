@@ -1,5 +1,5 @@
 {
-  "nom": "Mon style",
+  "nom": "Animé et humain (D)",
   "marque": {
     "nom": "Maritchu Community manager",
     "logo": null
@@ -30,7 +30,7 @@
   },
   "sousTitres": {
     "mise": "signature",
-    "motActif": "aucun",
+    "motActif": "trait",
     "motsCles": "titre",
     "hauteur": 0.64,
     "motsParBloc": 5,
@@ -46,13 +46,13 @@
   },
   "camera": {
     "recadrageAChaqueCoupe": true,
-    "avanceLente": true,
-    "zooms": false
+    "avanceLente": false,
+    "zooms": true
   },
   "transitions": false,
   "ambiance": {
-    "grain": false,
-    "etalonnage": false,
+    "grain": true,
+    "etalonnage": true,
     "chapitres": false,
     "carteFin": false
   },
@@ -90,7 +90,7 @@
     "baisseQuandJeParleDb": 8
   },
   "coupes": {
-    "pauseMax": 0.35
+    "pauseMax": 0.6
   },
   "hashtags": []
 }

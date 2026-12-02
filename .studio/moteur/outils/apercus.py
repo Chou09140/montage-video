@@ -5,6 +5,7 @@
 # Usage : ~/studio-outils/python/bin/python -I apercus.py <action> …
 #   page <type> <demande.json> --nom <page>   écrit .studio/apercus/pages/<page>.json (lu par la page d'aperçus)
 #   png  <type> <demande.json> --sortie <image.png>   la même chose en image fixe (ex. la planche, à garder)
+#   mp4  styles <demande.json> --sortie <video.mp4>   (cloud) les variantes côte à côte, en vidéo qui se lit en boucle
 #   video [<sa vidéo>]   prépare la vidéo des aperçus de style : 5 s de SA vidéo, recadrée en vertical
 #                        (sans fichier : on revient au fond neutre dans ses couleurs)
 #   decouverte           crée travail/decouverte/ : un petit projet pour découvrir l'éditeur avant la première vidéo
@@ -179,10 +180,42 @@ def png(blocs, sortie, famille=None):
         planche.save(sortie)
 
 
+def mp4(blocs, sortie, famille=None):
+    """(Cloud) Chaque variante en petite vidéo, puis côte à côte avec sa lettre et son nom au-dessus."""
+    from PIL import Image, ImageDraw
+    with tempfile.TemporaryDirectory() as tmp:
+        videos = []
+        for i, b in enumerate(blocs):
+            v = b["visuels"][0]
+            debut, fin = v.get("boucle", [0, None])
+            videos.append({"props": v["props"], "debut": debut, "fin": fin, "sortie": os.path.join(tmp, f"{i}.mp4")})
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump({"composition": "Signature", "echelle": 0.4, "videos": videos}, f, ensure_ascii=False)
+        try:
+            subprocess.run([chemins.commande("node"), os.path.join(chemins.REMOTION, "scripts", "rendre_videos.mjs"), f.name],
+                           cwd=chemins.REMOTION, check=True)
+        finally:
+            os.remove(f.name)
+        # bandeau titre de chaque colonne (432 px de large = 1080 x 0,4)
+        entrees, filtres = [], []
+        for i, b in enumerate(blocs):
+            etiq = os.path.join(tmp, f"t{i}.png")
+            im = Image.new("RGB", (432, 70), "#FFFFFF")
+            titre = " — ".join(x for x in (b.get("lettre"), b.get("nom")) if x)
+            ImageDraw.Draw(im).text((16, 16), titre, fill="#1A1A1A", font=police_pil(30, famille))
+            im.save(etiq)
+            entrees += ["-i", videos[i]["sortie"], "-i", etiq]
+            filtres.append(f"[{2*i+1}:v][{2*i}:v]vstack[c{i}]")
+        n = len(blocs)
+        pile = "".join(f"[c{i}]" for i in range(n)) + (f"hstack=inputs={n}:shortest=1" if n > 1 else "null") + ",pad=iw+16*" + str(n + 1) + ":ih+32:(ow-iw)/2:16:white,format=yuv420p[v]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *entrees, "-filter_complex", ";".join(filtres) + ";" + pile,
+                        "-map", "[v]", "-c:v", "libx264", "-crf", "20", "-movflags", "+faststart", sortie], check=True)
+
+
 # ------------------------------------------------------------------ programme
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["page", "png", "video", "decouverte"])
+    p.add_argument("action", choices=["page", "png", "mp4", "video", "decouverte"])
     p.add_argument("args", nargs="*")
     p.add_argument("--nom")
     p.add_argument("--sortie")
@@ -232,8 +265,12 @@ def main():
         print(f"Page prête : /apercus?page={a.nom or type_}")
     else:
         famille = (d.get("polices") or {}).get("titre") or style_de_base(studio)["polices"]["titre"]
-        png(blocs, os.path.abspath(a.sortie), famille)
-        print(f"Image : {os.path.abspath(a.sortie)}")
+        if a.action == "mp4":
+            mp4(blocs, os.path.abspath(a.sortie), famille)
+            print(f"Vidéo : {os.path.abspath(a.sortie)}")
+        else:
+            png(blocs, os.path.abspath(a.sortie), famille)
+            print(f"Image : {os.path.abspath(a.sortie)}")
 
 
 if __name__ == "__main__":

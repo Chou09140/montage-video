@@ -1,0 +1,21 @@
+{"titre": "Tes styles de montage",
+ "texte": "Voici comment je crée [trois] Reels pour ton _gîte_ en une heure",
+ "variantes": [
+  {"lettre": "A", "nom": "Sobre et premium",
+   "lignes": ["Petits sous-titres et un mot fort en grand", "Une slide pleine page sur la phrase forte", "Pas de rebond, des coupes invisibles"],
+   "style": {"sousTitres": {"mise": "signature", "motActif": "aucun", "motsCles": "titre"}, "animations": {"rebond": false, "entree3D": false, "particules": false}, "transitions": false},
+   "effets": {"titres": [{"start": 2.4, "end": 3.9, "texte": "Simple, *et* chaleureux.", "fond": "blanc"}]}},
+  {"lettre": "B", "nom": "Tuto dynamique",
+   "lignes": ["Le mot dit s'allume dans ta couleur", "Icônes et chiffres qui rebondissent", "Plus de rythme"],
+   "style": {"sousTitres": {"mise": "signature", "motActif": "couleur", "motsCles": "titre"}, "animations": {"rebond": true, "entree3D": false, "particules": true}},
+   "effets": {"icones": [{"start": 0.6, "end": 2.2, "icone": "etoile", "x": 0.78, "y": 0.3}], "chiffres": [{"start": 2.4, "end": 3.9, "valeur": 3, "suffixe": " Reels", "label": "en une heure", "y": 0.3}]}},
+  {"lettre": "C", "nom": "Confidence et émotion",
+   "lignes": ["Sous-titres sur une ligne, mot souligné", "Titres posés sur ta vidéo floutée", "Lent et posé, peu d'effets"],
+   "style": {"sousTitres": {"mise": "ligne", "motActif": "trait", "motsCles": "texte-black"}, "animations": {"rebond": false, "entree3D": true, "particules": false}},
+   "effets": {"titres": [{"start": 2.4, "end": 3.9, "texte": "Et *là*, tout change.", "fond": "flou"}]}},
+  {"lettre": "D", "nom": "D'après tes inspirations",
+   "lignes": ["Accroche en étiquette, mot fort en grand", "Cartes et checklist, mais douces", "Grain léger, touche écrite à la main"],
+   "style": {"sousTitres": {"mise": "signature", "motActif": "trait", "motsCles": "titre"}, "animations": {"rebond": false, "entree3D": false, "particules": false}, "ambiance": {"grain": true, "etalonnage": true}},
+   "effets": {"accroche": {"start": 0, "end": 1.6, "surtitre": "Mon astuce", "titre": "3 Reels en *une* heure."},
+              "cartes": [{"type": "checklist", "start": 2.2, "end": 3.9, "titre": "Ton Reel", "items": [{"texte": "L'accroche", "at": 2.5}, {"texte": "Le rythme", "at": 2.9}, {"texte": "Ta DA", "at": 3.3}]}]}}
+ ]}

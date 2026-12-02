@@ -1,0 +1,13 @@
+{
+  "nom": "Confidence (C)",
+  "sousTitres": {
+    "mise": "ligne",
+    "motActif": "trait",
+    "motsCles": "texte-black"
+  },
+  "animations": {
+    "rebond": false,
+    "entree3D": false,
+    "particules": false
+  }
+}

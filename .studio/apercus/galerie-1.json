@@ -1,0 +1,87 @@
+{
+ "texte": "Voici comment je crée [trois] Reels pour ton _gîte_ en une heure",
+ "variantes": [
+  {
+   "lettre": "1",
+   "nom": "Accroche",
+   "boucle": [
+    0,
+    3.4
+   ],
+   "effets": {
+    "accroche": {
+     "start": 0.2,
+     "end": 3.4,
+     "surtitre": "Mon astuce",
+     "titre": "3 Reels en *une* heure."
+    }
+   }
+  },
+  {
+   "lettre": "2",
+   "nom": "Slide titre",
+   "boucle": [
+    0.5,
+    2.8
+   ],
+   "effets": {
+    "titres": [
+     {
+      "start": 1.0,
+      "end": 2.8,
+      "texte": "Simple, *et* chaleureux.",
+      "fond": "blanc"
+     }
+    ]
+   }
+  },
+  {
+   "lettre": "3",
+   "nom": "Titre sur vidéo floutée",
+   "boucle": [
+    0.5,
+    2.8
+   ],
+   "style": {
+    "animations": {
+     "entree3D": true
+    }
+   },
+   "effets": {
+    "titres": [
+     {
+      "start": 1.0,
+      "end": 2.8,
+      "texte": "Et *là*, tout change.",
+      "fond": "flou"
+     }
+    ]
+   }
+  },
+  {
+   "lettre": "4",
+   "nom": "Icône",
+   "boucle": [
+    0.5,
+    2.8
+   ],
+   "style": {
+    "animations": {
+     "rebond": true,
+     "particules": true
+    }
+   },
+   "effets": {
+    "icones": [
+     {
+      "start": 1.0,
+      "end": 2.8,
+      "icone": "coeur",
+      "x": 0.75,
+      "y": 0.3
+     }
+    ]
+   }
+  }
+ ]
+}
