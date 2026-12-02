@@ -1,0 +1,69 @@
+{
+ "format": "stories",
+ "style": "moderne",
+ "slides": [
+  {
+   "modele": "photo",
+   "photo": "lea-matin.jpg",
+   "zone": "bas",
+   "titre": "Moi c'est [Léa], j'ai 31 ans.",
+   "texte": "Et je vais te raconter comment le yoga a changé mes nuits.",
+   "petit": "(tout est allé très vite)"
+  },
+  {
+   "modele": "photo",
+   "photo": "lea-tapis.jpg",
+   "zone": "haut",
+   "cadrage": [
+    0.5,
+    0.6
+   ],
+   "titre": "Il y a 2 ans, je dormais *4 heures* par nuit.",
+   "texte": "Je travaillais tard, je scrollais au lit, et je me réveillais [épuisée]."
+  },
+  {
+   "modele": "messages",
+   "fond": "fonce",
+   "titre": "Le message qui a *tout* changé :",
+   "messages": [
+    {
+     "de": "elle",
+     "nom": "Clara",
+     "texte": "Essaie 10 minutes de yoga avant de dormir"
+    },
+    {
+     "de": "moi",
+     "texte": "Ça ne marchera jamais"
+    },
+    {
+     "de": "elle",
+     "nom": "Clara",
+     "texte": "Essaie. Juste une semaine."
+    }
+   ]
+  },
+  {
+   "modele": "interaction",
+   "fond": "doux",
+   "sticker": "sondage",
+   "stickerTexte": "« Oui, souvent » / « Non, ça va »",
+   "titre": "Toi aussi, tu dors *mal* ?"
+  },
+  {
+   "modele": "photo",
+   "photo": "lea-portrait.jpg",
+   "zone": "bas",
+   "cadrage": [
+    0.5,
+    0.3
+   ],
+   "titre": "Aujourd'hui, je t'*offre* ma routine.",
+   "texte": "Écris-moi [SOMMEIL] en message, je te l'envoie."
+  }
+ ],
+ "nom": "Film (tes photos en plein écran)",
+ "lignes": [
+  "Chaque story = une photo + un voile foncé + un grand titre.",
+  "Elle raconte, story après story ; sondage au milieu."
+ ]
+}

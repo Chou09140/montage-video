@@ -1,0 +1,12 @@
+{
+ "format": "stories",
+ "nom": "Confidence sur photos",
+ "lignes": ["Tes photos avec un voile, comme si tu parlais à une amie.", "Un sondage au milieu, le mot-clé à la fin."],
+ "slides": [
+  {"modele": "photo", "photo": "lea-matin.jpg", "zone": "haut", "titre": "Ce matin, j'ai failli *tout* annuler.", "petit": "(oui, même moi)"},
+  {"modele": "uni", "disposition": "centre", "fond": "doux", "titre": "Et puis j'ai fait *10 minutes*.", "texte": "Juste 10. Et ma journée a changé."},
+  {"modele": "interaction", "sticker": "sondage", "stickerTexte": "« Oui, souvent » / « Non, jamais »", "titre": "Ça t'arrive de *repousser* ta séance ?"},
+  {"modele": "photo", "disposition": "cadre", "photo": "lea-tapis.jpg", "titre": "Mon secret : un *mini* programme.", "texte": "10 minutes, le matin, sans [aucun matériel]."},
+  {"modele": "interaction", "fond": "fonce", "titre": "Tu le *veux* ?", "texte": "Écris-moi ce mot en message.", "motcle": "MATIN"}
+ ]
+}

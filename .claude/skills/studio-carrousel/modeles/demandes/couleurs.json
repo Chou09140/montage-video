@@ -1,0 +1,17 @@
+{
+ "marque": "Léa Yoga",
+ "titre_page": "Choisis tes couleurs",
+ "sousTitre": "Trois palettes dans tes tons, sur un vrai carrousel et une story.",
+ "polices": {"titre": "Fraunces", "texte": "Manrope", "accent": "Fraunces"},
+ "slides": [
+  {"modele": "texte", "grand": true, "titre": "3 postures pour *mieux* dormir."},
+  {"modele": "texte", "fond": "doux", "titre": "La posture de *l'enfant*.", "texte": "Deux minutes suffisent pour [calmer] ton mental avant de dormir."},
+  {"modele": "texte", "fond": "fonce", "disposition": "centre", "titre": "Tu veux le *programme* ?", "bouton": "Commente SOMMEIL"}
+ ],
+ "story": {"modele": "uni", "fond": "doux", "disposition": "centre", "titre": "Ce soir, on *ralentit*.", "texte": "Je te montre ma routine en [5 minutes]."},
+ "palettes": [
+  {"lettre": "A", "nom": "Sauge et terracotta", "lignes": ["Naturelle et chaleureuse."], "fond": "#F5F1EA", "doux": "#DDE3D3", "fonce": "#2F2A26", "accent": "#C0704F", "surAccent": "#FFFFFF", "nuance": "#7A7268"},
+  {"lettre": "B", "nom": "Sable et olive", "lignes": ["Douce, très apaisante."], "fond": "#F8F4EC", "doux": "#EADFCB", "fonce": "#3A3A2A", "accent": "#97A36A", "surAccent": "#22251A", "nuance": "#7B7663"},
+  {"lettre": "C", "nom": "Lin et forêt", "lignes": ["Plus contrastée, plus chic."], "fond": "#F3F2EE", "doux": "#D9E0D6", "fonce": "#1F3A2E", "accent": "#E2B05C", "surAccent": "#1F2A22", "nuance": "#6E7770"}
+ ]
+}
