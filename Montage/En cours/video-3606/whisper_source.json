@@ -1,0 +1,197 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/root/studio-outils/modeles/ggml-large-v3-turbo-q5_0.bin",
+		"language": "fr",
+		"translate": false
+	},
+	"result": {
+		"language": "fr"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:06,560"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 6560
+			},
+			"text": " Aujourd'hui, on va parler d'un sujet qui est quand même assez important quand vous avez une activité, un hébergement."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:06,560",
+				"to": "00:00:24,560"
+			},
+			"offsets": {
+				"from": 6560,
+				"to": 24560
+			},
+			"text": " La première chose, c'est… la première chose, c'est déjà de construire une stratégie de création de contenu assez forte pour vous permettre, après, par la suite, de justement pouvoir avoir plus de facilité à créer votre contenu,"
+		},
+		{
+			"timestamps": {
+				"from": "00:00:24,560",
+				"to": "00:00:32,120"
+			},
+			"offsets": {
+				"from": 24560,
+				"to": 32120
+			},
+			"text": " mais aussi que ce dernier ait plus d'impact aux yeux des personnes qui vont le voir."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:32,120",
+				"to": "00:00:41,800"
+			},
+			"offsets": {
+				"from": 32120,
+				"to": 41800
+			},
+			"text": " Donc, il y a une chose qui est assez… qui est très importante quand on débute là-dedans, ça va être de venir construire, en fait, un petit peu tout ça."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:41,800",
+				"to": "00:00:49,800"
+			},
+			"offsets": {
+				"from": 41800,
+				"to": 49800
+			},
+			"text": " La première chose, je pense, qui est clé dans une stratégie de communication, ça va être les piliers que vous allez mettre en avant."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:49,800",
+				"to": "00:00:53,360"
+			},
+			"offsets": {
+				"from": 49800,
+				"to": 53360
+			},
+			"text": " Donc, on peut en avoir 3, on peut en avoir 4, on peut en avoir 5."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:53,360",
+				"to": "00:00:57,360"
+			},
+			"offsets": {
+				"from": 53360,
+				"to": 57360
+			},
+			"text": " Sur un hébergement, c'est quand même bien d'en avoir 3, on va dire."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:57,360",
+				"to": "00:01:19,400"
+			},
+			"offsets": {
+				"from": 57360,
+				"to": 79400
+			},
+			"text": " On pourrait, par exemple, mettre en pilier 1, ça va être tout ce qui est votre hébergement, en fait, ce que vous proposez, l'offre, on va avoir les chambres, les différents services, etc."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:20,920",
+				"to": "00:01:26,480"
+			},
+			"offsets": {
+				"from": 80920,
+				"to": 86480
+			},
+			"text": " En pilier 2, moi, j'aime bien quand même parler aussi de ce qu'il y a à faire dans les alentours."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:26,480",
+				"to": "00:01:36,480"
+			},
+			"offsets": {
+				"from": 86480,
+				"to": 96480
+			},
+			"text": " Pourquoi ? Parce que c'est quand même un point assez important, les personnes, quand vous avez un hébergement insolite, bien évidemment qu'ils vont venir pour une expérience."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,480",
+				"to": "00:01:51,520"
+			},
+			"offsets": {
+				"from": 96480,
+				"to": 111520
+			},
+			"text": " Mais quand vous avez un hébergement, si je peux dire, classique, entre guillemets, l'avantage qu'ils vont faire, en fait, qu'ils vont aussi venir chez vous, c'est les services que vous allez proposer, bien évidemment, mais aussi le cadre dans lequel ils vont se retrouver."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:51,520",
+				"to": "00:02:03,320"
+			},
+			"offsets": {
+				"from": 111520,
+				"to": 123320
+			},
+			"text": " Et dans ce cadre, on parle aussi bien de nature, d'activité à faire à proximité, donc c'est quelque chose qui est assez important, je pense, à mettre en avant."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:03,320",
+				"to": "00:02:09,520"
+			},
+			"offsets": {
+				"from": 123320,
+				"to": 129520
+			},
+			"text": " Bien évidemment, comme je le répète souvent aux prestataires, ce n'est pas votre pilier numéro 1."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:09,520",
+				"to": "00:02:17,720"
+			},
+			"offsets": {
+				"from": 129520,
+				"to": 137720
+			},
+			"text": " Il faut bien entendre ça, c'est un pilier qui va venir justement compléter un petit peu la mise en avant de votre hébergement."
+		},
+		{
+			"timestamps": {
+				"from": "00:02:17,720",
+				"to": "00:02:30,960"
+			},
+			"offsets": {
+				"from": 137720,
+				"to": 150960
+			},
+			"text": " Et pour le pilier 3, si vous avez besoin d'avoir un petit peu plus de renseignements par rapport à ce que vous proposez, etc., je vous laisse m'envoyer un message et puis on pourra peut-être en discuter ensemble si vous le souhaitez."
+		}
+	]
+}
