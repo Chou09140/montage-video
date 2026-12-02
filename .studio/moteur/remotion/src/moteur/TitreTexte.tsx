@@ -4,7 +4,8 @@ import type { Style } from "./types";
 
 // Point final de la signature : couleur d'accent ; avec un fin contour de la couleur foncée si le style le demande
 // (utile quand l'accent est très clair et posé sur du blanc).
-export const Point: React.FC<{ style: Style }> = ({ style }) => (
+// pointFinal: false (dans le style, ou le style de la vidéo) : pas de point du tout (chiffres, cartes).
+export const Point: React.FC<{ style: Style }> = ({ style }) => style.signature?.pointFinal === false ? null : (
   <span style={style.signature?.contourPoint ? { color: style.couleurs.accent, WebkitTextStroke: `0.05em ${style.couleurs.noir}`, paintOrder: "stroke fill" } : { color: style.couleurs.accent }}>.</span>
 );
 
