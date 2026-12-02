@@ -1,0 +1,13 @@
+{"titre": "Choisis tes couleurs", "sousTitre": "3 palettes douces et chaleureuses, vues sur un carrousel d'essai.",
+ "polices": {"titre": "Fraunces", "texte": "Manrope", "accent": "Caveat"},
+ "marque": "Maritchu Community manager",
+ "slides": [
+  {"type": "couverture", "titre": "3 idées de Reels pour ton *gîte*", "texte": "Sans y passer tes soirées"},
+  {"type": "texte", "titre": "Montre les coulisses", "texte": "Le café du matin, le lit qu'on prépare, la vue depuis la terrasse : tes futurs voyageurs veulent [se projeter]."},
+  {"type": "fin", "titre": "On en parle ?", "texte": "Écris-moi en message privé"}
+ ],
+ "palettes": [
+  {"nom": "Sable et terracotta", "fond": "#F7F0E8", "doux": "#EBD5CA", "fonce": "#4A3428", "accent": "#B9654E", "surAccent": "#FFFFFF"},
+  {"nom": "Lin et bleu lac", "fond": "#F5F1EA", "doux": "#DCE5EA", "fonce": "#1F3A4D", "accent": "#D98E7A", "surAccent": "#1F3A4D"},
+  {"nom": "Rose poudré et cacao", "fond": "#FBF3F0", "doux": "#F0D9D6", "fonce": "#5A3D35", "accent": "#6E8CA6", "surAccent": "#FFFFFF"}
+ ]}

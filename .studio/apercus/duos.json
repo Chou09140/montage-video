@@ -1,0 +1,34 @@
+{
+ "titre": "Choisis tes polices",
+ "sousTitre": "3 duos doux et chaleureux : une police de titre, une de texte, une d'accent pour un mot.",
+ "palette": {
+  "fond": "#F6EFE7",
+  "doux": "#E8D5CB",
+  "fonce": "#3B2F2A",
+  "accent": "#C9785F"
+ },
+ "phrase": "Ton gîte mérite d'être *vu* sur Instagram",
+ "duos": [
+  {
+   "lettre": "A",
+   "titre": "Fraunces",
+   "texte": "Manrope",
+   "accent": "Caveat",
+   "ambiance": "Ronde et cosy"
+  },
+  {
+   "lettre": "B",
+   "titre": "DM Serif Display",
+   "texte": "DM Sans",
+   "accent": "Dancing Script",
+   "ambiance": "Élégante et affirmée"
+  },
+  {
+   "lettre": "C",
+   "titre": "Lora",
+   "texte": "Nunito Sans",
+   "accent": "Lora",
+   "ambiance": "Simple et naturelle"
+  }
+ ]
+}

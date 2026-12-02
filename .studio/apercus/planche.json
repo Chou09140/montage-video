@@ -1,0 +1,12 @@
+{"marque": "Maritchu *Community manager*", "sousTitre": "Direction artistique · version 1",
+ "couleurs": [
+  {"nom": "Lin", "hex": "#F5F1EA", "groupe": "principale", "part": 60, "usage": "Fonds, slides"},
+  {"nom": "Bleu brume", "hex": "#DCE5EA", "groupe": "principale", "part": 25, "usage": "Cartes, blocs"},
+  {"nom": "Bleu nuit", "hex": "#1F3A4D", "groupe": "principale", "part": 10, "usage": "Titres, textes"},
+  {"nom": "Terracotta", "hex": "#B3693A", "groupe": "signature", "part": 5, "usage": "Boutons, mot fort"},
+  {"nom": "Bleu ardoise", "hex": "#6B7F8C", "groupe": "nuance", "part": 0, "usage": "Textes secondaires"}
+ ],
+ "polices": {"titre": "Fraunces", "texte": "Manrope", "accent": "Caveat"},
+ "exempleTitre": "Ton gîte mérite d'être *vu*.",
+ "regles": ["Un seul mot écrit à la main par titre", "Le terracotta reste rare : un bouton, un mot", "Beaucoup d'air, textes en bleu nuit", "Chaleureux et proche, on se tutoie"],
+ "palette": {"fond": "#F5F1EA", "doux": "#DCE5EA", "fonce": "#1F3A4D", "accent": "#B3693A", "surAccent": "#FFFFFF"}}

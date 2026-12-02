@@ -1,0 +1,398 @@
+[
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-300-italique.ttf",
+  "style": "italic",
+  "graisse": 300
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-400-italique.ttf",
+  "style": "italic",
+  "graisse": 400
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-500-italique.ttf",
+  "style": "italic",
+  "graisse": 500
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-600-italique.ttf",
+  "style": "italic",
+  "graisse": 600
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-700-italique.ttf",
+  "style": "italic",
+  "graisse": 700
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-800-italique.ttf",
+  "style": "italic",
+  "graisse": 800
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-900-italique.ttf",
+  "style": "italic",
+  "graisse": 900
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-300.ttf",
+  "style": "normal",
+  "graisse": 300
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-500.ttf",
+  "style": "normal",
+  "graisse": 500
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-600.ttf",
+  "style": "normal",
+  "graisse": 600
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-700.ttf",
+  "style": "normal",
+  "graisse": 700
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-800.ttf",
+  "style": "normal",
+  "graisse": 800
+ },
+ {
+  "famille": "Fraunces",
+  "fichier": "fonts/Fraunces-900.ttf",
+  "style": "normal",
+  "graisse": 900
+ },
+ {
+  "famille": "Manrope",
+  "fichier": "fonts/Manrope-300.ttf",
+  "style": "normal",
+  "graisse": 300
+ },
+ {
+  "famille": "Manrope",
+  "fichier": "fonts/Manrope-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "Manrope",
+  "fichier": "fonts/Manrope-500.ttf",
+  "style": "normal",
+  "graisse": 500
+ },
+ {
+  "famille": "Manrope",
+  "fichier": "fonts/Manrope-600.ttf",
+  "style": "normal",
+  "graisse": 600
+ },
+ {
+  "famille": "Manrope",
+  "fichier": "fonts/Manrope-700.ttf",
+  "style": "normal",
+  "graisse": 700
+ },
+ {
+  "famille": "Manrope",
+  "fichier": "fonts/Manrope-800.ttf",
+  "style": "normal",
+  "graisse": 800
+ },
+ {
+  "famille": "Caveat",
+  "fichier": "fonts/Caveat-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "Caveat",
+  "fichier": "fonts/Caveat-500.ttf",
+  "style": "normal",
+  "graisse": 500
+ },
+ {
+  "famille": "Caveat",
+  "fichier": "fonts/Caveat-600.ttf",
+  "style": "normal",
+  "graisse": 600
+ },
+ {
+  "famille": "Caveat",
+  "fichier": "fonts/Caveat-700.ttf",
+  "style": "normal",
+  "graisse": 700
+ },
+ {
+  "famille": "DM Serif Display",
+  "fichier": "fonts/DMSerifDisplay-400-italique.ttf",
+  "style": "italic",
+  "graisse": 400
+ },
+ {
+  "famille": "DM Serif Display",
+  "fichier": "fonts/DMSerifDisplay-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-300-italique.ttf",
+  "style": "italic",
+  "graisse": 300
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-400-italique.ttf",
+  "style": "italic",
+  "graisse": 400
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-500-italique.ttf",
+  "style": "italic",
+  "graisse": 500
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-600-italique.ttf",
+  "style": "italic",
+  "graisse": 600
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-700-italique.ttf",
+  "style": "italic",
+  "graisse": 700
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-800-italique.ttf",
+  "style": "italic",
+  "graisse": 800
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-900-italique.ttf",
+  "style": "italic",
+  "graisse": 900
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-300.ttf",
+  "style": "normal",
+  "graisse": 300
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-500.ttf",
+  "style": "normal",
+  "graisse": 500
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-600.ttf",
+  "style": "normal",
+  "graisse": 600
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-700.ttf",
+  "style": "normal",
+  "graisse": 700
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-800.ttf",
+  "style": "normal",
+  "graisse": 800
+ },
+ {
+  "famille": "DM Sans",
+  "fichier": "fonts/DMSans-900.ttf",
+  "style": "normal",
+  "graisse": 900
+ },
+ {
+  "famille": "Dancing Script",
+  "fichier": "fonts/DancingScript-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "Dancing Script",
+  "fichier": "fonts/DancingScript-500.ttf",
+  "style": "normal",
+  "graisse": 500
+ },
+ {
+  "famille": "Dancing Script",
+  "fichier": "fonts/DancingScript-600.ttf",
+  "style": "normal",
+  "graisse": 600
+ },
+ {
+  "famille": "Dancing Script",
+  "fichier": "fonts/DancingScript-700.ttf",
+  "style": "normal",
+  "graisse": 700
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-400-italique.ttf",
+  "style": "italic",
+  "graisse": 400
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-500-italique.ttf",
+  "style": "italic",
+  "graisse": 500
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-600-italique.ttf",
+  "style": "italic",
+  "graisse": 600
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-700-italique.ttf",
+  "style": "italic",
+  "graisse": 700
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-500.ttf",
+  "style": "normal",
+  "graisse": 500
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-600.ttf",
+  "style": "normal",
+  "graisse": 600
+ },
+ {
+  "famille": "Lora",
+  "fichier": "fonts/Lora-700.ttf",
+  "style": "normal",
+  "graisse": 700
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-300-italique.ttf",
+  "style": "italic",
+  "graisse": 300
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-400-italique.ttf",
+  "style": "italic",
+  "graisse": 400
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-500-italique.ttf",
+  "style": "italic",
+  "graisse": 500
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-600-italique.ttf",
+  "style": "italic",
+  "graisse": 600
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-700-italique.ttf",
+  "style": "italic",
+  "graisse": 700
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-800-italique.ttf",
+  "style": "italic",
+  "graisse": 800
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-900-italique.ttf",
+  "style": "italic",
+  "graisse": 900
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-300.ttf",
+  "style": "normal",
+  "graisse": 300
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-400.ttf",
+  "style": "normal",
+  "graisse": 400
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-500.ttf",
+  "style": "normal",
+  "graisse": 500
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-600.ttf",
+  "style": "normal",
+  "graisse": 600
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-700.ttf",
+  "style": "normal",
+  "graisse": 700
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-800.ttf",
+  "style": "normal",
+  "graisse": 800
+ },
+ {
+  "famille": "Nunito Sans",
+  "fichier": "fonts/NunitoSans-900.ttf",
+  "style": "normal",
+  "graisse": 900
+ }
+]
