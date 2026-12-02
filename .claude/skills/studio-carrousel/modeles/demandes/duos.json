@@ -1,0 +1,14 @@
+{
+ "marque": "Léa Yoga",
+ "titre_page": "Choisis tes polices",
+ "sousTitre": "Trois duos, chacun sur une couverture, une slide et une story. Zoome pour bien les voir.",
+ "palette": {"fond": "#F6F2EC", "doux": "#E9E1D6", "fonce": "#2F2A26", "accent": "#B8735A", "surAccent": "#FFFFFF", "nuance": "#7D746C"},
+ "titre": "3 postures pour *mieux* dormir.",
+ "titre2": "La posture de *l'enfant*.",
+ "texte": "Deux minutes suffisent pour [calmer] ton mental avant de dormir.",
+ "duos": [
+  {"lettre": "A", "nom": "Fraunces + Manrope", "lignes": ["Douce et ronde, très chaleureuse."], "titre": "Fraunces", "texte": "Manrope"},
+  {"lettre": "B", "nom": "Cormorant Garamond + Jost", "lignes": ["Chic et élégante, plus fine."], "titre": "Cormorant Garamond", "texte": "Jost"},
+  {"lettre": "C", "nom": "Syne + Work Sans", "lignes": ["Moderne et graphique, plus d'énergie."], "titre": "Syne", "texte": "Work Sans", "accent": "Fraunces"}
+ ]
+}

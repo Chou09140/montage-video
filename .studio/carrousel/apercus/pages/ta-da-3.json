@@ -1,0 +1,26 @@
+{
+ "titre": "Choisis tes couleurs",
+ "sousTitre": "Tes couleurs et tes polices, sur un vrai carrousel et une story.",
+ "rangees": [
+  {
+   "lettre": "A",
+   "nom": "Lin, bleu nuit et terracotta",
+   "lignes": [
+    "Ta DA actuelle, douce et chaleureuse."
+   ],
+   "pastilles": [
+    "#F5F1EA",
+    "#DCE5EA",
+    "#1F3A4D",
+    "#B3693A"
+   ],
+   "images": [
+    ".studio/carrousel/apercus/images/ta-da-3/A/slide-01.png",
+    ".studio/carrousel/apercus/images/ta-da-3/A/slide-02.png",
+    ".studio/carrousel/apercus/images/ta-da-3/A/slide-03.png",
+    ".studio/carrousel/apercus/images/ta-da-3/A/story.png"
+   ]
+  }
+ ],
+ "ecrit": 1796211826.5696967
+}

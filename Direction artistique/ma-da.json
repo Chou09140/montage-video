@@ -1,0 +1,6 @@
+{
+ "marque": "Maritchu Community manager",
+ "couleurs": {"fond": "#F5F1EA", "doux": "#DCE5EA", "fonce": "#1F3A4D", "accent": "#B3693A", "surAccent": "#FFFFFF", "nuance": "#6B7F8C"},
+ "polices": {"titre": "Fraunces", "texte": "Open Sans", "accent": "Caveat"},
+ "graisseTitre": 800
+}

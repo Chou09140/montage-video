@@ -1,0 +1,80 @@
+{
+ "format": "carrousel",
+ "style": "moderne",
+ "slides": [
+  {
+   "modele": "photo",
+   "disposition": "plein",
+   "photo": "lea-portrait.jpg",
+   "cadrage": [
+    0.5,
+    0.3
+   ],
+   "titre": "À 25 ans, je pensais que le yoga, c'était *pas* pour moi.",
+   "annotation": "spoiler : j'avais tort"
+  },
+  {
+   "modele": "texte",
+   "fond": "fonce",
+   "titre": "Septembre 2022.",
+   "texte": "Je dors 4 heures par nuit, je cours partout, et mon corps dit [stop].",
+   "petit": "(je ne l'écoutais pas, évidemment)"
+  },
+  {
+   "modele": "messages",
+   "fond": "fonce",
+   "titre": "Ma sœur, *un soir* :",
+   "messages": [
+    {
+     "de": "elle",
+     "nom": "Clara",
+     "texte": "Viens à mon cours de yoga demain"
+    },
+    {
+     "de": "moi",
+     "texte": "Jamais de la vie 😅"
+    },
+    {
+     "de": "elle",
+     "nom": "Clara",
+     "texte": "10 minutes. Juste 10."
+    },
+    {
+     "de": "moi",
+     "texte": "Bon… ok"
+    }
+   ]
+  },
+  {
+   "modele": "note",
+   "fond": "doux",
+   "titre": "1 semaine passe, puis 2, puis *3*…",
+   "note": "…et je m'endors en 10 minutes, pour la première fois depuis des mois."
+  },
+  {
+   "modele": "texte",
+   "fond": "accent",
+   "titre": "Mon corps a *enfin* {respiré}.",
+   "texte": "Plus de réveils à 3 h, plus de nuque bloquée."
+  },
+  {
+   "modele": "chiffre",
+   "fond": "fond",
+   "chiffre": "10 min",
+   "titre": "par jour, *c'est tout*.",
+   "texte": "Pas besoin d'une heure sur un tapis pour sentir la différence."
+  },
+  {
+   "modele": "texte",
+   "fond": "fonce",
+   "titre": "Tu veux ma *routine* du soir ?",
+   "texte": "Les 3 postures, pas à pas.",
+   "bouton": "Commente SOMMEIL"
+  }
+ ],
+ "nom": "Story-carrousel",
+ "lignes": [
+  "Ton histoire en grand : photo, date, conversation, note scotchée.",
+  "Accroche : une confidence, avec un petit mot à la main."
+ ]
+}

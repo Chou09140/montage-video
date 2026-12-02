@@ -1,6 +1,6 @@
 # Ma direction artistique — Maritchu Community manager
 
-Ambiance : douce et chaleureuse. Version 1, choisie le 02/12/2026.
+Ambiance : douce et chaleureuse. Version 2, mise à jour le 02/12/2026 (Open Sans pour les textes).
 
 ## Couleurs
 | Nom | Code | Rôle | Part | Usage |
@@ -15,7 +15,7 @@ Texte posé sur le terracotta : blanc.
 
 ## Polices (Google Fonts)
 - Titres : **Fraunces** (gras)
-- Textes et sous-titres : **Manrope**
+- Textes et sous-titres : **Open Sans** (vidéos, carrousels et stories ; avant le 02/12/2026 : Manrope)
 - Accent : **Caveat** (écriture au feutre), pour un seul mot par titre
 
 ## Marque

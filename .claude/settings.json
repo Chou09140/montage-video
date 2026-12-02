@@ -12,7 +12,10 @@
       "Bash(~/studio-outils/ffmpeg/bin/ffprobe.exe:*)",
       "Bash(curl -s http://localhost:3210:*)",
       "Bash(open:*)",
-      "Bash(explorer.exe:*)"
+      "Bash(explorer.exe:*)",
+      "Bash(zsh .studio/carrousel/outils/installer-mac.sh:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .studio/carrousel/outils/installer-windows.ps1:*)",
+      "Bash(curl -s http://localhost:3220:*)"
     ]
   }
 }
