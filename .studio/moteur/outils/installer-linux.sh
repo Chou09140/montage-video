@@ -96,6 +96,16 @@ moteur)
 
 navigateur)
   cd "$OUTILS/moteur/remotion"
+  # Le site de téléchargement de Remotion est bloqué dans le cloud : on branche le navigateur sans écran
+  # déjà installé sur la machine (Playwright, /opt/pw-browsers) à l'endroit où Remotion le cherche.
+  PW=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-*linux* 2>/dev/null | head -1)
+  if [[ -n $PW ]]; then
+    D="node_modules/.remotion/chrome-headless-shell"
+    mkdir -p "$D/linux64"
+    ln -sfn "$PW" "$D/linux64/chrome-headless-shell-linux64"
+    V=$(node -p 'require("./node_modules/@remotion/renderer/dist/browser/get-chrome-download-url.js").TESTED_VERSION')
+    printf '%s-remotion-v3' "$V" > "$D/VERSION"
+  fi
   npx remotion browser ensure
   ok "navigateur du moteur"
   ;;

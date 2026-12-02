@@ -8,8 +8,8 @@
 - Je me filme : face caméra, au téléphone (tutos et conseils Instagram, souvent en plusieurs prises)
 
 ## Mon business (si j'en ai un)
-- Ce que je vends :
-- Prix :
+- Ce que je vends : des prestations de community manager pour le tourisme et l'outdoor ; sûrement des formations plus tard
+- Prix : pas encore défini
 - Comment on l'achète : pas encore défini (pas encore de clients, elle se lance)
 - Ma cible : hébergeurs, gîtes, chambres d'hôtes, prestataires d'activités, guides
 - Ce qu'elle veut / ce qui la bloque :

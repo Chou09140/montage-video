@@ -11,7 +11,9 @@ Ne jamais modifier ni supprimer ses vidéos originales (`Montage/1. Vidéos brut
 supprimer quoi que ce soit.
 
 ## Qui je suis
-Maritchu, community manager freelance spécialisée tourisme et outdoor (hébergeurs, gîtes, prestataires d'activités).
+Maritchu, community manager freelance spécialisée tourisme et outdoor : elle se lance (pas encore de clients), propose
+des prestations de CM aux hébergeurs, gîtes et prestataires d'activités, sûrement des formations plus tard.
+Publie sur Instagram, Facebook, TikTok ; ton chaleureux et proche, tutoiement.
 Appel à l'action : différent à chaque vidéo, à lui demander.
 Son studio tourne dans le cloud (claude.ai/code, environnement « montage-video ») : son Mac de 2015 ne peut pas
 installer l'app Claude. Installation : `bash .studio/moteur/outils/installer-linux.sh tout` (Python du studio :
