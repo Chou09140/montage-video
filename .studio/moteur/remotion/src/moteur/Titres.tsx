@@ -5,7 +5,8 @@ import { TitreTexte } from "./TitreTexte";
 import type { Style } from "./types";
 
 // Accroche d'ouverture : un sur-titre, puis le titre qui s'écrit lettre par lettre (curseur à la fin).
-export const Accroche: React.FC<{ surtitre: string; titre: string; style: Style; durationInFrames: number }> = ({ surtitre, titre, style, durationInFrames }) => {
+// Options : taille (px du titre, 112 par défaut), haut (0 à 1, 250 px par défaut) ; un retour à la ligne "\n" dans le titre est respecté.
+export const Accroche: React.FC<{ surtitre: string; titre: string; style: Style; durationInFrames: number; taille?: number; haut?: number }> = ({ surtitre, titre, style, durationInFrames, taille = 112, haut }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const total = titre.replace(/\*/g, "").length;
@@ -16,7 +17,7 @@ export const Accroche: React.FC<{ surtitre: string; titre: string; style: Style;
 
   return (
     <AbsoluteFill style={{ alignItems: "center", pointerEvents: "none", opacity: op }}>
-      <div style={{ position: "absolute", top: 250, padding: "0 100px", textAlign: "center", textShadow: TEXT_SHADOW }}>
+      <div style={{ position: "absolute", top: haut !== undefined ? Math.round(haut * 1920) : 250, padding: "0 100px", textAlign: "center", textShadow: TEXT_SHADOW }}>
         <div
           style={{
             opacity: interpolate(frame, [0, 8], [0, 1], { ...clamp, easing: EASE_OUT }),
@@ -32,8 +33,8 @@ export const Accroche: React.FC<{ surtitre: string; titre: string; style: Style;
         >
           {surtitre}
         </div>
-        <TitreTexte texte={titre} couleur={style.couleurs.blanc} taille={112} style={style} poidsAccent={700} lettres={lettres} />
-        {tape ? <span style={{ fontFamily: fontStack(style.polices.titre), fontSize: 104, color: style.couleurs.accent, opacity: Math.floor(frame / 8) % 2 ? 0.2 : 1 }}>|</span> : null}
+        <TitreTexte texte={titre} couleur={style.couleurs.blanc} taille={taille} style={style} poidsAccent={700} lettres={lettres} />
+        {tape ? <span style={{ fontFamily: fontStack(style.polices.titre), fontSize: taille * 0.93, color: style.couleurs.accent, opacity: Math.floor(frame / 8) % 2 ? 0.2 : 1 }}>|</span> : null}
       </div>
     </AbsoluteFill>
   );

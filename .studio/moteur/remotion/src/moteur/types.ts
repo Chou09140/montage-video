@@ -61,7 +61,7 @@ export type Effets = {
   style?: Partial<Record<keyof Style, unknown>>; // surcharge du style pour cette vidéo seulement
   mots: Mot[];
   coupes?: number[]; // raccords du dérush : recadrage de caméra
-  accroche?: { start: number; end: number; surtitre: string; titre: string };
+  accroche?: { start: number; end: number; surtitre: string; titre: string; taille?: number; haut?: number };
   titres?: { start: number; end: number; texte: string; fond?: "blanc" | "flou" }[]; // fond : sinon celui du style
   icones?: { start: number; end: number; icone: string; x: number; y: number; taille?: number }[];
   chiffres?: { start: number; end: number; valeur: number; prefixe?: string; suffixe?: string; label?: string; x?: number; y?: number }[];

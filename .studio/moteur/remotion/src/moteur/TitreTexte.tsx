@@ -41,7 +41,7 @@ export const TitreTexte: React.FC<{ texte: string; couleur: string; taille: numb
   const pointCouleur = style.signature?.pointFinal !== false;
 
   return (
-    <span style={{ fontFamily: fontStack(style.polices.titre), fontWeight: 1000, fontSize: taille, letterSpacing: "-0.04em", lineHeight: 1.02, color: couleur }}>
+    <span style={{ fontFamily: fontStack(style.polices.titre), fontWeight: 1000, fontSize: taille, letterSpacing: "-0.04em", lineHeight: 1.02, color: couleur, whiteSpace: "pre-line" }}>
       {morceaux.map((m, i) =>
         m.accent ? (
           <span
