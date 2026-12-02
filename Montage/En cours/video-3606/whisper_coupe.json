@@ -42,220 +42,176 @@
 		{
 			"timestamps": {
 				"from": "00:00:05,540",
-				"to": "00:00:19,480"
+				"to": "00:00:18,980"
 			},
 			"offsets": {
 				"from": 5540,
-				"to": 19480
+				"to": 18980
 			},
 			"text": " La première chose, c'est déjà de construire une stratégie de création de contenu assez forte pour vous permettre, après, par la suite, de justement pouvoir avoir plus de facilité à créer votre contenu,"
 		},
 		{
 			"timestamps": {
-				"from": "00:00:19,480",
-				"to": "00:00:26,800"
+				"from": "00:00:18,980",
+				"to": "00:00:26,300"
 			},
 			"offsets": {
-				"from": 19480,
-				"to": 26800
+				"from": 18980,
+				"to": 26300
 			},
 			"text": " mais aussi que ce dernier ait plus d'impact aux yeux des personnes qui vont le voir."
 		},
 		{
 			"timestamps": {
-				"from": "00:00:26,800",
-				"to": "00:00:35,300"
+				"from": "00:00:26,300",
+				"to": "00:00:33,840"
 			},
 			"offsets": {
-				"from": 26800,
-				"to": 35300
+				"from": 26300,
+				"to": 33840
 			},
-			"text": " Donc, il y a une chose qui est assez… qui est très importante quand on débute là-dedans, ça va être de venir construire, en fait, un petit peu tout ça."
+			"text": " La première chose, je pense, qui est clé dans une stratégie de communication, ça va être les piliers que vous allez mettre en avant."
 		},
 		{
 			"timestamps": {
-				"from": "00:00:35,300",
-				"to": "00:00:43,000"
+				"from": "00:00:33,840",
+				"to": "00:00:37,480"
 			},
 			"offsets": {
-				"from": 35300,
-				"to": 43000
-			},
-			"text": " La première chose, je pense, qui est clé dans une stratégie de communication, c'est avec les piliers que vous allez mettre en avant."
-		},
-		{
-			"timestamps": {
-				"from": "00:00:43,000",
-				"to": "00:00:46,700"
-			},
-			"offsets": {
-				"from": 43000,
-				"to": 46700
+				"from": 33840,
+				"to": 37480
 			},
 			"text": " Donc, on peut en avoir trois, on peut en avoir quatre, on peut en avoir cinq."
 		},
 		{
 			"timestamps": {
-				"from": "00:00:46,700",
-				"to": "00:00:51,300"
+				"from": "00:00:37,480",
+				"to": "00:00:47,520"
 			},
 			"offsets": {
-				"from": 46700,
-				"to": 51300
+				"from": 37480,
+				"to": 47520
 			},
-			"text": " Sur un hébergement, c'est quand même bien d'en avoir trois, on va dire."
+			"text": " Sur un hébergement, c'est quand même bien d'en avoir… On pourrait, par exemple, mettre en pilier 1, ça va être tout ce qui est…"
 		},
 		{
 			"timestamps": {
-				"from": "00:00:51,300",
-				"to": "00:01:04,800"
+				"from": "00:00:47,520",
+				"to": "00:00:54,660"
 			},
 			"offsets": {
-				"from": 51300,
-				"to": 64800
+				"from": 47520,
+				"to": 54660
 			},
-			"text": " On pourrait, par exemple, mettre en pilier un, ça va être tout ce qui est votre hébergement, en fait, ce que vous proposez, l'offre."
+			"text": " votre hébergement, en fait, ce que vous proposez, l'offre, on va avoir les chambres, les différents services, etc."
 		},
 		{
 			"timestamps": {
-				"from": "00:01:04,800",
-				"to": "00:01:08,600"
+				"from": "00:00:54,660",
+				"to": "00:01:00,540"
 			},
 			"offsets": {
-				"from": 64800,
-				"to": 68600
+				"from": 54660,
+				"to": 60540
 			},
-			"text": " On va avoir les chambres, les différents services, etc."
+			"text": " En pilier 2, moi, j'aime bien quand même parler aussi de ce qu'il y a à faire dans les alentours."
 		},
 		{
 			"timestamps": {
-				"from": "00:01:08,600",
-				"to": "00:01:14,800"
+				"from": "00:01:00,540",
+				"to": "00:01:04,200"
 			},
 			"offsets": {
-				"from": 68600,
-				"to": 74800
+				"from": 60540,
+				"to": 64200
 			},
-			"text": " En pilier deux, moi, j'aime bien quand même parler aussi de ce qu'il y a à faire dans les alentours."
+			"text": " Pourquoi ? Parce que c'est quand même un point assez important, les personnes…"
 		},
 		{
 			"timestamps": {
-				"from": "00:01:14,800",
-				"to": "00:01:18,300"
+				"from": "00:01:04,200",
+				"to": "00:01:08,140"
 			},
 			"offsets": {
-				"from": 74800,
-				"to": 78300
+				"from": 64200,
+				"to": 68140
 			},
-			"text": " Pourquoi ? Parce que c'est quand même un point assez important."
+			"text": " Mais quand vous avez un hébergement, si je peux dire, classique, entre guillemets,"
 		},
 		{
 			"timestamps": {
-				"from": "00:01:18,300",
-				"to": "00:01:24,300"
+				"from": "00:01:08,140",
+				"to": "00:01:12,900"
 			},
 			"offsets": {
-				"from": 78300,
-				"to": 84300
+				"from": 68140,
+				"to": 72900
 			},
-			"text": " Les personnes, quand vous avez un hébergement insolite, bien évidemment, qui vont venir pour une expérience."
+			"text": " l'avantage qu'ils vont faire, en fait, qu'ils vont aussi venir chez vous,"
 		},
 		{
 			"timestamps": {
-				"from": "00:01:24,300",
-				"to": "00:01:33,800"
+				"from": "00:01:12,900",
+				"to": "00:01:17,940"
 			},
 			"offsets": {
-				"from": 84300,
-				"to": 93800
+				"from": 72900,
+				"to": 77940
 			},
-			"text": " Mais quand vous avez un hébergement, si je peux dire, classique entre guillemets, l'avantage qu'il va faire, en fait, qu'ils vont aussi venir chez vous."
+			"text": " c'est les services que vous allez proposer, bien évidemment, mais aussi le cadre dans lequel ils vont se retrouver."
 		},
 		{
 			"timestamps": {
-				"from": "00:01:33,800",
-				"to": "00:01:38,800"
+				"from": "00:01:18,260",
+				"to": "00:01:25,900"
 			},
 			"offsets": {
-				"from": 93800,
-				"to": 98800
+				"from": 78260,
+				"to": 85900
 			},
-			"text": " C'est les services que vous allez proposer, bien évidemment, mais aussi le cadre dans lequel ils vont se retrouver."
+			"text": " Et dans ce cadre, on parle aussi bien de nature, d'activité à faire à proximité, à mettre en avant."
 		},
 		{
 			"timestamps": {
-				"from": "00:01:38,800",
-				"to": "00:01:45,800"
+				"from": "00:01:25,900",
+				"to": "00:01:31,500"
 			},
 			"offsets": {
-				"from": 98800,
-				"to": 105800
+				"from": 85900,
+				"to": 91500
 			},
-			"text": " Et dans ce cadre, on parle aussi bien de nature, d'activités à faire à proximité."
+			"text": " Bien évidemment, comme je le répète souvent aux prestataires, ce n'est pas votre pilier numéro 1."
 		},
 		{
 			"timestamps": {
-				"from": "00:01:45,800",
-				"to": "00:01:50,300"
+				"from": "00:01:31,500",
+				"to": "00:01:38,140"
 			},
 			"offsets": {
-				"from": 105800,
-				"to": 110300
+				"from": 91500,
+				"to": 98140
 			},
-			"text": " Donc, c'est quelque chose qui est assez important, je pense, à mettre en avant."
+			"text": " Il faut bien entendre ça, c'est un pilier qui va venir justement compléter un petit peu la mise en avant de votre hébergement."
 		},
 		{
 			"timestamps": {
-				"from": "00:01:50,300",
-				"to": "00:01:56,300"
+				"from": "00:01:38,140",
+				"to": "00:01:45,660"
 			},
 			"offsets": {
-				"from": 110300,
-				"to": 116300
+				"from": 98140,
+				"to": 105660
 			},
-			"text": " Bien évidemment, comme je le répète souvent aux prestataires, ce n'est pas votre pilier numéro un."
+			"text": " Et pour le pilier 3, et bien écoutez, si vous avez besoin d'avoir un petit peu plus de renseignements par rapport à ce que vous proposez, etc."
 		},
 		{
 			"timestamps": {
-				"from": "00:01:56,300",
-				"to": "00:01:57,800"
+				"from": "00:01:45,660",
+				"to": "00:01:50,580"
 			},
 			"offsets": {
-				"from": 116300,
-				"to": 117800
-			},
-			"text": " Il faut bien entendre ça."
-		},
-		{
-			"timestamps": {
-				"from": "00:01:57,800",
-				"to": "00:02:03,300"
-			},
-			"offsets": {
-				"from": 117800,
-				"to": 123300
-			},
-			"text": " C'est un pilier qui va venir, justement, compléter un petit peu la mise en avant de votre hébergement."
-		},
-		{
-			"timestamps": {
-				"from": "00:02:03,300",
-				"to": "00:02:10,300"
-			},
-			"offsets": {
-				"from": 123300,
-				"to": 130300
-			},
-			"text": " Et pour le pilier trois, écoutez, si vous avez besoin d'avoir un petit peu plus de renseignements par rapport à ce que vous proposez, etc."
-		},
-		{
-			"timestamps": {
-				"from": "00:02:10,300",
-				"to": "00:02:15,800"
-			},
-			"offsets": {
-				"from": 130300,
-				"to": 135800
+				"from": 105660,
+				"to": 110580
 			},
 			"text": " Je vous laisse m'envoyer un message et puis on pourra peut-être en discuter ensemble si vous le souhaitez."
 		}

@@ -50,7 +50,7 @@ fort en très grand : mets ce mot en `[ ]` dans `texte`), `avion` (un avion en p
 | Animation | Objet |
 |---|---|
 | Widgets iPhone | `{"type": "widgets", "start": …, "end": …, "jour": "LUNDI", "date": "12", "vues": "12,4K", "abonnes": "+320", "carte": "Montage en cours", "demande": "ajoute mes widgets"}` (`demande` option : la barre de saisie en verre ; elle remplace les sous-titres pendant ce temps) |
-| Note iPhone qui se coche | `{"type": "note", "start": …, "end": …, "titre": "Ma vidéo de demain", "items": [{"texte": "accroche en 3 s", "at": "@accroche"}, {"texte": "une seule prise"}]}` |
+| Note iPhone qui se coche | `{"type": "note", "start": …, "end": …, "titre": "Ma vidéo de demain", "items": [{"texte": "accroche en 3 s", "at": "@accroche"}, {"texte": "une seule prise"}]}` (`y` : haut de la note de 0 à 1, pour la placer plus bas que la tête ; `taille` : échelle, 0,72 par défaut) |
 | Titre autocollant | `{"type": "autocollant", "start": …, "end": …, "texte": "FACE CAMÉRA", "sousTexte": "quand tu veux juste parler"}` (`y` option) |
 | Zoom par-dessus l'épaule avec chiffres | `{"type": "zoom-chiffres", "start": …, "end": …, "cartes": [{"label": "Vues", "de": 2000, "a": 114000}, {"label": "Abonnés", "de": 300, "a": 1200}]}` (1 ou 2 cartes ; la caméra zoome puis glisse) |
 | Graphiques en verre | `{"type": "graphiques", "start": …, "end": …, "courbe": {"label": "Vues", "de": 20000, "a": 159000}, "anneau": {"label": "Non-abonnés", "valeur": 29}, "nombre": {"label": "Comptes touchés", "de": 0, "a": 668000}, "barres": [3, 5, 8, 6, 9]}` (chaque champ en option) |
