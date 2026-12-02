@@ -1,0 +1,109 @@
+{
+	"systeminfo": "WHISPER : COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | AVX512_BF16 = 1 | AMX_INT8 = 1 | OPENMP = 1 | REPACK = 1 | ",
+	"model": {
+		"type": "large",
+		"multilingual": true,
+		"vocab": 51866,
+		"audio": {
+			"ctx": 1500,
+			"state": 1280,
+			"head": 20,
+			"layer": 32
+		},
+		"text": {
+			"ctx": 448,
+			"state": 1280,
+			"head": 20,
+			"layer": 4
+		},
+		"mels": 128,
+		"ftype": 8
+	},
+	"params": {
+		"model": "/root/studio-outils/modeles/ggml-large-v3-turbo-q5_0.bin",
+		"language": "fr",
+		"translate": false
+	},
+	"result": {
+		"language": "fr"
+	},
+	"transcription": [
+		{
+			"timestamps": {
+				"from": "00:00:00,000",
+				"to": "00:00:29,980"
+			},
+			"offsets": {
+				"from": 0,
+				"to": 29980
+			},
+			"text": " Tu ne sais plus comment faire pour attirer de nouveaux clients depuis tes réseaux sociaux, tu postes tous les jours, tu crées de nouveaux contenus, tu essaies de répondre à… tu essaies de répondre à… tu essaies de répondre aux personnes, tu essaies de répondre aux différentes offres, tu essaies de répondre aux différentes demandes de tes clients, mais rien ne fonctionne, personne ne réserve et tu ne gagnes pas en visibilité."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:30,000",
+				"to": "00:00:54,000"
+			},
+			"offsets": {
+				"from": 30000,
+				"to": 54000
+			},
+			"text": " Et tu restes sur un point mort. Alors, du coup, je vais te donner trois solutions pour remédier à ça. La première, c'est déjà de venir essayer de comprendre un petit peu plus les personnes avec qui… les personnes qui viennent en fait chez toi, de quoi… qu'est-ce qu'ils recherchent, qu'est-ce qu'ils ont besoin, quels sont leurs points d'intérêt, etc."
+		},
+		{
+			"timestamps": {
+				"from": "00:00:55,000",
+				"to": "00:01:07,840"
+			},
+			"offsets": {
+				"from": 55000,
+				"to": 67840
+			},
+			"text": " La deuxième chose, c'est de… la deuxième chose, c'est de venir aussi les attirer d'une autre façon que par le biais de ton hébergement. Bien sûr, ça va rester ton pilier numéro un."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:08,580",
+				"to": "00:01:23,960"
+			},
+			"offsets": {
+				"from": 68580,
+				"to": 83960
+			},
+			"text": " Mais on va venir aussi parler de ce qu'il y a à faire autour. Parce que quand on vient dans une destination, on vient pour un hébergement, mais on va aussi venir parce qu'il y a des choses à faire dans les alentours et qu'on est intéressé par cette destination."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:24,820",
+				"to": "00:01:36,580"
+			},
+			"offsets": {
+				"from": 84820,
+				"to": 96580
+			},
+			"text": " Et la troisième chose qui reste quand même la plus importante, c'est de venir travailler ta… c'est de venir… la troisième chose qui est quand même très importante, c'est de venir travailler ta stratégie de contenu."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:36,580",
+				"to": "00:01:43,900"
+			},
+			"offsets": {
+				"from": 96580,
+				"to": 103900
+			},
+			"text": " Et ça, du coup, c'est vrai que ce n'est pas donné à tout le monde, puisque ça demande quand même d'avoir quelques compétences en marketing et communication."
+		},
+		{
+			"timestamps": {
+				"from": "00:01:44,480",
+				"to": "00:01:55,720"
+			},
+			"offsets": {
+				"from": 104480,
+				"to": 115720
+			},
+			"text": " Et c'est pour ça que je te propose de t'accompagner sur ce domaine. Et si tu es intéressé, tu as juste besoin de commenter « Aide-moi » et on discute tout ça en message."
+		}
+	]
+}

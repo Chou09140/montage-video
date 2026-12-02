@@ -1,0 +1,88 @@
+{
+  "video": "derush.mov",
+  "duree": 77.566667,
+  "texte": "Tu ne sais plus comment faire pour attirer de nouveaux [clients] depuis tes réseaux sociaux ? Tu postes tous les jours, tu crées de nouveaux contenus, tu essaies de répondre aux différentes demandes de tes clients, mais [rien] ne fonctionne. Personne ne réserve et tu ne gagnes pas en _visibilité_, et tu restes sur un point [mort]. Alors du coup, je vais te donner trois solutions pour remédier à ça. La première, c'est déjà de venir essayer de [comprendre] un petit peu plus les personnes qui viennent en fait chez toi. Qu'est-ce qu'ils recherchent, qu'est-ce qu'ils ont besoin, quels sont leurs points d'intérêt, etc. La deuxième chose, c'est de venir aussi les attirer d'une autre façon que par le biais de ton hébergement. Bien sûr, ça va rester ton pilier numéro un, mais on va venir aussi parler de ce qu'il y a à faire [autour]. Parce que quand on vient dans une destination, on vient pour un hébergement, mais on va aussi venir parce qu'il y a des choses à faire dans les alentours et qu'on est intéressé par cette _destination_. La troisième chose qui est quand même très [importante], c'est de venir travailler ta _stratégie_ de contenu. Et ça du coup, c'est vrai que ce n'est pas donné à tout le monde, puisque ça demande quand même d'avoir quelques compétences en [marketing] et communication. Et c'est pour ça que je te propose de t'[accompagner] sur ce domaine. Et si tu es intéressé, tu as juste besoin de commenter [AIDE-MOI], et on discute tout ça en message.",
+  "accroche": {
+    "start": 0,
+    "end": "@sociaux",
+    "surtitre": "Hébergeurs, gîtes",
+    "titre": "Pas de nouveaux *clients* ?"
+  },
+  "chiffres": [
+    {
+      "start": "@trois",
+      "end": "@ça:fin",
+      "valeur": 3,
+      "suffixe": " solutions",
+      "y": 0.15
+    }
+  ],
+  "cartes": [
+    {
+      "type": "checklist",
+      "start": "@première",
+      "end": "@toi:fin",
+      "titre": "Mes 3 solutions.",
+      "items": [
+        {
+          "texte": "Comprendre qui vient chez toi",
+          "at": "@comprendre"
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "start": "@deuxième",
+      "end": "@hébergement:fin",
+      "titre": "Mes 3 solutions.",
+      "items": [
+        {
+          "texte": "Comprendre qui vient chez toi",
+          "at": "@deuxième"
+        },
+        {
+          "texte": "Parler de ta destination",
+          "at": "@attirer#2"
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "start": "@troisième",
+      "end": "@contenu:fin",
+      "titre": "Mes 3 solutions.",
+      "items": [
+        {
+          "texte": "Comprendre qui vient chez toi",
+          "at": "@troisième"
+        },
+        {
+          "texte": "Parler de ta destination",
+          "at": "@troisième"
+        },
+        {
+          "texte": "Travailler ta stratégie de contenu",
+          "at": "@travailler"
+        }
+      ]
+    }
+  ],
+  "zooms": [
+    {
+      "start": "@rien-0.1",
+      "end": "@fonctionne:fin",
+      "force": 0.2
+    },
+    {
+      "start": "@importante-0.1",
+      "end": "@importante+0.8",
+      "force": 0.2
+    },
+    {
+      "start": "@aide-moi-0.1",
+      "end": "@aide-moi+0.8",
+      "force": 0.2
+    }
+  ],
+  "legende": "Tu postes tous les jours… et pourtant personne ne réserve ? 😩\n\nTu n'es pas seul·e : c'est LE blocage que je vois le plus chez les hébergeurs et les prestataires d'activités.\n\nMes 3 pistes pour remédier à ça :\n1️⃣ Comprendre qui vient chez toi : ce qu'ils cherchent, ce dont ils ont besoin, ce qui les fait vibrer.\n2️⃣ Les attirer autrement que par ton hébergement : parle de ta destination et de tout ce qu'il y a à faire autour.\n3️⃣ Travailler ta stratégie de contenu (et ça, c'est là que je peux t'aider 🤝).\n\nCommente AIDE-MOI et on en discute en message ✨\n\n#communitymanager #tourisme #hebergementtouristique #gite #outdoor"
+}

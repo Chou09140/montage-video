@@ -1,0 +1,7 @@
+# Dérush de IMG_3594.MOV
+
+Scribe non utilisé : aucune clé ElevenLabs trouvée -> Whisper en local.
+**Transcription : Whisper en local (large-v3-turbo) + alignement MMS** (312 mots, 116.1 s de rush)
+
+Transcription : /home/user/montage-video/Montage/En cours/reel-3594/transcription.txt
+Pas de script : relis la transcription, écris script.txt (ce qu'on garde) puis relance avec --script.
