@@ -47,7 +47,7 @@ tes skills, lis `.claude/skills/studio-carrousel/SKILL.md`) : il dit où on en e
 Si le studio de montage est aussi installé ici, le menu propose les deux : monter une vidéo, faire un carrousel,
 faire un set de stories.
 - Où on en est : `.studio/carrousel/progression.json`.
-- Ses carrousels et stories finis partent aussi dans son Canva (Importations), à chaque fois : `.claude/skills/studio-carrousel/reference/canva.md`.
+- Ses carrousels et stories finis partent aussi dans son Canva (images dans Importations + une version modifiable recréée par Canva), à chaque fois : `.claude/skills/studio-carrousel/reference/canva.md`.
   Ils ne sont PAS gardés dans la mémoire du dossier (`Carrousels/`, `Stories/` et les aperçus sont dans `.gitignore`) :
   Canva et la conversation suffisent. Ses photos (`Photos/`), elles, sont gardées pour être réutilisées.
 - Dossiers : `Carrousels/<date sujet>/` et `Stories/<date sujet>/` (images prêtes à poster),
