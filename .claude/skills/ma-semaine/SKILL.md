@@ -139,7 +139,7 @@ toutes petites). Si Zapier n'est pas relié ou refuse (limite atteinte), dis-le-
 validé. C'est ce fichier qui servira au bilan de la semaine suivante. Termine par une phrase d'encouragement courte
 et la question « On fait quoi maintenant ? » (menu du studio).
 
-## Couleurs du vendredi (tâche programmée « Couleurs de ma semaine », vendredi 16h10)
+## Couleurs du vendredi (automatisation « Couleurs de ma semaine », vendredi 16h10 : voir le skill `mes-automatisations`)
 Son choix du 07/12/2026 : le vendredi, l'agenda montre ce qui est fait.
 - Lis (Zapier, Google Tasks) les tâches de « Ma semaine » à échéance du lundi au vendredi, cochées ou non.
 - Retrouve dans l'agenda Google le moment de chaque tâche (même jour, même emoji, l'heure est dans les notes).
