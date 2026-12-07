@@ -44,7 +44,9 @@ et elle ne fait que choisir.
    de contenu ») : outils de la barre latérale de l'app (`list_groups`, `create_group` s'il n'existe pas encore,
    `move_sessions` avec "self" ; s'ils sont différés, les charger avec ToolSearch). Sans rien lui dire, sauf la toute
    première fois. Si ces outils n'existent pas, passe.
-3. Regarde sur quel ordinateur tu es (Mac ou Windows) : la commande Python et l'installation en dépendent
+3. **Dans le cloud** (`"ordinateur": "cloud"` dans la progression, ou une machine Linux) : suis
+   [reference/cloud.md](reference/cloud.md), il remplace tout ce qui parle de Mac, de Windows, du panneau de droite et de
+   l'éditeur. Sinon, regarde sur quel ordinateur tu es (Mac ou Windows) : la commande Python et l'installation en dépendent
    (voir [reference/outils.md](reference/outils.md)). Windows sans outil Bash (PowerShell seulement) : installe
    d'abord Git Bash ([etapes/installation-windows.md](etapes/installation-windows.md), « 0. Git Bash d'abord »).
 4. Parcours pas fini → salue-la par son prénom et reprends à l'étape suivante (« On reprend où on s'était arrêtées : … »).
