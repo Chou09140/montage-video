@@ -1,0 +1,13 @@
+{
+ "format": "carrousel",
+ "nom": "Épurée et pédagogique",
+ "lignes": ["Surtout du texte : une liste, un encadré pour l'astuce, un gros chiffre.", "Accroche : une promesse concrète."],
+ "slides": [
+  {"modele": "texte", "grand": true, "titre": "3 postures pour *mieux* dormir."},
+  {"modele": "texte", "disposition": "liste", "titre": "Ce soir, *essaie* :", "points": ["La posture de l'enfant.", "Les jambes contre le mur.", "La torsion allongée, [2 minutes] de chaque côté."]},
+  {"modele": "texte", "disposition": "encadre", "titre": "L'astuce *en plus*.", "texte": "Respire par le nez, et fais l'expiration [deux fois plus longue] que l'inspiration."},
+  {"modele": "chiffre", "chiffre": "10 min", "titre": "suffisent, *vraiment*.", "texte": "Pas besoin d'une heure de yoga pour sentir la différence."},
+  {"modele": "texte", "fond": "fonce", "disposition": "centre", "titre": "Tu veux le *programme* ?", "texte": "7 soirs pour retrouver le sommeil.", "bouton": "Commente SOMMEIL"}
+ ],
+ "legende": "Tu te couches fatiguée… et tu ne dors pas ?\nCes 3 postures prennent 10 minutes, dans ton lit.\nCommente SOMMEIL et je t'envoie mon programme de 7 soirs."
+}

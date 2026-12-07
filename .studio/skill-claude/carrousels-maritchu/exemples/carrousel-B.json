@@ -1,0 +1,12 @@
+{
+ "format": "carrousel",
+ "nom": "Incarnée, avec tes photos",
+ "lignes": ["Tes photos sur 3 slides : plus personnel.", "Accroche : ta propre histoire."],
+ "slides": [
+  {"modele": "photo", "disposition": "plein", "photo": "lea-tapis.jpg", "cadrage": [0.5, 0.35], "titre": "Pendant 2 ans, j'ai *mal* dormi."},
+  {"modele": "photo", "disposition": "moitie", "photo": "lea-posture.jpg", "titre": "Puis j'ai testé *ça*.", "texte": "La posture de l'enfant, [2 minutes], chaque soir."},
+  {"modele": "texte", "fond": "doux", "disposition": "centre", "titre": "Au bout d'une semaine, *tout* a changé.", "texte": "Je m'endors en quelques minutes."},
+  {"modele": "photo", "disposition": "cercle", "photo": "cliente.jpg", "titre": "« Je dors *enfin* la nuit. »", "texte": "Julie, après 7 soirs."},
+  {"modele": "texte", "fond": "fonce", "titre": "À toi *maintenant*.", "bouton": "Commente SOMMEIL"}
+ ]
+}
