@@ -21,7 +21,8 @@ choix, la réponse conseillée en premier avec « (Recommandé) ». Une étape �
 - Ses projets du moment (logiciel, formation, client…) : [projets.md](projets.md).
 - Ses semaines passées : `.studio/semaine/AAAA-MM-JJ.md` (date du lundi). C'est la mémoire pour le bilan.
 - Son agenda : Google Agenda, via le connecteur Google Calendar (s'il n'est pas chargé : ToolSearch « google calendar »).
-- Son calendrier éditorial : base Notion « Calendrier éditorial perso » (connecteur Notion).
+- Pas de lien avec Notion pour l'organisation de la semaine (son choix du 07/12/2026) : ne lis ni n'écris rien dans
+  Notion depuis ce skill. Le bloc « mise à jour de Notion » reste une tâche qu'elle fait elle-même.
 - Son profil : `Ma marque/profil.md`.
 
 ## Le déroulé (dans cet ordre)
@@ -83,11 +84,11 @@ Repère pour trier : ce qui rapproche d'un premier client passe avant le reste. 
 tenable (environ 60-70 % de son temps : il y a toujours des imprévus).
 
 ### 5. Préparer ses publications
-Regarde dans Notion (« Calendrier éditorial perso ») ce qui doit être publié cette semaine et la suivante. Pour
-chaque publication, prévois les étapes à l'avance : script → tournage → montage → publication pour un Reel ;
-création → publication pour un carrousel ou des stories. Le tournage tombe le jour « tournage » de son rythme, le
-montage au moins un jour avant la publication. Si le calendrier éditorial est vide pour la semaine, propose-lui de le
-remplir avec le skill `calendrier-editorial-maritchu`, sans l'y obliger.
+Demande-lui ce qu'elle veut publier cette semaine et la suivante (ou préparer à l'avance : ses publications
+commencent en mars 2027), Reels, carrousels, stories. Pour chaque publication, prévois les étapes à l'avance :
+script → tournage → montage → publication pour un Reel ; création → publication pour un carrousel ou des stories.
+Le tournage tombe en début de matinée, le montage au moins un jour avant la publication. Si elle n'a pas d'idées,
+propose-lui le skill `calendrier-editorial-maritchu`, sans l'y obliger.
 
 ### 6. Le planning jour par jour
 Construis la semaine en partant de son rythme, de ses projets du moment, de ses horaires et des priorités.
