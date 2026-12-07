@@ -29,6 +29,9 @@ elle-même) :
   manquant, mauvais format. Dis-lui honnêtement en une phrase ce qui diffère.
 - Donne-lui le lien (`edit_url`) : « Ta version modifiable est aussi dans ton Canva : [lien]. C'est Canva qui l'a
   recréée, elle peut être un peu différente de tes images (police, placement) : retouche-la à ta main. »
+- **Ne jamais sauter la version modifiable** : si l'envoi des images a échoué (réseau, 403…), crée-la quand même
+  avec `create-design` SANS `references` (le brief complet avec tous les textes suffit), et dis-lui de glisser ses
+  photos dans le design Canva si besoin.
 - Le rendu n'est jamais identique (c'est l'IA de Canva qui recrée) : les IMAGES restent la version de référence.
 - Ça utilise ses crédits IA Canva. Si la réponse est `quota_cooldown` (ou un autre refus de crédits) : ne réessaie pas,
   dis-lui « Tes crédits IA Canva sont épuisés pour le moment : tu as tes images, et je ferai la version modifiable la
