@@ -7,7 +7,8 @@ Validé avec elle le 07/12/2026. C'est la base de chaque semaine : elle se plie 
 - On part de cette base, quitte à ajouter du temps si une semaine le demande (à lui proposer, jamais à imposer).
 
 ## Les rendez-vous de la semaine
-- **Lundi matin** : organisation de la semaine (skill `ma-semaine`) + admin.
+- **Organisation de la semaine : le dimanche vers 17h40**, dans une conversation qui se lance toute seule
+  (tâche programmée « Organiser ma semaine »). Si elle ne l'a pas faite le dimanche, elle le fait le lundi matin.
 - **Création de contenu vidéo (tournage) : en début de matinée** (à partir de 10h), pas de jour fixe : à placer
   chaque semaine selon le planning et les publications prévues.
 - **Formation / veille** : 1 h par semaine pour l'instant.
