@@ -1,6 +1,6 @@
 ---
 name: ma-semaine
-description: Organise la semaine de travail de Maritchu (community manager freelance tourisme et outdoor) - bilan de la semaine passée, tri de ses tâches en vrac, préparation de ses publications (tournage, montage, carrousels, stories), planning jour par jour validé puis ajouté dans son agenda Google. Utilise ce skill dès qu'elle parle d'organiser sa semaine, de planning, de to-do, de priorités, de « qu'est-ce que je fais cette semaine », de son agenda, ou quand elle arrive le lundi matin avec la tête pleine, même sans nommer le skill.
+description: Organise la semaine de travail de Maritchu (community manager freelance tourisme et outdoor) - bilan de la semaine passée, point sur ses projets du moment (logiciel, formation, client…), tri de ses tâches en vrac, préparation de ses publications (tournage, montage, carrousels, stories), planning jour par jour validé puis ajouté dans son agenda Google. Utilise ce skill dès qu'elle parle d'organiser sa semaine, de planning, de to-do, de priorités, de « qu'est-ce que je fais cette semaine », de son agenda, ou quand elle arrive le lundi matin avec la tête pleine, même sans nommer le skill.
 ---
 
 # Ma semaine : organiser la semaine de Maritchu
@@ -18,6 +18,7 @@ choix, la réponse conseillée en premier avec « (Recommandé) ». Une étape �
 
 ## Où sont les choses
 - Son rythme de semaine (créé ensemble la première fois) : [rythme.md](rythme.md).
+- Ses projets du moment (logiciel, formation, client…) : [projets.md](projets.md).
 - Ses semaines passées : `.studio/semaine/AAAA-MM-JJ.md` (date du lundi). C'est la mémoire pour le bilan.
 - Son agenda : Google Agenda, via le connecteur Google Calendar (s'il n'est pas chargé : ToolSearch « google calendar »).
 - Son calendrier éditorial : base Notion « Calendrier éditorial perso » (connecteur Notion).
@@ -43,6 +44,24 @@ Lis le dernier fichier de `.studio/semaine/` et, si l'agenda est relié, les év
 Fais avec elle le point en une question à cocher (plusieurs réponses possibles) : qu'est-ce qui est fait ?
 Ce qui n'est pas fait : à reporter cette semaine, à repousser plus tard, ou à abandonner ? Félicite-la pour ce qui est
 fait, sans en faire trop. S'il n'y a pas de semaine passée, saute cette étape.
+
+### 1b. Ses projets du moment
+Ses semaines ne se ressemblent pas : selon les périodes, elle travaille sur un gros projet (le développement d'un
+logiciel, la création d'une formation, un premier client…) en plus de sa routine de contenu. Le planning doit
+suivre ses projets, pas l'inverse.
+- Lis `projets.md`. Pour chaque projet en cours, une question à cocher : « Toujours en cours, même rythme
+  (Recommandé) » / « Plus de temps cette semaine » / « En pause cette semaine » / « Terminé ». Demande aussi où elle
+  en est (texte libre, une phrase suffit) et quelle est la prochaine étape.
+- Puis : « Un nouveau projet démarre ? ». Si oui, pose les questions pour le cadrer, une série à la fois : son nom
+  et son but en une phrase (texte libre) ; s'il y a une date limite ; combien de temps par semaine elle veut y
+  consacrer (à cocher : une demi-journée, une journée, deux jours, la moitié de la semaine) ; et les premières
+  étapes (propose-lui un découpage en étapes concrètes, elle valide ou corrige).
+- Si la somme des projets plus sa routine dépasse son temps de la semaine, dis-le-lui gentiment et aide-la à
+  choisir ce qui passe en premier (question à cocher), plutôt que de tout entasser.
+- Mets `projets.md` à jour (projets terminés : déplacés dans la partie « Terminés », avec la date).
+Les projets se placent dans le planning en **gros blocs** (demi-journées de préférence) : un projet de fond
+(logiciel, formation) avance mieux avec du temps d'affilée qu'en petits morceaux. La routine de contenu et la
+prospection restent dans la semaine, même réduites : ce sont elles qui lui amèneront des clients.
 
 ### 2. Vider sa tête
 Demande-lui d'écrire en vrac tout ce qu'elle a en tête pour la semaine (texte libre, pas de question à cocher ici) :
@@ -70,7 +89,9 @@ montage au moins un jour avant la publication. Si le calendrier éditorial est v
 remplir avec le skill `calendrier-editorial-maritchu`, sans l'y obliger.
 
 ### 6. Le planning jour par jour
-Construis la semaine en partant de son rythme, de ses horaires et des priorités :
+Construis la semaine en partant de son rythme, de ses projets du moment, de ses horaires et des priorités.
+Le rythme est une base qui se plie aux projets : une semaine chargée en projet peut réduire le montage ou la
+formation, jamais tout supprimer.
 - Des blocs d'1 h à 3 h, pas de tâches de 15 minutes éparpillées (regroupe les petites dans un bloc « admin »).
 - Les tâches qui demandent de l'énergie (tournage, prospection) plutôt le matin.
 - Une vraie pause déjeuner, et le créneau tampon du vendredi gardé libre.
@@ -81,13 +102,14 @@ Retouche jusqu'à ce qu'elle dise oui.
 
 ### 7. L'ajouter à son agenda Google (seulement après son « oui »)
 - Crée un événement par bloc, dans son agenda principal, fuseau Europe/Paris. Titre court qui commence par un emoji
-  repère : 🎬 tournage, ✂️ montage/création, 📣 publication, 🤝 prospection, 📚 formation, 🗂️ admin, 🧘 perso, 🛟 tampon.
+  repère : 🎬 tournage, ✂️ montage/création, 📣 publication, 🤝 prospection, 📚 formation, 🗂️ admin, 🧘 perso, 🛟 tampon,
+  🚀 projet (suivi du nom du projet, ex. « 🚀 Logiciel : maquettes »).
   Dans la description : la liste des tâches du bloc.
 - Pas d'invités, pas de visio, jamais de modification ni de suppression de ses événements existants.
 - Si le connecteur Google Calendar n'est pas relié : dis-lui simplement qu'il faut le relier (une fois, dans les
   réglages des connecteurs de Claude) et donne-lui le planning prêt à recopier en attendant.
 
 ### 8. Garder la mémoire de la semaine
-Écris `.studio/semaine/<date du lundi>.md` : horaires, priorités (les trois cases), publications prévues, planning
+Écris `.studio/semaine/<date du lundi>.md` : horaires, projets et leur étape de la semaine, priorités (les trois cases), publications prévues, planning
 validé. C'est ce fichier qui servira au bilan de la semaine suivante. Termine par une phrase d'encouragement courte
 et la question « On fait quoi maintenant ? » (menu du studio).
