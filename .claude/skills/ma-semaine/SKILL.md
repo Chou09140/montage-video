@@ -49,7 +49,8 @@ fait, sans en faire trop. S'il n'y a pas de semaine passée, saute cette étape.
 Ses semaines ne se ressemblent pas : selon les périodes, elle travaille sur un gros projet (le développement d'un
 logiciel, la création d'une formation, un premier client…) en plus de sa routine de contenu. Le planning doit
 suivre ses projets, pas l'inverse.
-- Lis `projets.md`. Pour chaque projet en cours, une question à cocher : « Toujours en cours, même rythme
+- Lis `projets.md`. La partie « Chaque semaine » est sa base : elle va dans le planning toutes les semaines sans
+  le lui redemander (création de contenu le matin, etc.). Pour chaque projet en cours, une question à cocher : « Toujours en cours, même rythme
   (Recommandé) » / « Plus de temps cette semaine » / « En pause cette semaine » / « Terminé ». Demande aussi où elle
   en est (texte libre, une phrase suffit) et quelle est la prochaine étape.
 - Puis : « Un nouveau projet démarre ? ». Si oui, pose les questions pour le cadrer, une série à la fois : son nom
