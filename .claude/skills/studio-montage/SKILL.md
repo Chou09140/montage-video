@@ -75,7 +75,7 @@ Salue-la par son prénom, puis une question à cocher « Qu'est-ce qu'on fait au
 - Monter plusieurs vidéos d'un coup → [plusieurs-videos.md](plusieurs-videos.md)
 - Sortir des extraits d'une vidéo longue → [extraits.md](extraits.md)
 - Écrire mon script de Reel → [script-reel.md](script-reel.md)
-(et dans « Autre » : organiser ma semaine → skill `ma-semaine` (le lundi matin, propose-le en premier), modifier mon style ou ma DA → [modifier-mon-style.md](modifier-mon-style.md), rouvrir l'éditeur,
+(et dans « Autre » : organiser ma semaine → skill `creation-planning-semaine` (le dimanche soir ou le lundi matin), modifier mon style ou ma DA → [modifier-mon-style.md](modifier-mon-style.md), rouvrir l'éditeur,
 retrouver une vidéo…). Si elle t'écrit directement ce qu'elle veut, pas besoin du menu : fais-le.
 
 ## Où sont les choses
