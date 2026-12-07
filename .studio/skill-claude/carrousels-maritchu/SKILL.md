@@ -43,11 +43,28 @@ avec ces adaptations pour une conversation Claude :
   puis dans Instagram : + › Publication › choisis-les dans l'ordre. »
 - La description du post : seulement si elle la veut (demande-lui).
 
-## Canva (son choix : les images ET une version modifiable)
-Si les outils Canva sont là, suis [reference/canva.md](reference/canva.md) : envoyer les images dans son Canva
-(`create-upload-url` puis envoi du fichier), puis une version modifiable (`create-design`, son kit de marque
-`kAHcgkhgWKw`). Si l'envoi est bloqué (réseau de la conversation, crédits IA épuisés, Canva pas connecté) : ne
-t'acharne pas, dis-le-lui en une phrase et donne-lui ses images à télécharger : elle pourra les glisser dans Canva.
+## Canva : TOUJOURS créer le fichier Canva (son choix, à ne jamais sauter)
+À chaque carrousel ou set de stories validé, en plus des images à télécharger, crée une version MODIFIABLE dans son
+Canva. Charge les outils Canva avec ToolSearch s'ils sont différés.
+1. **Essaie d'envoyer les images** (meilleur rendu) : `create-upload-url`, puis
+   `curl -sS -X POST -H "Content-Type: application/octet-stream" --data-binary @"<image>" "<uploadUrl>"` → `mediaId`.
+   Si l'envoi échoue (réseau de la conversation qui bloque canva.com, erreur 403, « host not allowed »…) : ne
+   t'arrête PAS, passe au 2 sans les images.
+2. **Crée le design dans tous les cas** : `create-design` avec `format` « Instagram Post (Portrait) » (carrousel) ou
+   « Instagram Story » (stories), `brand_kit_id` `kAHcgkhgWKw` (son kit « Maritchu CM »), `references` = les
+   `mediaId` si l'étape 1 a marché (sinon rien), et un `brief` complet : « Carrousel Instagram de N slides, une page
+   par slide, textes modifiables », ses couleurs (lin #F5F1EA fond, bleu brume #DCE5EA, bleu nuit #1F3A4D titres,
+   terracotta #B3693A accent/bouton, bleu ardoise #6B7F8C), ses polices (Fraunces très gras titres, Open Sans textes,
+   Caveat pour un mot écrit à la main), « MARITCHU COMMUNITY MANAGER » en haut de chaque slide, puis TOUS les textes
+   exacts slide par slide (et quelle photo va où, si elle en a), et « N'ajoute pas de page vide ».
+3. `get-create-design-async-job` (respecte le délai d'attente indiqué) jusqu'à « completed », puis donne-lui le lien :
+   « Ta version modifiable est dans ton Canva : [lien]. C'est Canva qui l'a créée : elle peut différer un peu de tes
+   images, retouche-la à ta main. » Si les images n'ont pas pu partir : « Tes photos n'ont pas pu y aller toutes
+   seules : glisse-les dans ton design Canva (Importations › Importer des fichiers). »
+4. Seuls cas où le fichier Canva ne peut pas se faire : Canva pas connecté (lui dire : « Active Canva dans Paramètres ›
+   Connecteurs ») ou crédits IA Canva épuisés (`quota_cooldown` : « Tes crédits IA Canva sont épuisés pour le moment,
+   je le ferai la prochaine fois »). Dis-le-lui toujours, ne le passe jamais sous silence.
+Détails : [reference/canva.md](reference/canva.md).
 
 ## Ce qui fait un bon carrousel
 - Toujours SA DA, jamais une autre. On s'inspire, on ne copie jamais : sa structure, son sujet, ses mots.
