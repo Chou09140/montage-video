@@ -46,6 +46,10 @@ retoucher (questions à cocher). Point de départ à proposer :
 Lis le dernier fichier de `.studio/semaine/`, les événements de la semaine passée dans l'agenda et, via Zapier,
 les tâches de la liste « Ma semaine » (cochées = faites, `get_tasks_by_list` avec les tâches terminées).
 Ne lui redemande pas ce qui est déjà coché : demande-lui seulement pour ce qui ne l'est pas.
+**Ce qui n'est pas coché est reporté d'office** (son choix du 07/12/2026) : ces tâches passent en tête de la
+semaine suivante, en priorité (dans « Cette semaine, absolument », placées dès lundi ou mardi). Ne lui demande pas
+s'il faut les reporter : montre-lui la liste « je reporte ça en priorité » et demande seulement s'il y en a une
+qu'elle veut abandonner ou repousser plus tard.
 Fais avec elle le point en une question à cocher (plusieurs réponses possibles) : qu'est-ce qui est fait ?
 Ce qui n'est pas fait : à reporter cette semaine, à repousser plus tard, ou à abandonner ? Félicite-la pour ce qui est
 fait, sans en faire trop. S'il n'y a pas de semaine passée, saute cette étape.
@@ -122,8 +126,10 @@ concrète à faire, dans la liste « Ma semaine » :
   « 🚀 Site : choisir mes pages ») ;
 - échéance (`due`) = le jour du bloc, format AAAA-MM-JJ ;
 - notes : le projet · le jour et l'heure du bloc (· une précision utile).
-Ne supprime ni ne modifie jamais ses tâches existantes ; les tâches pas faites de la semaine passée sont reportées
-en en créant une nouvelle (si elle a dit « à reporter » au bilan), pas en déplaçant l'ancienne.
+Les tâches pas faites de la semaine passée : ne les recrée pas, **déplace-les** (action `update_task`) : nouvelle
+échéance = le jour où elles sont replacées, titre précédé de « ⭐ » (une seule fois), notes complétées par
+« Reportée du <date> ». Ne supprime jamais une tâche ; une tâche qu'elle abandonne, demande-lui si tu la coches ou
+si elle s'en occupe.
 Le compte gratuit de Zapier est limité en actions par mois : reste autour de 15 tâches par semaine (regroupe les
 toutes petites). Si Zapier n'est pas relié ou refuse (limite atteinte), dis-le-lui simplement et donne-lui la liste
 à recopier.
@@ -132,3 +138,14 @@ toutes petites). Si Zapier n'est pas relié ou refuse (limite atteinte), dis-le-
 Écris `.studio/semaine/<date du lundi>.md` : horaires, projets et leur étape de la semaine, priorités (les trois cases), publications prévues, planning
 validé. C'est ce fichier qui servira au bilan de la semaine suivante. Termine par une phrase d'encouragement courte
 et la question « On fait quoi maintenant ? » (menu du studio).
+
+## Couleurs du vendredi (tâche programmée « Couleurs de ma semaine », vendredi 16h10)
+Son choix du 07/12/2026 : le vendredi, l'agenda montre ce qui est fait.
+- Lis (Zapier, Google Tasks) les tâches de « Ma semaine » à échéance du lundi au vendredi, cochées ou non.
+- Retrouve dans l'agenda Google le moment de chaque tâche (même jour, même emoji, l'heure est dans les notes).
+- Colore le moment avec `update_event` (champ `colorId`) : **vert (« 10 ») = toutes ses tâches cochées**,
+  **orange (« 6 ») = au moins une pas cochée**.
+- Ne change rien d'autre (ni titre, ni heure, ni tâche) ; laisse sans couleur les moments sans tâche (organisation,
+  tampon, indisponibilités) et ses propres événements.
+- Termine par 3-4 lignes chaleureuses : ce qui est fait, ce qui reste (reporté en priorité dimanche).
+Elle peut aussi demander « mets à jour mes couleurs » n'importe quel jour : même chose.
