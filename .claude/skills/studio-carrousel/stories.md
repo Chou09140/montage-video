@@ -50,7 +50,7 @@ En 3 lignes, ce qui fait la différence entre A, B et C, puis TOUJOURS l'invitat
 ## 5. Les stories à poster
 `$PY -I $OUTILS/apercus.py choisir "Stories/<dossier>/propositions" <lettre>`
 → `story-01.png`… et `a-faire.txt` (les stickers à ajouter, story par story) dans `Stories/<dossier>/`. Envoie aussi
-les stories dans son Canva (toujours, son choix permanent) : [reference/canva.md](reference/canva.md). Ouvre le
+les stories dans son Canva, puis demande à Canva une version modifiable (toujours, son choix permanent) : [reference/canva.md](reference/canva.md). Ouvre le
 dossier pour elle et dis-lui, en clair :
 « Envoie-les sur ton téléphone (AirDrop, Google Drive…), puis poste-les une par une dans l'ordre. Sur la story n° 3,
 ajoute le sticker Sondage (« Oui, tout le temps » / « Non, jamais ») dans l'espace laissé libre. »
