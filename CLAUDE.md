@@ -50,6 +50,11 @@ faire un set de stories.
 - Ses carrousels et stories finis partent aussi dans son Canva (images dans Importations + une version modifiable recréée par Canva), à chaque fois : `.claude/skills/studio-carrousel/reference/canva.md`.
   Ils ne sont PAS gardés dans la mémoire du dossier (`Carrousels/`, `Stories/` et les aperçus sont dans `.gitignore`) :
   Canva et la conversation suffisent. Ses photos (`Photos/`), elles, sont gardées pour être réutilisées.
+- Elle a aussi ce kit en skill dans son compte Claude (pour les conversations Claude classiques) : skill
+  `carrousels-maritchu`, source dans `.studio/skill-claude/carrousels-maritchu/`, à importer depuis
+  `Skill Claude - carrousels-maritchu.zip`. Il contient une COPIE de sa DA, de son profil, de ses polices et du moteur :
+  quand l'un d'eux change ici, mets la copie à jour, refais le zip (dossier `carrousels-maritchu` à la racine du zip),
+  envoie-le-lui et dis-lui de le réimporter dans Claude (remplacer l'ancien).
 - Dossiers : `Carrousels/<date sujet>/` et `Stories/<date sujet>/` (images prêtes à poster),
   `Photos/` ses photos, `Ma marque/` son profil, `Direction artistique/` sa DA.
 <!-- /kit-carrousel -->
