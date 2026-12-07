@@ -1,6 +1,6 @@
 # Les projets de Maritchu
 
-Mis à jour chaque lundi avec le skill `ma-semaine`.
+Mis à jour chaque lundi avec le skill `creation-planning-semaine`.
 
 ## Chaque semaine (la base, à mettre dans le planning à chaque fois)
 - **Création de contenu : au moins 2 h par jour, le matin** (10h-12h de préférence). On peut découper en tâches :
