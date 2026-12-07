@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(zsh .studio/carrousel/outils/installer-mac.sh:*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .studio/carrousel/outils/installer-windows.ps1:*)",
+      "Bash(~/studio-outils/python/bin/python -I:*)",
+      "Bash(~/studio-outils/python/Scripts/python.exe -I:*)",
+      "Bash(curl -s http://localhost:3220:*)",
+      "Bash(open:*)",
+      "Bash(explorer.exe:*)"
+    ]
+  }
+}

@@ -9,5 +9,8 @@
     "rebond": false,
     "entree3D": false,
     "particules": false
+  },
+  "signature": {
+    "pointFinal": false
   }
 }

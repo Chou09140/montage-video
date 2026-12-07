@@ -1,0 +1,13 @@
+{
+ "marque": "Léa *Yoga*",
+ "sousTitre": "Direction artistique · version 1",
+ "couleurs": [
+  {"nom": "Lin", "hex": "#F5F1EA", "part": 60, "usage": "fonds, slides"},
+  {"nom": "Sauge", "hex": "#DDE3D3", "part": 25, "usage": "encadrés, fonds doux"},
+  {"nom": "Écorce", "hex": "#2F2A26", "part": 10, "usage": "titres, textes, fonds forts"},
+  {"nom": "Terracotta", "hex": "#C0704F", "part": 5, "usage": "point final, mot surligné, bouton"},
+  {"nom": "Galet", "hex": "#7A7268", "usage": "textes secondaires"}
+ ],
+ "exempleTitre": "Ton yoga, *enfin* chez toi.",
+ "regles": ["Un seul mot en italique par titre.", "Les titres finissent par un point terracotta.", "La terracotta reste rare : un détail par slide.", "Textes en écorce sur lin ou sauge ; en lin sur écorce."]
+}

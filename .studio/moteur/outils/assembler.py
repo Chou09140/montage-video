@@ -4,14 +4,17 @@
 import json, re, subprocess, sys
 work, src = sys.argv[1], sys.argv[2]
 seg = [(round(a * 30) / 30, round(b * 30) / 30) for a, b in json.load(open(f"{work}/coupes.json"))]
-fc = []
+# Chaque morceau est lu comme une entrée à part (-ss/-t) : la mémoire reste basse même sur une longue vidéo 4K
+# (avec trim sur une seule entrée, ffmpeg garde en mémoire toutes les images en attente).
+fc, ins = [], []
 for i, (a, b) in enumerate(seg):
     d = b - a
-    fc.append(f"[0:v:0]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS,fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p[v{i}]")
-    fc.append(f"[0:a:0]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={d-0.01:.4f}:d=0.01[a{i}]")
+    ins += ["-ss", f"{a:.4f}", "-t", f"{d:.4f}", "-i", src]
+    fc.append(f"[{i}:v:0]setpts=PTS-STARTPTS,fps=30,trim=duration={d:.4f},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p[v{i}]")
+    fc.append(f"[{i}:a:0]asetpts=PTS-STARTPTS,atrim=duration={d:.4f},afade=t=in:d=0.01,afade=t=out:st={d-0.01:.4f}:d=0.01[a{i}]")
 fc.append("".join(f"[v{i}][a{i}]" for i in range(len(seg))) + f"concat=n={len(seg)}:v=1:a=1[v][a]")
 brut = f"{work}/coupe_brut.mov"
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", ";".join(fc),
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(fc),
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "14", "-preset", "medium",
                 "-c:a", "pcm_s16le", brut], check=True)
 af = "highpass=f=80,afftdn=nr=12:nf=-55:tn=1,loudnorm=I=-16:TP=-1.5:LRA=11"

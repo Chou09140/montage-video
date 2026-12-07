@@ -25,7 +25,7 @@ sur un mot : `"@mot"` (début du mot), `"@mot:fin"`, `"@mot#2"` (2e fois que le 
 ## Le catalogue des animations (à doser : 3 ou 4 types par vidéo au maximum)
 | Animation | Clé | Quand l'utiliser |
 |---|---|---|
-| Accroche (sur-titre + titre qui s'écrit) | `"accroche": {"start": 0, "end": "@mot", "surtitre": "Mon astuce", "titre": "Monté en *5* minutes."}` | 2 premières secondes, le résultat ou la phrase choc |
+| Accroche (sur-titre + titre qui s'écrit) | `"accroche": {"start": 0, "end": "@mot", "surtitre": "Mon astuce", "titre": "Monté en *5* minutes."}` | 2 premières secondes, le résultat ou la phrase choc. Options : `"taille"` (px, 112 par défaut), `"haut"` (0 à 1), `\n` dans le titre = retour à la ligne (ex. `"Un élément indispensable\n*pour réussir sur vos réseaux sociaux*"`, taille 64, haut 0.05 : 2 lignes au-dessus de la tête) |
 | Slide titre plein écran / titre sur vidéo floutée | `"titres": [{"start": "@et", "end": "@change:fin", "texte": "Et *là*, tout change.", "fond": "blanc"}]` (`"flou"` possible) | 1 ou 2 phrases fortes ; la slide tombe PENDANT les mots qu'elle illustre |
 | Icône (rebond, particules) | `"icones": [{"start": "@mot", "end": "@autre:fin", "icone": "etoile", "x": 0.75, "y": 0.3}]` — icônes : etoile, scintillement, check, eclair, coeur, bulle, lecture | un mot positif, une astuce |
 | Chiffre qui défile | `"chiffres": [{"start": "@cinq", "end": "@minutes:fin", "valeur": 5, "suffixe": " min", "label": "par Reel", "y": 0.3}]` (`prefixe` possible) | un résultat, un prix, un gain |

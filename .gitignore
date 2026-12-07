@@ -2,3 +2,18 @@
 node_modules/
 __pycache__/
 .DS_Store
+
+# Carrousels et stories finis : gardés dans son Canva, pas dans la mémoire du dossier (son choix, 02/12/2026)
+Carrousels/
+Stories/
+.studio/carrousel/apercus/
+
+# Vidéos trop lourdes pour la mémoire du dossier (limite GitHub) : seuls les fichiers de montage légers sont gardés
+Montage/1. Vidéos brutes/*.MOV
+Montage/1. Vidéos brutes/*.mov
+Montage/1. Vidéos brutes/*.mp4
+Montage/En cours/*/*.mov
+Montage/En cours/*/*.wav
+Montage/En cours/*/images/
+Montage/En cours/*/images2/
+Montage/Vidéos finies/*.mp4

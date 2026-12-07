@@ -10,7 +10,7 @@ import { SYSTEME, alpha, palette, polices, prog, ressort, verre, type Palette } 
 // et le centre (visage, ~x 300-780, y 500-1000) reste libre : « jamais d'animation sur la tête ».
 
 export type EffetWidgets = { type: "widgets"; start: number; end: number; jour?: string; date?: string; vues?: string; abonnes?: string; carte?: string; sousCarte?: string; demande?: string };
-export type EffetNote = { type: "note"; start: number; end: number; titre?: string; items: { texte: string; at?: number /* secondes absolues où l'élément se coche ; sinon réparti sur l'effet */ }[] };
+export type EffetNote = { type: "note"; start: number; end: number; titre?: string; y?: number /* haut de la note (0 à 1), 300 px par défaut */; taille?: number /* échelle, 0,72 au plus par défaut */; items: { texte: string; at?: number /* secondes absolues où l'élément se coche ; sinon réparti sur l'effet */ }[] };
 export type EffetAutocollant = { type: "autocollant"; start: number; end: number; texte: string; sousTexte?: string; y?: number };
 export type EffetZoomChiffres = { type: "zoom-chiffres"; start: number; end: number; cartes: { label: string; de: number; a: number; suffixe?: string }[] /* 1 ou 2 */ };
 export type EffetGraphiques = {
@@ -153,11 +153,11 @@ const Note: React.FC<{ e: EffetNote; pal: Palette; t: number; d: number }> = ({ 
   const nTape = Math.round(interpolate(t, [debutTape, Math.max(debutTape + 0.01, finTape)], [0, dernier.length], clamp));
   // hauteur de la note : on réduit l'échelle si la liste est longue, pour ne pas descendre sur le visage
   const hauteur = 26 + 40 + 10 + 67 + 30 + 14 + n * 62 + 30;
-  const echelle = Math.min(0.72, 330 / hauteur);
+  const echelle = e.taille ?? Math.min(0.72, 330 / hauteur);
   const gris = alpha(pal.discret, 0.45);
   return (
     <AbsoluteFill style={{ opacity: finDouce(t, d) }}>
-      <div style={{ position: "absolute", left: 70, width: 940, top: 300, borderRadius: 48, background: pal.blanc, boxShadow: "0 30px 70px rgba(0,0,0,0.32)", padding: "26px 44px 30px", boxSizing: "border-box", transform: `translateY(${(1 - p) * -120}px) scale(${echelle * (0.87 + 0.13 * p)})`, opacity: Math.min(1, p * 2), transformOrigin: "50% 0" }}>
+      <div style={{ position: "absolute", left: 70, width: 940, top: e.y !== undefined ? Math.round(e.y * 1920) : 300, borderRadius: 48, background: pal.blanc, boxShadow: "0 30px 70px rgba(0,0,0,0.32)", padding: "26px 44px 30px", boxSizing: "border-box", transform: `translateY(${(1 - p) * -120}px) scale(${echelle * (0.87 + 0.13 * p)})`, opacity: Math.min(1, p * 2), transformOrigin: "50% 0" }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontFamily: SYSTEME, fontSize: 32, color: pal.accent, fontWeight: 500 }}><span>‹ Notes</span><span style={{ fontWeight: 700 }}>OK</span></div>
         <div style={{ fontFamily: SYSTEME, fontWeight: 800, fontSize: 56, color: pal.texte, marginTop: 10 }}>{e.titre ?? "Ma vidéo de demain"}</div>
         <div style={{ fontFamily: SYSTEME, fontSize: 26, color: pal.discret, marginTop: 2 }}>Aujourd'hui à 7:12</div>

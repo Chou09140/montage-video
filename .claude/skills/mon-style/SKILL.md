@@ -14,7 +14,7 @@ Avant chaque montage, lui demander (question à cocher) : **D — Animé et huma
 - **D — Animé et humain** (par défaut, [style.json](style.json)) : tutos, conseils, astuces. Sous-titres
   « signature » (petits mots + mot fort en grand dans Fraunces), mot dit souligné, cartes et checklist, grain léger.
 - **C — Confidence** : vidéos plus personnelles et posées. Mettre le contenu de [style-C.json](style-C.json) dans la
-  clé `"style"` de l'effets.json de la vidéo : sous-titres sur une ligne, mot souligné, mot fort en Manrope très gras,
+  clé `"style"` de l'effets.json de la vidéo : sous-titres sur une ligne, mot souligné, mot fort en Open Sans très gras,
   pas de rebond, peu d'effets (un titre et c'est tout).
 
 ## Règle d'or : doser selon le contenu
@@ -25,8 +25,8 @@ un titre et c'est tout). Les animations ne cachent jamais son visage.
 ## Sa DA (planche : Direction artistique/planche-da.png)
 - Couleurs : lin #F5F1EA (fond, ~60 %), bleu brume #DCE5EA (doux, ~25 %), bleu nuit #1F3A4D (titres et textes,
   ~10 %), terracotta #B3693A (accent, ~5 % : bouton, mot fort, point final), bleu ardoise #6B7F8C (textes secondaires).
-- Polices : Fraunces (titres), Manrope (textes et sous-titres), Caveat (accent : un mot écrit à la main par titre).
-- Signature des titres : un mot entre *étoiles* en Caveat, le point final en terracotta.
+- Polices : Fraunces (titres), Open Sans (textes et sous-titres), Caveat (accent : un mot écrit à la main par titre).
+- Signature des titres : un mot entre *étoiles* en Caveat. **Pas de point final** (ni dans les titres, ni après les chiffres : son choix du 02/12/2026), et ne pas écrire de point à la fin des textes de titres.
 - Mots à bien écrire : Maritchu.
 
 ## Ce qu'elle aime (inspirations : Ma marque/inspirations.md)
@@ -42,6 +42,7 @@ un titre et c'est tout). Les animations ne cachent jamais son visage.
 ## Activé (à doser selon le contenu)
 - Sous-titres (D) : forme signature, mot fort dans la police de titre, mot dit souligné, taille normale.
 - Accroche : **selon le contenu, à décider avec elle à chaque vidéo** (résultat + phrase choc, question, ou direct).
+- Accroche sans sur-titre : **jamais de petit texte en capitales au-dessus du titre** (mettre `"surtitre": ""` dans l'effets.json ; son choix du 02/12/2026). Le titre seul, sans point final.
 - Animations qu'elle a choisies : 1 Accroche (le titre s'écrit au début), 2 Slide titre plein écran sur fond lin,
   5 Chiffre qui défile, 6 Checklist (vidéo en petit, liste cochée sur sa voix), 7 Note façon iPhone qui se coche
   (`bibliotheque` type `note`), 8 Titre autocollant (`bibliotheque` type `autocollant`).

@@ -1,0 +1,23 @@
+{
+ "format": "carrousel",
+ "style": "moderne",
+ "nom": "Photo + interface",
+ "lignes": ["Tes photos en grand, comme une story qu'on fait défiler.", "Des bouts d'interface iPhone qui accrochent l'œil."],
+ "slides": [
+  {"modele": "ella", "look": "selection", "photo": "photo-telephone.jpg", "cadrage": [0.5, 0.3],
+   "surtitre": "Tu dors", "titre": "encore mal ?", "bulle": "3 [postures] avant de dormir", "pointage": [0.5, 0.5],
+   "emojis": [["🌙", 0.84, 0.13, 70, -12]]},
+  {"modele": "photo", "disposition": "moitie", "photo": "photo-portrait.jpg", "cadrage": [0.5, 0.25], "fond": "fond",
+   "titre": "1. La posture *de l'enfant*.", "texte": "[2 minutes] pour relâcher ton dos et ton mental."},
+  {"modele": "ella", "look": "geant", "photo": "photo-bureau.jpg", "cadrage": [0.5, 0.4], "menu": true,
+   "surtitre": "Posture n° 2", "titre": "Jambes|au mur", "texte": "pour des jambes légères au coucher.",
+   "machine": ["avant : 4 h de sommeil", "après : 7 h", "moi : reposée"], "fleche": true, "pseudo": "@ta.marque",
+   "emojis": [["👀", 0.86, 0.24, 64], ["✨", 0.88, 0.52, 56]]},
+  {"modele": "ella", "look": "objet", "photo": "photo-portrait.jpg", "cadrage": [0.5, 0.2], "fantome": "7 soirs",
+   "surtitre": "La torsion", "titre": "allongée.", "boutons": true, "carte": "Respire|[lentement]|de chaque côté."},
+  {"modele": "photo", "disposition": "cercle", "photo": "photo-telephone.jpg", "cadrage": [0.5, 0.25], "fond": "doux",
+   "titre": "« Je m'endors *enfin* en 10 minutes. »", "petit": "Clara, après une semaine."},
+  {"modele": "ella", "look": "selection", "photo": "photo-ordi.jpg", "cadrage": [0.5, 0.5],
+   "surtitre": "Tu veux ma", "titre": "routine du soir ?", "bulle": "Commente [SOMMEIL]", "emojis": [["✨", 0.2, 0.75, 70]]}
+ ]
+}

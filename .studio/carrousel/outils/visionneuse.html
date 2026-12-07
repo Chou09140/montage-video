@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçus</title>
+<style>
+  :root { --toile: #ECEAE6; --point: #D6D2CC; --texte: #24201E; --doux: #6F6862; --carte: #FFFFFF; --accent: #24201E; --surAccent: #FFFFFF; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--toile); color: var(--texte);
+    font: 15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  #vue { position: fixed; inset: 0; cursor: grab; touch-action: none;
+    background-image: radial-gradient(var(--point) 1.2px, transparent 1.3px); background-size: 24px 24px; }
+  #vue.glisse { cursor: grabbing; }
+  #scene { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; padding: 8px 0 40px; }
+  h1 { font-size: 34px; letter-spacing: -0.02em; margin: 0 0 4px; white-space: nowrap; }
+  .sous { color: var(--doux); margin: 0 0 34px; font-size: 17px; white-space: nowrap; }
+  .rangee { margin-bottom: 56px; }
+  .entete { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .lettre { width: 52px; height: 52px; border-radius: 26px; background: var(--accent); color: var(--surAccent);
+    display: grid; place-items: center; font-size: 24px; font-weight: 700; flex: none; }
+  .nom { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+  .lignes { color: var(--doux); font-size: 15px; }
+  .pastilles { display: flex; gap: 6px; margin-left: 10px; }
+  .pastilles span { width: 22px; height: 22px; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .images { display: flex; gap: 26px; align-items: flex-start; }
+  .images img { display: block; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.12);
+    background: var(--carte); user-select: none; -webkit-user-drag: none; }
+  .carrousel img { width: 300px; } .stories img { width: 230px; } .large img { width: 900px; border-radius: 8px; }
+  .num { color: var(--doux); font-size: 12px; text-align: center; margin-top: 8px; }
+  #barre { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-radius: 999px; padding: 6px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.14); }
+  #barre button { border: 0; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: var(--texte);
+    min-width: 38px; height: 38px; border-radius: 19px; cursor: pointer; padding: 0 12px; white-space: nowrap; }
+  #barre button:hover { background: rgba(0,0,0,.06); }
+  #zoom { min-width: 64px !important; font-variant-numeric: tabular-nums; }
+  #aide { position: fixed; right: 16px; top: 14px; color: var(--doux); font-size: 13px; background: rgba(255,255,255,.75);
+    padding: 6px 12px; border-radius: 999px; }
+  #attente { position: fixed; inset: 0; display: grid; place-items: center; color: var(--doux); font-size: 18px; }
+  @media (max-width: 600px) { #aide { display: none; } }
+</style>
+</head>
+<body>
+<div id="vue"><div id="scene"></div></div>
+<div id="attente">La page arrive…</div>
+<div id="aide">Pince ou Ctrl + molette pour zoomer · glisse pour te déplacer · double-clic pour agrandir</div>
+<div id="barre">
+  <button id="moins" title="Rétrécir">−</button>
+  <button id="zoom" title="Taille réelle">100 %</button>
+  <button id="plus" title="Agrandir">+</button>
+  <button id="ajuster" title="Tout voir">Tout voir</button>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+let nom = params.get("page");
+const vue = document.getElementById("vue"), scene = document.getElementById("scene");
+let t = { x: 40, y: 40, s: 1 }, version = null, touche = false;  // touche : elle a déjà zoomé ou bougé
+
+function appliquer() {
+  scene.style.transform = `translate(${t.x}px, ${t.y}px) scale(${t.s})`;
+  document.getElementById("zoom").textContent = Math.round(t.s * 100) + " %";
+}
+function zoomer(f, cx = innerWidth / 2, cy = innerHeight / 2) {
+  touche = true;
+  const s = Math.min(6, Math.max(0.08, t.s * f));
+  t.x = cx - (cx - t.x) * (s / t.s); t.y = cy - (cy - t.y) * (s / t.s); t.s = s; appliquer();
+}
+function toutVoir() {
+  const w = scene.offsetWidth;
+  if (!w || innerWidth < 100) return;  // fenêtre pas encore affichée : on recommencera au redimensionnement
+  const h = scene.offsetHeight, parLargeur = (innerWidth - 64) / w, parHauteur = (innerHeight - 90) / h;
+  // tout voir d'un coup si possible, sans devenir minuscule dans une fenêtre étroite (on descend alors pour voir la suite)
+  t.s = Math.min(1.2, parLargeur, Math.max(parHauteur, parLargeur * 0.6));
+  t.x = Math.max(32, (innerWidth - w * t.s) / 2); t.y = 32; appliquer();
+}
+
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function dessiner(p) {
+  const c = p.couleurs || {};
+  if (c.accent) document.documentElement.style.setProperty("--accent", c.accent);
+  if (c.surAccent) document.documentElement.style.setProperty("--surAccent", c.surAccent);
+  document.title = p.titre || "Aperçus";
+  scene.replaceChildren();
+  if (p.titre) scene.append(el("h1", null, p.titre));
+  scene.append(el("p", "sous", p.sousTitre || ""));
+  for (const r of p.rangees || []) {
+    const rangee = el("section", "rangee");
+    if (r.lettre || r.nom) {
+      const entete = el("div", "entete");
+      if (r.lettre) entete.append(el("div", "lettre", r.lettre));
+      const txt = el("div");
+      txt.append(el("div", "nom", r.nom || ""));
+      for (const l of r.lignes || []) txt.append(el("div", "lignes", l));
+      entete.append(txt);
+      if (r.pastilles) { const ps = el("div", "pastilles"); for (const h of r.pastilles) { const s = el("span"); s.style.background = h; ps.append(s); } entete.append(ps); }
+      rangee.append(entete);
+    }
+    const images = el("div", "images " + (r.large ? "large" : (r.images || []).some(i => /story/.test(i)) && !(r.images || []).some(i => /slide/.test(i)) ? "stories" : "carrousel"));
+    (r.images || []).forEach((src, i) => {
+      const fig = el("div");
+      const img = el("img"); img.alt = ""; img.draggable = false;
+      img.src = "/fichier?chemin=" + encodeURIComponent(src) + "&v=" + p.version;
+      // les stories gardent leur propre largeur à côté des slides (aperçus de polices et de couleurs)
+      if (/story/.test(src) && /slide/.test((r.images || []).join(" "))) img.style.width = "216px";
+      img.addEventListener("load", () => { if (!touche) toutVoir(); });
+      fig.append(img);
+      if (!r.large && (r.images || []).length > 1) fig.append(el("div", "num", String(i + 1)));
+      images.append(fig);
+    });
+    rangee.append(images);
+    scene.append(rangee);
+  }
+  document.getElementById("attente").style.display = "none";
+  appliquer();
+}
+
+async function charger() {
+  try {
+    if (!nom) { const noms = await (await fetch("/api/pages")).json(); nom = noms[0]; if (!nom) return; }
+    const r = await fetch("/api/page?nom=" + encodeURIComponent(nom));
+    if (!r.ok) return;
+    const p = await r.json();
+    if (p.version !== version) { version = p.version; dessiner(p); }
+  } catch (e) { /* le serveur redémarre : on réessaie au prochain tour */ }
+}
+charger(); setInterval(charger, 1200);
+
+// zoom : pincer le trackpad (ou Ctrl + molette) ; déplacement : deux doigts, molette ou glisser
+vue.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  if (e.ctrlKey || e.metaKey) zoomer(Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
+  else { touche = true; t.x -= e.deltaX; t.y -= e.deltaY; appliquer(); }
+}, { passive: false });
+let gs = 1;
+vue.addEventListener("gesturestart", (e) => { e.preventDefault(); gs = 1; });
+vue.addEventListener("gesturechange", (e) => { e.preventDefault(); zoomer(e.scale / gs, e.clientX, e.clientY); gs = e.scale; });
+let depart = null;
+vue.addEventListener("pointerdown", (e) => { depart = { x: e.clientX - t.x, y: e.clientY - t.y }; vue.setPointerCapture(e.pointerId); vue.classList.add("glisse"); });
+vue.addEventListener("pointermove", (e) => { if (!depart) return; touche = true; t.x = e.clientX - depart.x; t.y = e.clientY - depart.y; appliquer(); });
+const lacher = () => { depart = null; vue.classList.remove("glisse"); };
+vue.addEventListener("pointerup", lacher); vue.addEventListener("pointercancel", lacher);
+vue.addEventListener("dblclick", (e) => zoomer(t.s < 1.5 ? 2 : 0.5, e.clientX, e.clientY));
+document.getElementById("plus").onclick = () => zoomer(1.25);
+document.getElementById("moins").onclick = () => zoomer(0.8);
+document.getElementById("zoom").onclick = () => zoomer(1 / t.s);
+document.getElementById("ajuster").onclick = toutVoir;
+addEventListener("resize", () => { if (!touche) toutVoir(); });
+addEventListener("keydown", (e) => {
+  if (e.key === "+" || e.key === "=") zoomer(1.25);
+  else if (e.key === "-") zoomer(0.8);
+  else if (e.key === "0") toutVoir();
+});
+</script>
+</body>
+</html>

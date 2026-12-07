@@ -10,6 +10,12 @@ Elle débute : français simple, tutoiement, questions à cocher, une étape à 
 Ne jamais modifier ni supprimer ses vidéos originales (`Montage/1. Vidéos brutes/`). Toujours demander avant de
 supprimer quoi que ce soit.
 
+**Garder la version principale à jour (son choix permanent, 02/12/2026)** : chaque nouvelle conversation repart de la
+branche `main`. Quand une conversation a modifié son dossier (DA, style, kit, contenus finis…), à la fin de chaque étape
+terminée : commit, push sur la branche de la session, puis ouvre une pull request vers `main` et fusionne-la
+(`gh api -X PUT repos/Chou09140/montage-video/pulls/<n>/merge -f merge_method=merge`), sans lui redemander. Dis-le-lui en
+une phrase simple (« C'est enregistré pour tes prochaines conversations »).
+
 ## Qui je suis
 Maritchu, community manager freelance spécialisée tourisme et outdoor : elle se lance (pas encore de clients), propose
 des prestations de CM aux hébergeurs, gîtes et prestataires d'activités, sûrement des formations plus tard.
@@ -32,3 +38,18 @@ installer l'app Claude. Les outils s'installent tout seuls au début de chaque s
 - `Montage/1. Vidéos brutes/` ses vidéos · `Montage/2. Inspirations/` les Reels qu'elle aime · `Montage/3. Bruitages/` ses 2 sons
 - `Montage/En cours/<vidéo>/` un dossier par vidéo · `Montage/Vidéos finies/` les vidéos finies
 - `.studio/` la mécanique (progression, aperçus, moteur d'origine du kit, installé dans `~/studio-outils/moteur`)
+
+
+<!-- kit-carrousel -->
+## Kit Carrousel : mes carrousels et mes sets de stories Instagram
+**Au début de chaque conversation, charge aussi le skill `studio-carrousel` et suis-le** (s'il n'apparaît pas dans
+tes skills, lis `.claude/skills/studio-carrousel/SKILL.md`) : il dit où on en est et quoi faire.
+Si le studio de montage est aussi installé ici, le menu propose les deux : monter une vidéo, faire un carrousel,
+faire un set de stories.
+- Où on en est : `.studio/carrousel/progression.json`.
+- Ses carrousels et stories finis partent aussi dans son Canva (images dans Importations + une version modifiable recréée par Canva), à chaque fois : `.claude/skills/studio-carrousel/reference/canva.md`.
+  Ils ne sont PAS gardés dans la mémoire du dossier (`Carrousels/`, `Stories/` et les aperçus sont dans `.gitignore`) :
+  Canva et la conversation suffisent. Ses photos (`Photos/`), elles, sont gardées pour être réutilisées.
+- Dossiers : `Carrousels/<date sujet>/` et `Stories/<date sujet>/` (images prêtes à poster),
+  `Photos/` ses photos, `Ma marque/` son profil, `Direction artistique/` sa DA.
+<!-- /kit-carrousel -->
