@@ -8,7 +8,7 @@ description: Organise la semaine de travail de Maritchu (community manager freel
 Maritchu est community manager freelance (tourisme, outdoor, montagne). Elle se lance : pas encore de clients, elle
 crée son contenu (Reels, carrousels, stories) et va prospecter des gîtes, hébergeurs et prestataires d'activités.
 Elle travaille à temps plein, ses horaires changent d'une semaine à l'autre, et ses tâches sont aujourd'hui sur papier
-ou dans sa tête. Elle organise sa semaine **le lundi matin**.
+ou dans sa tête. Elle organise sa semaine **le dimanche soir** (une conversation se lance toute seule vers 17h40), sinon le lundi matin.
 
 Le but : qu'elle reparte avec une semaine claire, réaliste et posée dans son agenda Google, sans y passer plus de
 15-20 minutes. Une semaine trop remplie la décourage : mieux vaut peu de choses tenues que beaucoup de choses reportées.
