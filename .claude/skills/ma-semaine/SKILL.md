@@ -21,6 +21,8 @@ choix, la réponse conseillée en premier avec « (Recommandé) ». Une étape �
 - Ses projets du moment (logiciel, formation, client…) : [projets.md](projets.md).
 - Ses semaines passées : `.studio/semaine/AAAA-MM-JJ.md` (date du lundi). C'est la mémoire pour le bilan.
 - Son agenda : Google Agenda, via le connecteur Google Calendar (s'il n'est pas chargé : ToolSearch « google calendar »).
+- Ses tâches : Google Tasks (l'onglet « Tâches » de son agenda), via le connecteur **Zapier** (app `GoogleTasksCLIAPI`),
+  liste **« Ma semaine »** (id `ZjVnZEx5Y1A5elAwY2VPRg`). Le lien direct Claude ↔ Google Agenda ne sait pas créer de tâches.
 - Pas de lien avec Notion pour l'organisation de la semaine (son choix du 07/12/2026) : ne lis ni n'écris rien dans
   Notion depuis ce skill. Le bloc « mise à jour de Notion » reste une tâche qu'elle fait elle-même.
 - Son profil : `Ma marque/profil.md`.
@@ -41,7 +43,9 @@ retoucher (questions à cocher). Point de départ à proposer :
 Écris ce qu'elle a validé dans `rythme.md`. Les semaines suivantes, ne lui redemande pas : pars de ce rythme.
 
 ### 1. Bilan de la semaine passée (2-3 minutes)
-Lis le dernier fichier de `.studio/semaine/` et, si l'agenda est relié, les événements de la semaine passée.
+Lis le dernier fichier de `.studio/semaine/`, les événements de la semaine passée dans l'agenda et, via Zapier,
+les tâches de la liste « Ma semaine » (cochées = faites, `get_tasks_by_list` avec les tâches terminées).
+Ne lui redemande pas ce qui est déjà coché : demande-lui seulement pour ce qui ne l'est pas.
 Fais avec elle le point en une question à cocher (plusieurs réponses possibles) : qu'est-ce qui est fait ?
 Ce qui n'est pas fait : à reporter cette semaine, à repousser plus tard, ou à abandonner ? Félicite-la pour ce qui est
 fait, sans en faire trop. S'il n'y a pas de semaine passée, saute cette étape.
@@ -110,6 +114,19 @@ Retouche jusqu'à ce qu'elle dise oui.
 - Pas d'invités, pas de visio, jamais de modification ni de suppression de ses événements existants.
 - Si le connecteur Google Calendar n'est pas relié : dis-lui simplement qu'il faut le relier (une fois, dans les
   réglages des connecteurs de Claude) et donne-lui le planning prêt à recopier en attendant.
+
+### 7b. Ajouter ses tâches dans l'onglet « Tâches » (juste après l'agenda)
+Via Zapier (`inspect_zapier_actions` puis `execute_zapier_write_action`, action `task`), une tâche par chose
+concrète à faire, dans la liste « Ma semaine » :
+- titre court avec le même emoji que le bloc de l'agenda (ex. « ✂️ Carrousel « Pourquoi je me lance » »,
+  « 🚀 Site : choisir mes pages ») ;
+- échéance (`due`) = le jour du bloc, format AAAA-MM-JJ ;
+- notes : le projet · le jour et l'heure du bloc (· une précision utile).
+Ne supprime ni ne modifie jamais ses tâches existantes ; les tâches pas faites de la semaine passée sont reportées
+en en créant une nouvelle (si elle a dit « à reporter » au bilan), pas en déplaçant l'ancienne.
+Le compte gratuit de Zapier est limité en actions par mois : reste autour de 15 tâches par semaine (regroupe les
+toutes petites). Si Zapier n'est pas relié ou refuse (limite atteinte), dis-le-lui simplement et donne-lui la liste
+à recopier.
 
 ### 8. Garder la mémoire de la semaine
 Écris `.studio/semaine/<date du lundi>.md` : horaires, projets et leur étape de la semaine, priorités (les trois cases), publications prévues, planning
