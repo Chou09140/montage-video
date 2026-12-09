@@ -6,6 +6,14 @@ images prêtes à poster (et la description de son post, si elle la veut).
 Avant d'écrire : relis `Ma marque/profil.md` (cible, offre, ton, appel à l'action) et
 [reference/ecriture.md](reference/ecriture.md).
 
+## 0. TOUJOURS EN PREMIER : ses photos (son choix permanent, 09/12/2026)
+Au tout début de CHAQUE nouveau carrousel, avant le sujet et avant d'écrire quoi que ce soit, demande-lui quelles
+photos elle veut y mettre : « Avant de commencer : quelles photos tu veux dans ce carrousel ? Glisse-les ici (toi,
+un lieu, une activité…). » (à cocher : « Je t'envoie mes photos (Recommandé) » / « Reprends celles que tu as déjà »
+(liste ce qu'il y a dans `Photos/`) / « Pas de photo cette fois »). Ne saute jamais cette question, même si elle a
+déjà donné son sujet. Range celles qu'elle envoie dans `Photos/` et regarde-les avant de les placer. Ensuite, ne lui
+repose plus la question des photos à l'étape 2.
+
 ## 1. Son sujet
 « Sur quoi tu veux que ton carrousel porte aujourd'hui ? » (à cocher) :
 - « Je te donne mon sujet, tu écris tout (Recommandé) » → en texte libre : son sujet en une phrase.
