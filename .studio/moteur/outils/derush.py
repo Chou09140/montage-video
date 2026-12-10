@@ -472,10 +472,27 @@ def main():
     extract_wav(video, wav)
     duration = len(read_wav(wav)) / SR
 
-    # 1. transcription
-    spoken, engine = transcribe(wav, args.moteur, os.path.join(work, "whisper_source"), log)
-    log(f"**Transcription : {engine}** ({len(spoken)} mots, {duration:.1f} s de rush)")
-    json.dump(spoken, open(os.path.join(work, "mots_source.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 1. transcription (réutilisée si la même vidéo a déjà été écoutée avec --sans-montage : Whisper sur une
+    #    machine modeste met environ 2 min par minute de voix, inutile de tout réécouter au moment des coupes)
+    st = os.stat(video)
+    cle = {"video": os.path.basename(video), "taille": st.st_size, "date": int(st.st_mtime), "moteur": args.moteur}
+    f_mots, f_cle = os.path.join(work, "mots_source.json"), os.path.join(work, "mots_source.cle.json")
+    deja = None
+    if os.path.exists(f_mots) and os.path.exists(f_cle):
+        try:
+            c = json.load(open(f_cle, encoding="utf-8"))
+            if {k: c.get(k) for k in cle} == cle:
+                deja = json.load(open(f_mots, encoding="utf-8")), c.get("engine", "transcription déjà faite")
+        except (ValueError, OSError):
+            deja = None
+    if deja:
+        spoken, engine = deja
+        log(f"**Transcription : {engine}** (réutilisée, déjà faite pour cette vidéo) ({len(spoken)} mots, {duration:.1f} s de rush)")
+    else:
+        spoken, engine = transcribe(wav, args.moteur, os.path.join(work, "whisper_source"), log)
+        log(f"**Transcription : {engine}** ({len(spoken)} mots, {duration:.1f} s de rush)")
+        json.dump(spoken, open(f_mots, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump({**cle, "engine": engine}, open(f_cle, "w", encoding="utf-8"), ensure_ascii=False)
     if args.sans_montage or not args.script:
         # transcription lisible : une ligne par phrase (pause de plus de 0,6 s), avec le temps dans le rush
         lignes, cur = [], []
