@@ -2,7 +2,8 @@
 #
 # Usage :
 #   ~/studio-outils/python/bin/python -I composer.py <effets.json> --images   (images fixes de chaque animation)
-#   ~/studio-outils/python/bin/python -I composer.py <effets.json> --rendu <sortie.mp4>
+#   ~/studio-outils/python/bin/python -I composer.py <effets.json> --rendu <sortie.mp4> [--apercu]
+#   (--apercu : version rapide 540 x 960 pour les retouches ; la belle version seulement une fois validée)
 #
 # Ce qu'il fait avant Remotion :
 # - fusionne le style du skill mon-style de la cliente avec la surcharge "style" de effets.json ;
@@ -254,6 +255,8 @@ def main():
     p.add_argument("--images", action="store_true")
     p.add_argument("--preparer", action="store_true", help="prépare seulement props_signature.json (pour l'éditeur)")
     p.add_argument("--rendu")
+    p.add_argument("--apercu", action="store_true",
+                   help="avec --rendu : version rapide pour les retouches (540 x 960, qualité réduite, environ 2 fois plus rapide)")
     p.add_argument("--style", help="style.json (par défaut : celui du skill mon-style du studio)")
     a = p.parse_args()
 
@@ -291,7 +294,8 @@ def main():
         json.dump({"style": style_base, "effets": caler_retraits(effets, video), "musique": musique},
                   open(props_rendu, "w", encoding="utf-8"), ensure_ascii=False)
         subprocess.run([chemins.commande("npx"), "remotion", "render", "src/index.ts", "Signature", os.path.abspath(a.rendu),
-                        f"--props={props_rendu}", "--timeout=120000", "--log=error"], cwd=REMOTION, check=True)
+                        f"--props={props_rendu}", "--timeout=120000", "--log=error",
+                        *(["--scale=0.5", "--crf=28", "--jpeg-quality=70"] if a.apercu else [])], cwd=REMOTION, check=True)
         print(f"Vidéo : {os.path.abspath(a.rendu)}")
 
 
