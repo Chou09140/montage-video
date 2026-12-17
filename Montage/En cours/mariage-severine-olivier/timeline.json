@@ -1,0 +1,290 @@
+[
+ {
+  "plan": 0,
+  "video": "DJI_0206",
+  "debut_film": 0.0,
+  "duree": 8.0
+ },
+ {
+  "plan": 1,
+  "video": "DJI_0197",
+  "debut_film": 7.0,
+  "duree": 5.5
+ },
+ {
+  "plan": 2,
+  "video": "DJI_0197",
+  "debut_film": 11.9,
+  "duree": 5.0
+ },
+ {
+  "plan": 3,
+  "video": "DJI_0198",
+  "debut_film": 16.3,
+  "duree": 5.0
+ },
+ {
+  "plan": 4,
+  "video": "MVI_4369",
+  "debut_film": 20.7,
+  "duree": 2.0
+ },
+ {
+  "plan": 5,
+  "video": "MVI_4370",
+  "debut_film": 22.1,
+  "duree": 5.0
+ },
+ {
+  "plan": 6,
+  "video": "MVI_4373",
+  "debut_film": 26.5,
+  "duree": 4.5
+ },
+ {
+  "plan": 7,
+  "video": "MVI_4373",
+  "debut_film": 30.4,
+  "duree": 4.5
+ },
+ {
+  "plan": 8,
+  "video": "MVI_4371",
+  "debut_film": 34.3,
+  "duree": 4.0
+ },
+ {
+  "plan": 9,
+  "video": "MVI_4372",
+  "debut_film": 37.7,
+  "duree": 4.0
+ },
+ {
+  "plan": 10,
+  "video": "MVI_4373",
+  "debut_film": 41.1,
+  "duree": 4.0
+ },
+ {
+  "plan": 11,
+  "video": "MVI_4375",
+  "debut_film": 44.5,
+  "duree": 4.0
+ },
+ {
+  "plan": 12,
+  "video": "MVI_4383",
+  "debut_film": 47.9,
+  "duree": 4.0
+ },
+ {
+  "plan": 13,
+  "video": "MVI_4377",
+  "debut_film": 51.3,
+  "duree": 4.0
+ },
+ {
+  "plan": 14,
+  "video": "MVI_4381",
+  "debut_film": 54.7,
+  "duree": 4.0
+ },
+ {
+  "plan": 15,
+  "video": "MVI_4375",
+  "debut_film": 58.1,
+  "duree": 4.0
+ },
+ {
+  "plan": 16,
+  "video": "MVI_4382",
+  "debut_film": 61.5,
+  "duree": 4.0
+ },
+ {
+  "plan": 17,
+  "video": "MVI_4379",
+  "debut_film": 64.9,
+  "duree": 4.5
+ },
+ {
+  "plan": 18,
+  "video": "MVI_4376",
+  "debut_film": 68.8,
+  "duree": 9.6
+ },
+ {
+  "plan": 19,
+  "video": "MVI_4378",
+  "debut_film": 77.8,
+  "duree": 14.8
+ },
+ {
+  "plan": 20,
+  "video": "MVI_4379",
+  "debut_film": 92.2,
+  "duree": 6.1
+ },
+ {
+  "plan": 21,
+  "video": "MVI_4380",
+  "debut_film": 97.9,
+  "duree": 7.8
+ },
+ {
+  "plan": 22,
+  "video": "MVI_4384",
+  "debut_film": 105.1,
+  "duree": 4.0
+ },
+ {
+  "plan": 23,
+  "video": "MVI_4386",
+  "debut_film": 108.5,
+  "duree": 4.5
+ },
+ {
+  "plan": 24,
+  "video": "MVI_4387",
+  "debut_film": 112.4,
+  "duree": 3.5
+ },
+ {
+  "plan": 25,
+  "video": "DJI_0199",
+  "debut_film": 115.3,
+  "duree": 4.0
+ },
+ {
+  "plan": 26,
+  "video": "MVI_4394",
+  "debut_film": 118.7,
+  "duree": 4.0
+ },
+ {
+  "plan": 27,
+  "video": "MVI_4393",
+  "debut_film": 122.1,
+  "duree": 3.5
+ },
+ {
+  "plan": 28,
+  "video": "MVI_4395",
+  "debut_film": 125.0,
+  "duree": 3.5
+ },
+ {
+  "plan": 29,
+  "video": "MVI_4395",
+  "debut_film": 127.9,
+  "duree": 3.0
+ },
+ {
+  "plan": 30,
+  "video": "MVI_4399",
+  "debut_film": 130.3,
+  "duree": 3.5
+ },
+ {
+  "plan": 31,
+  "video": "MVI_4400",
+  "debut_film": 133.2,
+  "duree": 3.5
+ },
+ {
+  "plan": 32,
+  "video": "MVI_4400",
+  "debut_film": 136.1,
+  "duree": 3.5
+ },
+ {
+  "plan": 33,
+  "video": "DJI_0202",
+  "debut_film": 139.0,
+  "duree": 3.5
+ },
+ {
+  "plan": 34,
+  "video": "MVI_4401",
+  "debut_film": 141.9,
+  "duree": 3.0
+ },
+ {
+  "plan": 35,
+  "video": "MVI_4410",
+  "debut_film": 144.3,
+  "duree": 3.5
+ },
+ {
+  "plan": 36,
+  "video": "MVI_4414",
+  "debut_film": 147.2,
+  "duree": 3.5
+ },
+ {
+  "plan": 37,
+  "video": "MVI_4417",
+  "debut_film": 150.1,
+  "duree": 3.0
+ },
+ {
+  "plan": 38,
+  "video": "MVI_4407",
+  "debut_film": 152.5,
+  "duree": 3.0
+ },
+ {
+  "plan": 39,
+  "video": "MVI_4413",
+  "debut_film": 154.9,
+  "duree": 4.6
+ },
+ {
+  "plan": 40,
+  "video": "MVI_4413",
+  "debut_film": 159.46,
+  "duree": 4.0
+ },
+ {
+  "plan": 41,
+  "video": "MVI_4419",
+  "debut_film": 162.86,
+  "duree": 4.5
+ },
+ {
+  "plan": 42,
+  "video": "MVI_4420",
+  "debut_film": 166.76,
+  "duree": 4.5
+ },
+ {
+  "plan": 43,
+  "video": "MVI_4421",
+  "debut_film": 170.66,
+  "duree": 4.0
+ },
+ {
+  "plan": 44,
+  "video": "MVI_4420",
+  "debut_film": 174.06,
+  "duree": 4.0
+ },
+ {
+  "plan": 45,
+  "video": "MVI_4419",
+  "debut_film": 177.46,
+  "duree": 4.0
+ },
+ {
+  "plan": 46,
+  "video": "MVI_4421",
+  "debut_film": 180.86,
+  "duree": 4.0
+ },
+ {
+  "plan": 47,
+  "video": "DJI_0204",
+  "debut_film": 183.66,
+  "duree": 16.27
+ }
+]
