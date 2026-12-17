@@ -17,3 +17,14 @@ Montage/En cours/*/*.wav
 Montage/En cours/*/images/
 Montage/En cours/*/images2/
 Montage/Vidéos finies/*.mp4
+Montage/1. Vidéos brutes/**/*.MOV
+Montage/1. Vidéos brutes/**/*.mov
+Montage/1. Vidéos brutes/**/*.MP4
+Montage/1. Vidéos brutes/**/*.mp4
+Montage/1. Vidéos brutes/**/*.xmp
+Montage/1. Vidéos brutes/**/*.mp3
+Montage/1. Vidéos brutes/**/*.wav
+Montage/En cours/*/**/*.mp4
+Montage/En cours/*/**/*.mov
+Montage/En cours/*/**/*.wav
+Montage/Vidéos finies/**/*.mp4
