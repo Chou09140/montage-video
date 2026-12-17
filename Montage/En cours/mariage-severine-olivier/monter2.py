@@ -27,6 +27,8 @@ TR = {
 }
 
 def src(n):
+    if n == "OSMO_170657":  # les mariés dehors, devant les arbres (petite caméra DJI)
+        return f"{BRUT}/ajouts/DJI_20260905_170657_136_video.MP4"
     if n.startswith("DJI"):
         return f"{BRUT}/drone/{n}.MP4"
     if n.startswith("IMG"):  # vidéos du téléphone, envoyées en plus
@@ -69,7 +71,7 @@ BLOCS = [
         ("IMG_7114", 10.0, 2.8, "coupe"), ("MVI_4375", 40.0, 0, "coupe"),
     ]),
     dict(nom="voeux", musique_depuis=M_INTRO_FIN, boucle=(M_CALME, M_FETE), avance=3.5, fin_silence=5.5,
-         intro=("IMG_7128", 4.0, "fondu"), queue=("MVI_4380", 19.5, "fondu"),     # on lui passe la bague
+         intro=("IMG_7128", 4.0, "fondu"), queue=("OSMO_170657", 7.0, "fondu"),    # les mariés ensemble, dehors
          # (vidéo, début, fin, [plans posés par-dessus : "S" = on voit la personne qui parle])
          # option : {"gap": silence avant, "sauts": [(début, fin)] passages retirés,
          #           "amb": volume = son d'ambiance, "muet": image seule}
