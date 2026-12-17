@@ -54,32 +54,34 @@ M_INTRO_FIN, M_CALME, M_FETE, M_FIN = snap(49.1), snap(76.0), snap(109.0), snap(
 # plan : (vidéo, début | "sync", durée, transition d'entrée, [option]) ; option "amb:0.3" = son d'ambiance du plan
 # voix : (vidéo, début, fin) — passages de parole, enchaînés avec un petit silence
 BLOCS = [
-    dict(nom="ouverture", musique=[(0.0, M_INTRO_FIN)], caler=True, plans=[
-        ("DJI_0206", 0.5, 7.4, "fondu"), ("DJI_0197", 13.0, 3.7, "fondu"), ("DJI_0197", 33.0, 3.7, "fondu"),
-        ("DJI_0198", 3.0, 3.7, "fondu"), ("MVI_4369", 0.0, 1.9, "flash"), ("MVI_4370", 4.0, 2.8, "coupe"),
+    dict(nom="ouverture", musique=[(0.0, M_INTRO_FIN)], caler=True,
+         # voix d'Olivier dès 0:23, avec la vidéo où il la dit en surimpression
+         voix_off=("MVI_4379", 0.0, 12.1, 23.0), plans=[
+        ("DJI_0206", 0.5, 7.4, "fondu"), ("DJI_0197", 13.0, 3.7, "fondu"), ("MVI_4397", 2.0, 3.7, "fondu"),
+        ("DJI_0198", 9.0, 3.7, "fondu"), ("MVI_4369", 0.0, 1.9, "flash"), ("MVI_4370", 4.0, 2.8, "coupe"),
         ("MVI_4373", 3.0, 2.8, "glisse"), ("MVI_4373", 21.0, 2.8, "coupe"), ("MVI_4371", 7.5, 2.8, "coupe"),
-        ("MVI_4372", 19.0, 2.3, "coupe"), ("MVI_4372", 14.0, 1.9, "coupe"), ("MVI_4373", 30.0, 2.8, "coupe"),
-        ("MVI_4371", 29.0, 2.8, "coupe"), ("MVI_4375", 4.0, 3.7, "flou"), ("MVI_4381", 6.0, 2.8, "coupe"),
-        ("MVI_4377", 2.0, 2.8, "coupe"), ("MVI_4375", 40.0, 0, "coupe"),
+        ("MVI_4372", 19.0, 2.3, "coupe"), ("MVI_4373", 30.0, 2.8, "coupe"),
+        ("MVI_4371", 18.5, 2.8, "coupe"), ("MVI_4373", 44.0, 3.7, "flou"), ("MVI_4381", 6.0, 2.8, "coupe"),
+        ("MVI_4388", 3.0, 2.8, "coupe"), ("MVI_4375", 40.0, 0, "coupe"),
     ]),
     dict(nom="voeux", musique_depuis=M_INTRO_FIN, boucle=(M_CALME, M_FETE), avance=3.5, fin_silence=5.5,
          intro=("MVI_4375", 17.0, "fondu"), queue=("MVI_4380", 24.0, "fondu"),
          ambiance=[("MVI_4379", 63.5, 70.0, 0.55)],                                   # applaudissements
          # (vidéo, début, fin, [plans posés par-dessus : "S" = on voit la personne qui parle])
-         voix=[[("MVI_4376", 7.0, 15.5, [("MVI_4381", 20.0), "S"]),                        # le oui
-                ("MVI_4376", 17.9, 27.2, ["S", ("MVI_4383", 0.5)])],
-               [("MVI_4378", 22.5, 33.6, ["S", ("MVI_4381", 30.0)]),                        # Séverine
-                ("MVI_4378", 65.6, 98.7, ["S", ("MVI_4393", 4.0), "S", ("MVI_4376", 44.0),
-                                          ("MVI_4380", 25.0), "S", ("MVI_4375", 52.0), "S"])],
-               [("MVI_4379", 0.0, 12.1, ["S", ("MVI_4382", 23.0), "S"]),                    # Olivier
-                ("MVI_4379", 21.95, 29.4, [("MVI_4394", 1.0), "S"]),
+         # option : {"gap": silence avant, "saut": (début, fin) passage retiré, "amb": volume = son d'ambiance}
+         voix=[[("MVI_4376", 6.65, 27.2, [("MVI_4381", 20.0), "S", ("MVI_4383", 0.5), "S"]),  # les oui
+                ("MVI_4376", 43.5, 49.5, ["S"], {"gap": 0.2, "amb": 0.6})],                # applaudissements
+               [("MVI_4378", 22.5, 33.6, ["S", ("MVI_4398", 15.0)]),                        # Séverine
+                ("MVI_4378", 65.6, 82.965, [("MVI_4393", 4.0), "S", ("MVI_4382", 23.0), "S"]),
+                ("MVI_4378", 84.94, 98.7, [("MVI_4380", 25.0), "S", ("MVI_4375", 52.0), "S"], {"gap": 0.3})],
+               [("MVI_4379", 21.95, 29.4, ["S", ("MVI_4394", 1.0)]),                        # Olivier
                 ("MVI_4379", 48.5, 62.3, ["S", ("MVI_4380", 7.0)])]]),
     dict(nom="fete", musique=[(M_FETE, M_FIN)], caler=True, plans=[
         ("MVI_4386", 9.0, 3.7, "flash", "amb:0.35"), ("MVI_4387", 3.0, 2.3, "coupe", "amb:0.3"),
         ("MVI_4385", 7.8, 2.3, "coupe"),
         ("DJI_0199", 30.0, 3.2, "zoom"), ("MVI_4389", 3.0, 2.3, "coupe"), 
-        ("MVI_4398", 28.0, 2.8, "coupe", "amb:0.25"), ("MVI_4394", 1.0, 2.8, "glisse"),
-("MVI_4399", 2.0, 2.3, "coupe"), ("MVI_4400", 14.0, 2.8, "coupe"),
+        ("MVI_4398", 28.0, 2.8, "coupe", "amb:0.25"), ("MVI_4395", 1.5, 2.8, "glisse"),
+        ("MVI_4399", 2.0, 2.3, "coupe"), ("MVI_4400", 14.0, 2.8, "coupe"),
         ("MVI_4400", 24.5, 2.8, "coupe"), ("DJI_0201", 5.0, 2.8, "glisse_d"), 
         ("MVI_4401", 7.0, 2.3, "flou"), ("MVI_4402", 2.0, 1.9, "coupe"),
         ("MVI_4405", 4.0, 2.3, "flash", "amb:0.3"), ("MVI_4405", 12.0, 2.3, "coupe"),
@@ -88,11 +90,10 @@ BLOCS = [
         ("MVI_4405", 44.0, 1.9, "coupe"), ("MVI_4406", 15.0, 2.3, "coupe"),
         ("MVI_4414", 22.0, 2.8, "zoom", "amb:0.25"), ("MVI_4417", 0.5, 2.3, "coupe"), ("MVI_4407", 2.0, 0, "coupe"),
     ]),
-    dict(nom="maxime", boucle=(M_CALME, M_FETE), avance=3.5, fin_silence=5.0,
-         intro=("MVI_4413", 70.0, "noir"), queue=("MVI_4413", 163.0, "fondu"),
+    dict(nom="maxime", boucle=(M_CALME, M_FETE), avance=1.2, fin_silence=5.0,
+         intro=("MVI_4413", 91.9, "noir"), queue=("MVI_4413", 163.0, "fondu"),
          ambiance=[("MVI_4413", 157.5, 166.0, 0.5)],
-         voix=[[("MVI_4413", 55.6, 65.4, [("MVI_4413", 41.0), ("MVI_4413", 3.0)]),
-                ("MVI_4413", 93.1, 108.0, ["S", ("MVI_4413", 44.0), ("MVI_4413", 106.0)]),
+         voix=[[("MVI_4413", 93.1, 108.0, ["S", ("MVI_4413", 44.0), ("MVI_4413", 106.0)]),
                 ("MVI_4413", 126.8, 135.4, ["S", ("MVI_4413", 114.0)]),
                 ("MVI_4413", 154.6, 157.5, ["S"])]]),
     dict(nom="fin", musique=[(M_FIN, FIN_MUS)], caler=True, plans=[
@@ -103,6 +104,10 @@ BLOCS = [
 ]
 
 # ---------------------------------------------------------------- construction de la ligne de temps
+def duree_piece(s0, s1, o):
+    sa = o.get("saut")
+    return s1 - s0 - ((sa[1] - sa[0]) if sa else 0.0)
+
 def construire():
     morceaux_mus = []   # (début film, début musique, fin musique)
     plans, voix, amb, sfx = [], [], [], []
@@ -117,25 +122,34 @@ def construire():
             for gi, groupe in enumerate(b["voix"]):
                 if gi:
                     t += 1.6
-                for pi, (v, s0, s1, items) in enumerate(groupe):
+                for pi, piece in enumerate(groupe):
+                    v, s0, s1, items = piece[:4]
+                    o = piece[4] if len(piece) > 4 else {}
                     if pi:
-                        t += 0.5
+                        t += o.get("gap", 0.5)
                     tp = debut_bloc + t
-                    pieces.append((v, s0, s1, tp))
+                    sa = o.get("saut")
+                    dp = duree_piece(s0, s1, o)
+                    if "amb" in o:
+                        amb.append((v, s0, s1, o["amb"], tp))
+                    else:
+                        pieces.append((v, s0, s1, tp, o))
                     poids = [1.3 if it == "S" else 1.0 for it in items]
                     tt = tp
                     for it, w in zip(items, poids):
-                        dd = (s1 - s0) * w / sum(poids)
+                        dd = dp * w / sum(poids)
                         if it == "S":
-                            auto.append((v, s0 + (tt - tp), tt, "fondu"))
+                            x = s0 + (tt - tp)
+                            if sa and x >= sa[0]:
+                                x += sa[1] - sa[0]
+                            auto.append((v, x, tt, "fondu"))
                         else:
                             auto.append((it[0], it[1], tt, "fondu"))
                         tt += dd
-                    t += s1 - s0
+                    t += dp
             longueur = t + b["fin_silence"]
             auto.append((b["queue"][0], b["queue"][1], debut_bloc + t + 0.3, b["queue"][2]))
-            for (v, s0, s1, tp) in pieces:
-                voix.append((v, s0, s1, tp))
+            voix.extend(pieces)
             for (v, s0, s1, vol) in b.get("ambiance", []):
                 amb.append((v, s0, s1, vol, debut_bloc + t + 0.3))
             # musique : la suite, puis la boucle calme autant que nécessaire
@@ -167,6 +181,9 @@ def construire():
             continue
         else:
             pieces = []
+            if "voix_off" in b:
+                v, s0, s1, t0 = b["voix_off"]
+                voix.append((v, s0, s1, debut_bloc + t0, {"surimp": True, "duck": 0.3}))
             mus = b["musique"]
             longueur = sum(e - s for s, e in mus)
         tf = debut_bloc
@@ -264,8 +281,10 @@ def main():
             print("voix", v)
         print("musique", [(round(a, 1), round(b, 1), round(c, 1)) for a, b, c in mus], "total", round(total, 1))
         return
+    surimp = [dict(video=v, src=s0, duree=s1 - s0, debut=tf) for (v, s0, s1, tf, o) in voix if o.get("surimp")]
     with ThreadPoolExecutor(3) as ex:
-        fichiers = list(ex.map(rendre, plans))
+        fichiers = list(ex.map(rendre, plans + surimp))
+    fichiers, f_surimp = fichiers[:len(plans)], fichiers[len(plans):]
     print("plans rendus", flush=True)
 
     suf = "_ap" if APERCU else ""
@@ -281,13 +300,24 @@ def main():
         args += ["-i", f]
     n = len(fichiers)
     args += ["-loop", "1", "-i", titre, "-loop", "1", "-i", fin]
+    for f in f_surimp:
+        args += ["-i", f]
     fc = [f"[{i}:v]trim=duration={plans[i]['duree']:.3f},setpts=PTS-STARTPTS[p{i}]" for i in range(n)]
     prec = "[p0]"
     for i in range(1, n):
         typ, d, _ = TR[plans[i]["tr"]]
         fc.append(f"{prec}[p{i}]xfade=transition={typ}:duration={d:.3f}:offset={plans[i]['debut']:.3f}[x{i}]")
         prec = f"[x{i}]"
-    fc.append(f"{prec}fade=t=in:st=0:d=1.5,fade=t=out:st={total - 3:.3f}:d=3[film]")
+    fc.append(f"{prec}fade=t=in:st=0:d=1.5,fade=t=out:st={total - 3:.3f}:d=3[film0]")
+    prec = "[film0]"
+    for j, sp in enumerate(surimp):  # la vidéo de la personne qui parle, en transparence
+        d = sp["duree"]
+        fc.append(f"[{n + 2 + j}:v]trim=duration={d:.3f},format=rgba,colorchannelmixer=aa=0.42,"
+                  f"fade=t=in:st=0:d=1.5:alpha=1,fade=t=out:st={d - 2.0:.3f}:d=2.0:alpha=1,"
+                  f"setpts=PTS-STARTPTS+{sp['debut']:.3f}/TB[si{j}]")
+        fc.append(f"{prec}[si{j}]overlay=0:0:eof_action=pass[fs{j}]")
+        prec = f"[fs{j}]"
+    fc.append(f"{prec}null[film]")
     t_fin0 = plans[-1]["debut"] + 2.0
     fc.append(f"[{n}:v]format=rgba,fade=t=in:st=1.8:d=1.5:alpha=1,fade=t=out:st=6.4:d=1.4:alpha=1,trim=0:8[ti]")
     fc.append(f"[{n + 1}:v]format=rgba,fade=t=in:st={t_fin0:.2f}:d=1.5:alpha=1,"
@@ -295,7 +325,7 @@ def main():
     fc.append("[film][ti]overlay=0:0:eof_action=pass[f1];[f1][tf]overlay=0:0:eof_action=pass,format=yuv420p[v]")
 
     # --- son ---
-    k = n + 2
+    k = n + 2 + len(surimp)
     etiq = []
     # musique : morceaux enchaînés en fondu
     m_lab = []
@@ -308,16 +338,18 @@ def main():
         fc.append(f"{prec}{m_lab[j]}acrossfade=d={XF_MUS}:c1=tri:c2=tri[mx{j}]")
         prec = f"[mx{j}]"
     expr = "1"
-    for (v, s0, s1, tf) in voix:
-        a, b2, r = tf, tf + (s1 - s0), 0.7
+    for (v, s0, s1, tf, o) in voix:
+        a, b2, r, bas = tf, tf + duree_piece(s0, s1, o), 0.7, o.get("duck", 0.16)
         expr = (f"if(between(t,{a - r:.2f},{b2 + r:.2f}),"
-                f"max(0.16,1-0.84*min(min((t-({a - r:.2f}))/{r},1),min(({b2 + r:.2f}-t)/{r},1))),{expr})")
+                f"max({bas},1-{1 - bas:.2f}*min(min((t-({a - r:.2f}))/{r},1),min(({b2 + r:.2f}-t)/{r},1))),{expr})")
     fc.append(f"{prec}aformat=channel_layouts=stereo,volume='{expr}':eval=frame,"
               f"afade=t=out:st={total - 5:.3f}:d=5[mu]")
-    for j, (v, s0, s1, tf) in enumerate(voix):
-        d = s1 - s0
-        args += ["-ss", f"{s0:.3f}", "-t", f"{d:.3f}", "-i", src(v)]
-        fc.append(f"[{k}:a]aformat=channel_layouts=mono,highpass=f=90,lowpass=f=12000,afftdn=nf=-25,"
+    for j, (v, s0, s1, tf, o) in enumerate(voix):
+        d = duree_piece(s0, s1, o)
+        args += ["-ss", f"{s0:.3f}", "-t", f"{s1 - s0:.3f}", "-i", src(v)]
+        sa = o.get("saut")
+        coupe = (f"aselect='not(between(t,{sa[0] - s0:.3f},{sa[1] - s0:.3f}))',asetpts=N/SR/TB," if sa else "")
+        fc.append(f"[{k}:a]{coupe}aformat=channel_layouts=mono,highpass=f=90,lowpass=f=12000,afftdn=nf=-25,"
                   f"acompressor=threshold=-22dB:ratio=3:attack=10:release=200,"
                   f"loudnorm=I=-13:TP=-2:LRA=8,afade=t=in:d=0.08,afade=t=out:st={d - 0.15:.3f}:d=0.15,"
                   f"adelay={int(tf * 1000)}:all=1,apad[vo{j}]")
