@@ -1,46 +1,48 @@
-# Envoyer ses images dans son Canva (à chaque carrousel et chaque set de stories)
+# Fabriquer ses carrousels et ses stories DANS CANVA (son choix permanent, 17/12/2026 : « Version Canva seulement »)
 
-Maritchu veut retrouver ses visuels dans Canva pour les télécharger elle-même. **À faire à chaque fois**, juste après
-`choisir` (les images à poster sont prêtes), sans lui redemander : c'est son choix permanent (décidé le 02/12/2026).
+Maritchu veut que ses carrousels et ses stories soient créés directement dans son Canva, avec les polices et les
+couleurs de son kit de marque **« Identité de marque »**. On ne fabrique PLUS d'images avec le moteur du kit
+(`fabriquer.py`, `apercus.py`) : tout se fait avec les outils Canva (à charger avec ToolSearch s'ils sont différés).
+Ce fichier PASSE AVANT ce que disent `carrousel.md` et `stories.md` sur les propositions, les images et les rendus.
 
-## Comment
-1. Pour CHAQUE image (`slide-01.png`… ou `story-01.png`…), dans l'ordre :
-   - outil Canva `create-upload-url` (si l'outil est différé : le charger avec ToolSearch « select:mcp__Canva__create-upload-url ») ;
-   - puis envoyer le fichier tel quel (un lien = un seul envoi, il expire vite : en redemander un s'il a servi ou échoué) :
-     `curl -sS -X POST -H "Content-Type: application/octet-stream" --data-binary @"<image>" "<uploadUrl>"`
-     → réponse `{"mediaId": "M…"}` = c'est dans son Canva.
-   On peut demander les 7 liens d'un coup (appels en parallèle), puis tout envoyer dans une seule commande.
-2. Les images arrivent dans **Canva › Projets › Importations** (« Uploads »), les plus récentes en premier.
-   Ranger dans un dossier Canva ne marche pas (Canva refuse le déplacement) : ne pas réessayer.
-3. Lui dire, en une phrase : « Tes 7 slides sont aussi dans ton Canva : Projets › Importations, les plus récentes en
-   haut. Clique sur une image, puis sur les trois petits points › Télécharger. »
+## Son kit de marque
+- « Identité de marque » = `kAE4APMlsz4` (c'est le kit que Canva liste sans nom ; l'autre, `kAHcgkhgWKw`, s'appelle
+  « Maritchu CM » et n'est PAS le bon). En cas de doute, `list-brand-kits` : si un kit s'appelle « Identité de marque »,
+  prends celui-là.
+- Ses polices sont DANS ce kit : ne les écris pas dans le brief (Canva les applique). Ne parle plus de Fraunces,
+  Open Sans, Caveat pour les carrousels.
 
-## En plus : une version MODIFIABLE dans Canva (son choix permanent, 06/12/2026 : « les deux »)
-Après l'envoi des images, demande à Canva de recréer le carrousel en design modifiable (textes qu'elle peut changer
-elle-même) :
-- outil `create-design` (charger avec ToolSearch si différé), `format` : « Instagram Post (Portrait) » (4:5) pour un
-  carrousel, « Instagram Story » pour des stories ; `brand_kit_id` : `kAHcgkhgWKw` (son kit « Maritchu CM ») ;
-  `references` : les mediaId des images envoyées, dans l'ordre (10 au maximum) ;
-  `brief` : « à reproduire le plus fidèlement possible, une page par image, dans l'ordre, textes modifiables », ses
-  couleurs (codes), ses polices (titres, textes, mot manuscrit), puis TOUS les textes exacts slide par slide, et
-  « N'ajoute pas de page vide ».
-- puis `get-create-design-async-job` (attendre le délai indiqué entre deux appels) jusqu'à « completed ».
-- Regarde le résultat (`read-design` avec `thumbnails`, sans ouvrir de transaction) : page blanche en trop, texte
-  manquant, mauvais format. Dis-lui honnêtement en une phrase ce qui diffère.
-- Donne-lui le lien (`edit_url`) : « Ta version modifiable est aussi dans ton Canva : [lien]. C'est Canva qui l'a
-  recréée, elle peut être un peu différente de tes images (police, placement) : retouche-la à ta main. »
-- **Ne jamais sauter la version modifiable** : si l'envoi des images a échoué (réseau, 403…), crée-la quand même
-  avec `create-design` SANS `references` (le brief complet avec tous les textes suffit), et dis-lui de glisser ses
-  photos dans le design Canva si besoin.
-- Le rendu n'est jamais identique (c'est l'IA de Canva qui recrée) : les IMAGES restent la version de référence.
-- Ça utilise ses crédits IA Canva. Si la réponse est `quota_cooldown` (ou un autre refus de crédits) : ne réessaie pas,
-  dis-lui « Tes crédits IA Canva sont épuisés pour le moment : tu as tes images, et je ferai la version modifiable la
-  prochaine fois », et continue.
+## Le déroulé
+1. **Ses photos d'abord** (toujours, voir `carrousel.md` étape 0).
+2. **Son sujet, les réglages, les textes** : comme dans `carrousel.md` / `stories.md` (étapes 1 et 2, écriture dans
+   `reference/ecriture.md`). Écris le plan slide par slide (titre + texte de chaque slide, appel à l'action) et
+   fais-le-lui valider DANS LA CONVERSATION avant de créer quoi que ce soit (pas de 3 propositions en images).
+3. **Ses photos dans Canva** : pour chaque photo, `create-upload-url` puis
+   `curl -sS -X POST -H "Content-Type: application/octet-stream" --data-binary @"<photo>" "<uploadUrl>"` → `mediaId`
+   (un lien = un seul envoi). Si l'envoi est bloqué (403 sur www.canva.com : voir plus bas), continue sans.
+4. **Création** : `create-design` avec
+   - `format` : « Instagram Post (Portrait) » pour un carrousel (4:5), « Instagram Story » pour des stories ;
+   - `brand_kit_id` : `kAE4APMlsz4` ;
+   - `references` : les `mediaId` de ses photos, dans l'ordre où elles vont (10 au maximum) ;
+   - `brief` : « Carrousel Instagram de N slides, une page par slide, textes modifiables, dans mon identité de
+     marque », le ton (chaleureux, moderne, aéré, un seul mot mis en valeur par titre), « MARITCHU COMMUNITY MANAGER »
+     en haut de chaque slide, puis TOUS les textes exacts slide par slide (et quelle photo va sur quelle slide),
+     l'appel à l'action en bouton sur la dernière, et « N'ajoute pas de page vide ».
+   Puis `get-create-design-async-job` (respecte le délai d'attente indiqué) jusqu'à « completed ».
+5. **Vérifie** : `read-design` (`fields` : `design_content` et `thumbnails`, toutes les pages) : page blanche en trop,
+   texte manquant ou coupé, faute, mauvais format. Montre-lui les miniatures et donne-lui le lien (`edit_url`).
+6. **Retouches** : elle peut les faire elle-même dans Canva (clic sur le texte), ou te les demander : modifie le
+   design avec l'outil d'édition Canva (`edit-design-v2` ou `edit-design`, selon ce qui existe ; montre-lui le
+   résultat avant d'enregistrer).
+7. **Publier** : « Dans Canva : Partager › Télécharger (PNG), puis dans Instagram : + › Publication › choisis les
+   images dans l'ordre. » Elle peut aussi programmer depuis Canva.
 
 ## Si ça bloque
-- `CONNECT tunnel failed, response 403` sur www.canva.com : le réseau du studio ne l'autorise plus. Vérifier avec
-  `get_environment` que `www.canva.com` est dans les hôtes autorisés de l'environnement « montage-video » ; sinon le
-  rajouter avec `update_environment` (elle valide dans une fenêtre).
-- Les outils Canva n'existent pas dans la conversation : Canva n'est plus connecté. Lui dire : « Reconnecte Canva dans
-  les réglages de Claude (Connecteurs) », et lui envoyer quand même les images dans la conversation.
-- Dans tous les cas, ses images restent aussi rangées dans son dossier (Carrousels/ ou Stories/) : rien n'est perdu.
+- `quota_cooldown` ou autre refus de crédits : ses crédits IA Canva sont épuisés. Dis-le-lui simplement et propose
+  (à cocher) : « J'attends que mes crédits reviennent » / « Fais-moi les images avec ton outil cette fois » (alors
+  seulement, le moteur du kit en secours, voir `carrousel.md`).
+- Outils Canva absents : Canva n'est plus connecté → « Active Canva dans les réglages de Claude (Connecteurs). »
+- `CONNECT tunnel failed, response 403` sur www.canva.com (envoi des photos) : dans le studio cloud, vérifier avec
+  `get_environment` que `www.canva.com` est autorisé (sinon `update_environment`) ; dans une conversation Claude
+  classique, créer le design sans les photos et lui dire de les glisser dans Canva (Importations › Importer).
+- Ses carrousels ne sont pas gardés dans son dossier : ils vivent dans son Canva.

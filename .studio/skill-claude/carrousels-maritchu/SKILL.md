@@ -1,6 +1,6 @@
 ---
 name: carrousels-maritchu
-description: Fabrique les carrousels et les sets de stories Instagram de Maritchu (community manager freelance tourisme et outdoor), dans SA direction artistique (lin, bleu nuit, terracotta ; Fraunces, Open Sans, Caveat), en vraies images 1080 × 1350 prêtes à poster. Utilise ce skill dès qu'elle demande un carrousel, un post en plusieurs slides, des stories, un set de stories, ou de reprendre un carrousel vu sur les réseaux, même sans nommer le skill.
+description: Crée les carrousels et les sets de stories Instagram de Maritchu (community manager freelance tourisme et outdoor) directement dans son Canva, avec son kit de marque « Identité de marque » (ses polices et ses couleurs), en designs modifiables. Utilise ce skill dès qu'elle demande un carrousel, un post en plusieurs slides, des stories, un set de stories, ou de reprendre un carrousel vu sur les réseaux, même sans nommer le skill.
 ---
 
 # Les carrousels et les stories de Maritchu
@@ -34,6 +34,9 @@ un lieu, une activité…). » (choix : « Je t'envoie mes photos (Recommandé) 
 elle a déjà donné son sujet dans son message, pose cette question d'abord. Regarde chaque photo avant de la placer.
 
 ## Le déroulé d'un carrousel
+**Attention : la fabrication se fait dans Canva (partie « Canva » plus bas et reference/canva.md).** De ce qui suit,
+garde le sujet, les questions et l'écriture des textes ; les parties images, planches et 3 propositions ne servent
+qu'en secours.
 Suis [reference/guide-carrousel.md](reference/guide-carrousel.md) (son sujet, les réglages, les 3 propositions
 vraiment différentes, les retouches), et pour des stories [reference/guide-stories.md](reference/guide-stories.md),
 avec ces adaptations pour une conversation Claude :
@@ -49,28 +52,11 @@ avec ces adaptations pour une conversation Claude :
   puis dans Instagram : + › Publication › choisis-les dans l'ordre. »
 - La description du post : seulement si elle la veut (demande-lui).
 
-## Canva : TOUJOURS créer le fichier Canva (son choix, à ne jamais sauter)
-À chaque carrousel ou set de stories validé, en plus des images à télécharger, crée une version MODIFIABLE dans son
-Canva. Charge les outils Canva avec ToolSearch s'ils sont différés.
-1. **Essaie d'envoyer les images** (meilleur rendu) : `create-upload-url`, puis
-   `curl -sS -X POST -H "Content-Type: application/octet-stream" --data-binary @"<image>" "<uploadUrl>"` → `mediaId`.
-   Si l'envoi échoue (réseau de la conversation qui bloque canva.com, erreur 403, « host not allowed »…) : ne
-   t'arrête PAS, passe au 2 sans les images.
-2. **Crée le design dans tous les cas** : `create-design` avec `format` « Instagram Post (Portrait) » (carrousel) ou
-   « Instagram Story » (stories), `brand_kit_id` `kAHcgkhgWKw` (son kit « Maritchu CM »), `references` = les
-   `mediaId` si l'étape 1 a marché (sinon rien), et un `brief` complet : « Carrousel Instagram de N slides, une page
-   par slide, textes modifiables », ses couleurs (lin #F5F1EA fond, bleu brume #DCE5EA, bleu nuit #1F3A4D titres,
-   terracotta #B3693A accent/bouton, bleu ardoise #6B7F8C), ses polices (Fraunces très gras titres, Open Sans textes,
-   Caveat pour un mot écrit à la main), « MARITCHU COMMUNITY MANAGER » en haut de chaque slide, puis TOUS les textes
-   exacts slide par slide (et quelle photo va où, si elle en a), et « N'ajoute pas de page vide ».
-3. `get-create-design-async-job` (respecte le délai d'attente indiqué) jusqu'à « completed », puis donne-lui le lien :
-   « Ta version modifiable est dans ton Canva : [lien]. C'est Canva qui l'a créée : elle peut différer un peu de tes
-   images, retouche-la à ta main. » Si les images n'ont pas pu partir : « Tes photos n'ont pas pu y aller toutes
-   seules : glisse-les dans ton design Canva (Importations › Importer des fichiers). »
-4. Seuls cas où le fichier Canva ne peut pas se faire : Canva pas connecté (lui dire : « Active Canva dans Paramètres ›
-   Connecteurs ») ou crédits IA Canva épuisés (`quota_cooldown` : « Tes crédits IA Canva sont épuisés pour le moment,
-   je le ferai la prochaine fois »). Dis-le-lui toujours, ne le passe jamais sous silence.
-Détails : [reference/canva.md](reference/canva.md).
+## Canva : on crée TOUT dans Canva (son choix, 17/12/2026)
+Ses carrousels et ses stories se créent directement dans son Canva, avec son kit de marque « Identité de marque »
+(`kAE4APMlsz4`) : ses polices et ses couleurs viennent de ce kit. Suis [reference/canva.md](reference/canva.md) : il
+PASSE AVANT tout ce qui parle de fabriquer des images, de 3 propositions en images ou de planches. Le moteur
+(`outils/fabriquer.py`) ne sert plus qu'en secours, si ses crédits IA Canva sont épuisés ET qu'elle le demande.
 
 ## Ce qui fait un bon carrousel
 - Toujours SA DA, jamais une autre. On s'inspire, on ne copie jamais : sa structure, son sujet, ses mots.
@@ -78,4 +64,4 @@ Détails : [reference/canva.md](reference/canva.md).
 - Un message par slide, peu de texte. Un seul mot en Caveat (`*mot*`) par titre, un mot surligné (`[mot]`) par slide
   au maximum, le point final de couleur.
 - Ses phrases à elle : garde-les presque mot pour mot. Vérifie les dates et les faits qu'elle donne.
-- Formats : carrousel 1080 × 1350 (4:5) ; story 1080 × 1920.
+- Formats : carrousel « Instagram Post (Portrait) » (4:5) ; story « Instagram Story ».
