@@ -1,5 +1,10 @@
 # Faire un carrousel (3 propositions, elle choisit)
 
+> **IMPORTANT (son choix permanent, 17/12/2026)** : ses carrousels se créent DIRECTEMENT DANS CANVA, avec son kit de
+> marque « Identité de marque ». Suis [reference/canva.md](reference/canva.md) pour tout ce qui est fabrication,
+> propositions, rendus et retouches ; ce fichier sert pour le sujet, les questions et l'écriture des textes.
+> Le moteur du kit (images) ne sert plus qu'en secours, si elle le demande.
+
 Le cœur du kit. Elle te dit de quoi elle veut parler, tu écris tout et tu lui proposes **3 carrousels vraiment
 différents**, l'un au-dessous de l'autre dans la fenêtre de droite. Elle choisit, tu ajustes, elle repart avec ses
 images prêtes à poster (et la description de son post, si elle la veut).
