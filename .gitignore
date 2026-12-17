@@ -32,3 +32,6 @@ Montage/Vidéos finies/**/*.mp4
 # Paroles des mariés et des invités (privé) : jamais dans la mémoire du dossier
 Montage/En cours/mariage-severine-olivier/transcriptions/
 Montage/En cours/mariage-severine-olivier/son/
+Montage/En cours/*/plans*/
+Montage/En cours/*/*_ap.png
+Montage/En cours/*/filtre*.txt
