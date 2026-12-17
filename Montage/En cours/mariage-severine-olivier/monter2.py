@@ -69,12 +69,12 @@ BLOCS = [
         ("IMG_7114", 10.0, 2.8, "coupe"), ("MVI_4375", 40.0, 0, "coupe"),
     ]),
     dict(nom="voeux", musique_depuis=M_INTRO_FIN, boucle=(M_CALME, M_FETE), avance=3.5, fin_silence=5.5,
-         intro=("MVI_4375", 17.0, "fondu"), queue=("MVI_4380", 19.5, "fondu"),     # on lui passe la bague
+         intro=("IMG_7128", 4.0, "fondu"), queue=("MVI_4380", 19.5, "fondu"),     # on lui passe la bague
          # (vidéo, début, fin, [plans posés par-dessus : "S" = on voit la personne qui parle])
          # option : {"gap": silence avant, "sauts": [(début, fin)] passages retirés,
          #           "amb": volume = son d'ambiance, "muet": image seule}
          # plan posé par-dessus : (vidéo, début[, durée imposée])
-         voix=[[("MVI_4376", 1.5, 7.4, ["S"], {"muet": True}),                             # elle dit oui (sans le son)
+         voix=[[("MVI_4376", 1.5, 7.6, ["S"]),                                             # elle dit oui
                 ("MVI_4376", 9.75, 27.2, [("MVI_4383", 0.5, 5.0), "S"],                    # le oui d'Olivier
                  {"gap": 0.3, "sauts": [(10.75, 12.95)]}),
                 ("MVI_4376", 43.5, 49.5, ["S"], {"gap": 0.2, "amb": 0.6})],                # applaudissements
@@ -83,7 +83,7 @@ BLOCS = [
                  {"gap": 3.0, "sauts": [(79.95, 82.6)]}),
                 ("MVI_4378", 84.94, 98.1, [("MVI_4382", 23.0), "S", ("MVI_4380", 25.0), ("MVI_4375", 52.0), "S"],
                  {"gap": 0.0})],
-               [("MVI_4379", 22.3, 29.4, ["S", ("IMG_7118", 11.0)], {"gap": 0.8}),       # Olivier
+               [("MVI_4379", 24.1, 29.4, ["S", ("IMG_7118", 11.0)], {"gap": 0.8}),       # Olivier
                 ("MVI_4379", 50.35, 62.3, ["S", ("MVI_4380", 7.0)])]]),
     dict(nom="fete", musique=[(M_FETE, M_FIN)], caler=True, plans=[
         ("MVI_4386", 9.0, 3.7, "flash", "amb:0.35"), ("MVI_4387", 3.0, 2.3, "coupe", "amb:0.3"),
@@ -92,15 +92,15 @@ BLOCS = [
         ("MVI_4398", 28.0, 2.8, "coupe", "amb:0.25"), ("MVI_4395", 1.5, 2.8, "glisse"),
         ("MVI_4399", 2.0, 2.3, "coupe"), ("MVI_4400", 14.0, 2.8, "coupe"),
         ("MVI_4400", 24.5, 2.8, "coupe"), ("DJI_0201", 5.0, 2.8, "glisse_d"), 
-        ("MVI_4401", 7.0, 2.3, "flou"), ("MVI_4402", 2.0, 1.9, "coupe"),
+        ("MVI_4401", 7.0, 2.3, "flou"), ("IMG_7133", 5.0, 1.9, "coupe"),
         ("MVI_4405", 4.0, 2.3, "flash", "amb:0.3"), ("MVI_4405", 12.0, 2.3, "coupe"),
         ("MVI_4405", 20.0, 2.3, "coupe"), ("MVI_4405", 80.0, 2.3, "coupe"),
-        ("MVI_4410", 27.0, 2.3, "glisse"), ("MVI_4408", 6.0, 2.3, "coupe"),
+        ("MVI_4410", 27.0, 2.3, "glisse"), ("IMG_7130", 36.0, 2.3, "coupe"),
         ("MVI_4405", 44.0, 1.9, "coupe"), ("MVI_4406", 15.0, 2.3, "coupe"),
         ("MVI_4414", 22.0, 2.8, "zoom", "amb:0.25"), ("MVI_4417", 0.5, 2.3, "coupe"), ("MVI_4407", 2.0, 0, "coupe"),
     ]),
     dict(nom="maxime", boucle=(M_CALME, M_FETE), avance=3.0, fin_silence=5.0,
-         intro=("MVI_4413", 91.5, "noir"), queue=("MVI_4413", 163.0, "fondu"),
+         intro=("MVI_4407", 3.9, "coupe"), queue=("MVI_4413", 163.0, "fondu"),
          ambiance=[("MVI_4413", 157.5, 166.0, 0.5)],
          voix=[[("MVI_4413", 94.5, 108.0, ["S", ("MVI_4413", 44.0), ("MVI_4413", 106.0)]),
                 ("MVI_4413", 127.95, 135.45, ["S", ("MVI_4413", 114.0)]),
