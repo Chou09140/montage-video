@@ -1,0 +1,21 @@
+Ouvrir le film dans DaVinci Resolve
+
+1. Mets ce dossier « Pour DaVinci Resolve » DANS ton dossier « Mariage Séverine et Olivier »
+   (celui qui contient tes vidéos MVI_..., les dossiers drone, musique et ajouts).
+2. Dans DaVinci Resolve : Fichier > Importer > Timeline, puis choisis
+   « Film mariage Séverine et Olivier.fcpxml ».
+3. Les plans apparaissent en rouge (hors ligne) : sélectionne-les tous dans le Media Pool,
+   clic droit > Relier les médias (Relink), puis choisis ton dossier « Mariage Séverine et Olivier ».
+
+Les pistes :
+- Vidéo 1 : le film, plan par plan, avec les fondus.
+- Vidéo 2 : les textes (titre, « C'est toi, c'est moi, c'est nous. », supplément, générique).
+- Vidéo 3 : Olivier en surimpression au début (mets son opacité à 70 %).
+- Son 1 : les voix. Son 2 : les ambiances. Son 3 : les bruitages. Son 4 et 5 : la musique.
+
+À refaire dans Resolve (ça ne passe pas tout seul) :
+- les couleurs : applique le fichier boheme-sauge-dore.cube (LUT) sur tous les plans ;
+- la stabilisation des plans qui bougent ;
+- le ralenti des plans drone (vitesse 83 %) ;
+- la baisse de la musique sous les voix, et les fondus de la musique ;
+- l'apparition en fondu des textes et le défilement du générique.

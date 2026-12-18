@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.8">
+<resources>
+<format id="f1" frameDuration="1/25s" width="1920" height="1080"/>
+<format id="f2" frameDuration="1001/30000s" width="3840" height="2160"/>
+<asset id="a1" name="DJI_0206" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/drone/DJI_0206.MP4" duration="539539/30000s" hasVideo="1" format="f2"/>
+<asset id="a2" name="DJI_0197" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/drone/DJI_0197.MP4" duration="1260259/30000s" hasVideo="1" format="f2"/>
+<asset id="a3" name="MVI_4395" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4395.MOV" duration="494/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a4" name="DJI_0198" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/drone/DJI_0198.MP4" duration="509509/30000s" hasVideo="1" format="f2"/>
+<asset id="a5" name="MVI_4369" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4369.MOV" duration="2s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a6" name="MVI_4370" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4370.MOV" duration="21s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a7" name="MVI_4373" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4373.MOV" duration="284/5s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a8" name="MVI_4371" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4371.MOV" duration="171/5s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a9" name="MVI_4372" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4372.MOV" duration="614/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<format id="f3" frameDuration="1/30s" width="1920" height="1080"/>
+<asset id="a10" name="IMG_7113" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7113.MOV" duration="133/5s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a11" name="IMG_7114" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7114.MOV" duration="899/30s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a12" name="IMG_7115" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7115.MOV" duration="87/10s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a13" name="IMG_7116" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7116.MOV" duration="296/15s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a14" name="MVI_4376" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4376.MOV" duration="1674/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a15" name="MVI_4383" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4383.MOV" duration="29/5s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a16" name="MVI_4378" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4378.MOV" duration="3228/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a17" name="MVI_4398" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4398.MOV" duration="1248/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a18" name="MVI_4393" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4393.MOV" duration="542/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a19" name="DJI_0202" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/drone/DJI_0202.MP4" duration="1080079/30000s" hasVideo="1" format="f2"/>
+<asset id="a20" name="IMG_7119" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7119.MOV" duration="253/10s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a21" name="IMG_7118" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7118.MOV" duration="1112/15s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a22" name="MVI_4379" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4379.MOV" duration="1863/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a23" name="MVI_4380" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4380.MOV" duration="2196/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a24" name="DJI_20260905_170657_136_video" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/DJI_20260905_170657_136_video.MP4" duration="314/15s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="44100"/>
+<asset id="a25" name="MVI_4386" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4386.MOV" duration="483/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a26" name="MVI_4387" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4387.MOV" duration="46/5s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a27" name="MVI_4385" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4385.MOV" duration="261/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a28" name="DJI_0199" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/drone/DJI_0199.MP4" duration="1290289/30000s" hasVideo="1" format="f2"/>
+<asset id="a29" name="MVI_4389" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4389.MOV" duration="429/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a30" name="MVI_4399" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4399.MOV" duration="274/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a31" name="MVI_4400" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4400.MOV" duration="716/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a32" name="DJI_0201" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/drone/DJI_0201.MP4" duration="899899/30000s" hasVideo="1" format="f2"/>
+<asset id="a33" name="MVI_4401" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4401.MOV" duration="276/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a34" name="IMG_7133" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7133.MOV" duration="464/15s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a35" name="MVI_4405" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4405.MOV" duration="3976/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a36" name="MVI_4410" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4410.MOV" duration="1816/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a37" name="IMG_7130" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7130.MOV" duration="563/10s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a38" name="IMG_7132" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_7132.MOV" duration="448/15s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a39" name="MVI_4406" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4406.MOV" duration="638/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a40" name="MVI_4414" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4414.MOV" duration="741/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a41" name="MVI_4417" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4417.MOV" duration="114/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a42" name="MVI_4407" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4407.MOV" duration="1009/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a43" name="MVI_4413" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4413.MOV" duration="4472/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a44" name="MVI_4420" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4420.MOV" duration="282/5s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a45" name="MVI_4421" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4421.MOV" duration="1147/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a46" name="MVI_4419" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/MVI_4419.MOV" duration="337/25s" hasVideo="1" format="f1" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a47" name="DJI_0204" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/drone/DJI_0204.MP4" duration="607607/7500s" hasVideo="1" format="f2"/>
+<asset id="a48" name="IMG_8411" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/ajouts/IMG_8411.MOV" duration="2737/30s" hasVideo="1" format="f3" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<format id="f4" name="FFVideoFormatRateUndefined" width="1920" height="1080"/>
+<asset id="a49" name="titre2" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/Pour%20DaVinci%20Resolve/titre2.png" duration="0s" hasVideo="1" format="f4"/>
+<asset id="a50" name="fin2" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/Pour%20DaVinci%20Resolve/fin2.png" duration="0s" hasVideo="1" format="f4"/>
+<asset id="a51" name="bonus2" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/Pour%20DaVinci%20Resolve/bonus2.png" duration="0s" hasVideo="1" format="f4"/>
+<format id="f5" name="FFVideoFormatRateUndefined" width="1920" height="2074"/>
+<asset id="a52" name="generique2" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/Pour%20DaVinci%20Resolve/generique2.png" duration="0s" hasVideo="1" format="f5"/>
+<asset id="a53" name="swoosh" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/Pour%20DaVinci%20Resolve/swoosh.mp3" duration="26/25s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"/>
+<asset id="a54" name="Aleksey Chistilin - Pictures from the Past" start="0s" src="file:///A%20relier/Mariage%20S%C3%A9verine%20et%20Olivier/musique/Aleksey%20Chistilin%20-%20Pictures%20from%20the%20Past.mp3" duration="5023/25s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="44100"/>
+</resources>
+<library>
+<event name="Mariage Séverine et Olivier">
+<project name="Film mariage Séverine et Olivier">
+<sequence format="f1" duration="9909/25s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+<spine>
+<gap name="Film" offset="0s" start="0s" duration="9909/25s">
+<spine lane="1" offset="0s">
+<asset-clip ref="a1" name="DJI_0206" offset="0s" start="1001/2000s" duration="178/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="169/25s" duration="18/25s"/>
+<asset-clip ref="a2" name="DJI_0197" offset="178/25s" start="1001/75s" duration="14/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="239/25s" duration="18/25s"/>
+<asset-clip ref="a3" name="MVI_4395" offset="248/25s" start="309/25s" duration="14/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="309/25s" duration="18/25s"/>
+<asset-clip ref="a4" name="DJI_0198" offset="318/25s" start="281281/30000s" duration="73/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Dissolve" offset="77/5s" duration="12/25s"/>
+<asset-clip ref="a5" name="MVI_4369" offset="391/25s" start="6/25s" duration="8/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a6" name="MVI_4370" offset="431/25s" start="4s" duration="64/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="488/25s" duration="14/25s"/>
+<asset-clip ref="a7" name="MVI_4373" offset="99/5s" start="82/25s" duration="67/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a7" name="MVI_4373" offset="562/25s" start="526/25s" duration="14/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a8" name="MVI_4371" offset="632/25s" start="188/25s" duration="14/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a9" name="MVI_4372" offset="702/25s" start="19s" duration="58/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a7" name="MVI_4373" offset="152/5s" start="30s" duration="71/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a8" name="MVI_4371" offset="831/25s" start="464/25s" duration="61/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="883/25s" duration="18/25s"/>
+<asset-clip ref="a7" name="MVI_4373" offset="892/25s" start="1159/25s" duration="16/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a10" name="IMG_7113" offset="972/25s" start="31/30s" duration="68/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a11" name="IMG_7114" offset="208/5s" start="10s" duration="14/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a12" name="IMG_7115" offset="222/5s" start="5/2s" duration="22/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="1211/25s" duration="18/25s"/>
+<asset-clip ref="a13" name="IMG_7116" offset="244/5s" start="8/3s" duration="88/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="1299/25s" duration="18/25s"/>
+<asset-clip ref="a14" name="MVI_4376" offset="1308/25s" start="29/25s" duration="32/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="1459/25s" duration="18/25s"/>
+<asset-clip ref="a15" name="MVI_4383" offset="1468/25s" start="9/25s" duration="5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="1584/25s" duration="18/25s"/>
+<asset-clip ref="a14" name="MVI_4376" offset="1593/25s" start="83/5s" duration="261/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="369/5s" duration="18/25s"/>
+<asset-clip ref="a14" name="MVI_4376" offset="1854/25s" start="1079/25s" duration="38/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="407/5s" duration="18/25s"/>
+<asset-clip ref="a16" name="MVI_4378" offset="2044/25s" start="582/25s" duration="139/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2174/25s" duration="18/25s"/>
+<asset-clip ref="a17" name="MVI_4398" offset="2183/25s" start="366/25s" duration="181/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="471/5s" duration="18/25s"/>
+<asset-clip ref="a18" name="MVI_4393" offset="2364/25s" start="92/25s" duration="81/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2436/25s" duration="18/25s"/>
+<asset-clip ref="a16" name="MVI_4378" offset="489/5s" start="379/5s" duration="21/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2541/25s" duration="18/25s"/>
+<asset-clip ref="a19" name="DJI_0202" offset="102s" start="121121/7500s" duration="58/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2599/25s" duration="18/25s"/>
+<asset-clip ref="a16" name="MVI_4378" offset="2608/25s" start="2174/25s" duration="77/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2676/25s" duration="18/25s"/>
+<asset-clip ref="a20" name="IMG_7119" offset="537/5s" start="32/3s" duration="58/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2734/25s" duration="18/25s"/>
+<asset-clip ref="a21" name="IMG_7118" offset="2743/25s" start="179/3s" duration="59/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2793/25s" duration="18/25s"/>
+<asset-clip ref="a16" name="MVI_4378" offset="2802/25s" start="2368/25s" duration="97/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="578/5s" duration="18/25s"/>
+<asset-clip ref="a22" name="MVI_4379" offset="2899/25s" start="594/25s" duration="74/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="2964/25s" duration="18/25s"/>
+<asset-clip ref="a21" name="IMG_7118" offset="2973/25s" start="32/3s" duration="71/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="607/5s" duration="18/25s"/>
+<asset-clip ref="a22" name="MVI_4379" offset="3044/25s" start="50s" duration="168/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="3203/25s" duration="18/25s"/>
+<asset-clip ref="a23" name="MVI_4380" offset="3212/25s" start="166/25s" duration="138/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="3341/25s" duration="18/25s"/>
+<asset-clip ref="a24" name="DJI_20260905_170657_136_video" offset="134s" start="20/3s" duration="136/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Dissolve" offset="696/5s" duration="12/25s"/>
+<asset-clip ref="a25" name="MVI_4386" offset="3486/25s" start="231/25s" duration="88/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a26" name="MVI_4387" offset="3574/25s" start="76/25s" duration="58/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a27" name="MVI_4385" offset="3632/25s" start="196/25s" duration="52/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="3678/25s" duration="12/25s"/>
+<asset-clip ref="a28" name="DJI_0199" offset="3684/25s" start="151151/5000s" duration="77/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a29" name="MVI_4389" offset="3761/25s" start="76/25s" duration="59/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a17" name="MVI_4398" offset="764/5s" start="701/25s" duration="64/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="3877/25s" duration="14/25s"/>
+<asset-clip ref="a3" name="MVI_4395" offset="3884/25s" start="44/25s" duration="64/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a30" name="MVI_4399" offset="3948/25s" start="2s" duration="12/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a31" name="MVI_4400" offset="4008/25s" start="351/25s" duration="14/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a31" name="MVI_4400" offset="4078/25s" start="614/25s" duration="63/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="4134/25s" duration="14/25s"/>
+<asset-clip ref="a32" name="DJI_0201" offset="4141/25s" start="79079/15000s" duration="57/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="4189/25s" duration="18/25s"/>
+<asset-clip ref="a33" name="MVI_4401" offset="4198/25s" start="184/25s" duration="44/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a34" name="IMG_7133" offset="4242/25s" start="151/30s" duration="8/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Dissolve" offset="4276/25s" duration="12/25s"/>
+<asset-clip ref="a35" name="MVI_4405" offset="4282/25s" start="106/25s" duration="53/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a35" name="MVI_4405" offset="867/5s" start="301/25s" duration="59/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a35" name="MVI_4405" offset="4394/25s" start="501/25s" duration="59/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a35" name="MVI_4405" offset="4453/25s" start="2001/25s" duration="52/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="4498/25s" duration="14/25s"/>
+<asset-clip ref="a36" name="MVI_4410" offset="901/5s" start="682/25s" duration="53/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a37" name="IMG_7130" offset="4558/25s" start="1081/30s" duration="58/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a38" name="IMG_7132" offset="4616/25s" start="12s" duration="46/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a39" name="MVI_4406" offset="4662/25s" start="15s" duration="54/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="942/5s" duration="12/25s"/>
+<asset-clip ref="a40" name="MVI_4414" offset="4716/25s" start="556/25s" duration="64/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a41" name="MVI_4417" offset="956/5s" start="12/25s" duration="12/5s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a42" name="MVI_4407" offset="968/5s" start="51/25s" duration="46/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a42" name="MVI_4407" offset="4886/25s" start="98/25s" duration="67/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="4944/25s" duration="18/25s"/>
+<asset-clip ref="a43" name="MVI_4413" offset="4953/25s" start="2354/25s" duration="133/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5077/25s" duration="18/25s"/>
+<asset-clip ref="a43" name="MVI_4413" offset="5086/25s" start="1092/25s" duration="102/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5179/25s" duration="18/25s"/>
+<asset-clip ref="a43" name="MVI_4413" offset="5188/25s" start="2642/25s" duration="23/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5294/25s" duration="18/25s"/>
+<asset-clip ref="a43" name="MVI_4413" offset="5303/25s" start="638/5s" duration="106/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="216s" duration="18/25s"/>
+<asset-clip ref="a43" name="MVI_4413" offset="5409/25s" start="2842/25s" duration="94/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5494/25s" duration="18/25s"/>
+<asset-clip ref="a43" name="MVI_4413" offset="5503/25s" start="778/5s" duration="46/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="1108/5s" duration="18/25s"/>
+<asset-clip ref="a43" name="MVI_4413" offset="5549/25s" start="4066/25s" duration="117/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Dissolve" offset="1132/5s" duration="12/25s"/>
+<asset-clip ref="a44" name="MVI_4420" offset="5666/25s" start="481/25s" duration="81/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5738/25s" duration="18/25s"/>
+<asset-clip ref="a45" name="MVI_4421" offset="5747/25s" start="659/25s" duration="14/5s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5808/25s" duration="18/25s"/>
+<asset-clip ref="a44" name="MVI_4420" offset="5817/25s" start="1259/25s" duration="69/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5877/25s" duration="18/25s"/>
+<asset-clip ref="a46" name="MVI_4419" offset="5886/25s" start="59/25s" duration="47/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="5924/25s" duration="18/25s"/>
+<asset-clip ref="a45" name="MVI_4421" offset="5933/25s" start="859/25s" duration="71/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="1199/5s" duration="18/25s"/>
+<asset-clip ref="a45" name="MVI_4421" offset="6004/25s" start="1059/25s" duration="63/25s" srcEnable="video" tcFormat="NDF"/>
+<transition name="Cross Dissolve" offset="6052/25s" duration="6/5s"/>
+<asset-clip ref="a47" name="DJI_0204" offset="6067/25s" start="833833/15000s" duration="61/5s" srcEnable="video" tcFormat="NDF"/>
+<gap name="Texte du supplément" offset="6372/25s" start="0s" duration="138/25s"/>
+<asset-clip ref="a48" name="Coulisses" offset="1302/5s" start="0s" duration="2281/25s" tcFormat="NDF"/>
+<gap name="Générique" offset="8791/25s" start="0s" duration="1118/25s"/>
+</spine>
+<video ref="a49" name="titre2" lane="2" offset="9/5s" start="0s" duration="31/5s"/>
+<video ref="a50" name="fin2" lane="2" offset="6102/25s" start="0s" duration="54/5s"/>
+<video ref="a51" name="bonus2" lane="2" offset="6372/25s" start="0s" duration="138/25s"/>
+<video ref="a52" name="generique2" lane="2" offset="8791/25s" start="0s" duration="1118/25s"/>
+<asset-clip ref="a22" name="Voix MVI_4379" lane="-1" offset="23s" start="0s" duration="302/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a14" name="Voix MVI_4376" lane="-1" offset="1316/25s" start="38/25s" duration="152/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a14" name="Voix MVI_4376" lane="-1" offset="1476/25s" start="244/25s" duration="1s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a14" name="Voix MVI_4376" lane="-1" offset="1501/25s" start="324/25s" duration="356/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a16" name="Voix MVI_4378" lane="-1" offset="2053/25s" start="118/5s" duration="49/5s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a16" name="Voix MVI_4378" lane="-1" offset="2373/25s" start="1822/25s" duration="176/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a16" name="Voix MVI_4378" lane="-1" offset="2549/25s" start="413/5s" duration="9/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a16" name="Voix MVI_4378" lane="-1" offset="2558/25s" start="2124/25s" duration="329/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a22" name="Voix MVI_4379" lane="-1" offset="2907/25s" start="602/25s" duration="132/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a22" name="Voix MVI_4379" lane="-1" offset="3052/25s" start="1259/25s" duration="299/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a43" name="Voix MVI_4413" lane="-1" offset="4961/25s" start="2362/25s" duration="338/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a43" name="Voix MVI_4413" lane="-1" offset="5311/25s" start="3199/25s" duration="188/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a43" name="Voix MVI_4413" lane="-1" offset="5511/25s" start="3899/25s" duration="39/25s" srcEnable="audio" tcFormat="NDF"/>
+<asset-clip ref="a22" name="Surimpression MVI_4379" lane="3" offset="23s" start="0s" duration="302/25s" srcEnable="video" tcFormat="NDF"/>
+<asset-clip ref="a14" name="Ambiance MVI_4376" lane="-2" offset="1863/25s" start="1088/25s" duration="6s" srcEnable="audio" tcFormat="NDF"><adjust-volume amount="-4.4dB"/></asset-clip>
+<asset-clip ref="a25" name="Ambiance MVI_4386" lane="-2" offset="696/5s" start="9s" duration="94/25s" srcEnable="audio" tcFormat="NDF"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a26" name="Ambiance MVI_4387" lane="-2" offset="3573/25s" start="3s" duration="12/5s" srcEnable="audio" tcFormat="NDF"><adjust-volume amount="-10.5dB"/></asset-clip>
+<asset-clip ref="a17" name="Ambiance MVI_4398" lane="-2" offset="3819/25s" start="28s" duration="72/25s" srcEnable="audio" tcFormat="NDF"><adjust-volume amount="-12.0dB"/></asset-clip>
+<asset-clip ref="a35" name="Ambiance MVI_4405" lane="-2" offset="4276/25s" start="4s" duration="12/5s" srcEnable="audio" tcFormat="NDF"><adjust-volume amount="-10.5dB"/></asset-clip>
+<asset-clip ref="a40" name="Ambiance MVI_4414" lane="-2" offset="942/5s" start="22s" duration="71/25s" srcEnable="audio" tcFormat="NDF"><adjust-volume amount="-12.0dB"/></asset-clip>
+<asset-clip ref="a43" name="Ambiance MVI_4413" lane="-2" offset="5557/25s" start="3938/25s" duration="212/25s" srcEnable="audio" tcFormat="NDF"><adjust-volume amount="-6.0dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="378/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="482/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="3474/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="3672/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="3871/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="4128/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="4269/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="4492/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="4704/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a53" name="Swoosh" lane="-3" offset="5653/25s" start="0s" duration="26/25s"><adjust-volume amount="-9.1dB"/></asset-clip>
+<asset-clip ref="a54" name="Musique 1" lane="-4" offset="0s" start="0s" duration="1229/25s"/>
+<asset-clip ref="a54" name="Musique 2" lane="-5" offset="1199/25s" start="1199/25s" duration="1531/25s"/>
+<asset-clip ref="a54" name="Musique 3" lane="-4" offset="108s" start="1866/25s" duration="793/25s"/>
+<asset-clip ref="a54" name="Musique 4" lane="-5" offset="3462/25s" start="108s" duration="1424/25s"/>
+<asset-clip ref="a54" name="Musique 5" lane="-4" offset="4856/25s" start="1866/25s" duration="816/25s"/>
+<asset-clip ref="a54" name="Musique 6" lane="-5" offset="5642/25s" start="4093/25s" duration="146/5s"/>
+<asset-clip ref="a54" name="Musique du générique" lane="-4" offset="8791/25s" start="0s" duration="1118/25s"/>
+</gap>
+</spine>
+</sequence>
+</project>
+</event>
+</library>
+</fcpxml>
