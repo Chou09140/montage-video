@@ -73,7 +73,7 @@ BLOCS = [
         ("IMG_7114", 10.0, 2.8, "coupe"), ("IMG_7115", 2.5, 0, "coupe"),
     ]),
     dict(nom="voeux", musique_depuis=M_INTRO_FIN, boucle=(M_CALME, M_FETE), avance=3.5, fin_silence=5.5,
-         intro=("IMG_7128", 4.0, "fondu"), queue=("OSMO_170657", 7.0, "fondu"),    # les mariés ensemble, dehors
+         intro=("IMG_7116", 3.0, "fondu"), queue=("OSMO_170657", 7.0, "fondu"),    # les mariés ensemble, dehors
          # (vidéo, début, fin, [plans posés par-dessus : "S" = on voit la personne qui parle])
          # option : {"gap": silence avant, "sauts": [(début, fin)] passages retirés,
          #           "amb": volume = son d'ambiance, "muet": image seule}
@@ -85,7 +85,7 @@ BLOCS = [
                [("MVI_4378", 23.6, 33.4, ["S", ("MVI_4398", 15.0)]),                        # Séverine
                 ("MVI_4378", 72.9, 82.965, [("MVI_4393", 4.0), "S"],
                  {"gap": 3.0, "sauts": [(79.95, 82.6)]}),
-                ("MVI_4378", 84.94, 98.1, [("MVI_4382", 23.0), "S", ("IMG_7119", 11.0), ("IMG_7118", 60.0), "S"],
+                ("MVI_4378", 84.94, 98.1, [("DJI_0202", 13.0), "S", ("IMG_7119", 11.0), ("IMG_7118", 60.0), "S"],
                  {"gap": 0.0})],
                [("MVI_4379", 24.1, 29.4, ["S", ("IMG_7118", 11.0)], {"gap": 0.8}),       # Olivier
                 ("MVI_4379", 50.35, 62.3, ["S", ("MVI_4380", 7.0)])]]),
