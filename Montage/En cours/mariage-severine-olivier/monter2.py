@@ -16,6 +16,8 @@ POL = ".studio/skill-claude/carrousels-maritchu/polices"
 APERCU = "--apercu" in sys.argv
 W, H = (960, 540) if APERCU else (1920, 1080)
 FPS = 25
+BONUS = f"{BRUT}/ajouts/IMG_8411.MOV"   # les coulisses, après le film
+CARTON = 5.5                            # durée du texte avant le bonus
 XF_MUS = 1.2  # fondu entre deux morceaux de musique
 
 # Transitions : (type xfade, durée, bruitage)
@@ -311,6 +313,10 @@ def main():
     texte_png(fin, [([("C'est toi, c'est moi, c'est ", "Fraunces-400-italique.ttf", 96),
                       ("nous.", "Caveat-500.ttf", 128)], 580)])
 
+    carton = f"{TRAV}/bonus2{suf}.png"
+    texte_png(carton, [([("Vous pensiez que c'était terminé ?", "Fraunces-400-italique.ttf", 84)], 500),
+                       ([("Voici un petit supplément pour votre plaisir visuel", "Caveat-500.ttf", 100)], 640)])
+
     args = ["ffmpeg", "-nostdin", "-y", "-loglevel", "error"]
     for f in fichiers:
         args += ["-i", f]
@@ -338,7 +344,7 @@ def main():
     fc.append(f"[{n}:v]format=rgba,fade=t=in:st=1.8:d=1.5:alpha=1,fade=t=out:st=6.4:d=1.4:alpha=1,trim=0:8[ti]")
     fc.append(f"[{n + 1}:v]format=rgba,fade=t=in:st={t_fin0:.2f}:d=1.5:alpha=1,"
               f"fade=t=out:st={total - 2.6:.2f}:d=1.6:alpha=1,trim=0:{total:.2f}[tf]")
-    fc.append("[film][ti]overlay=0:0:eof_action=pass[f1];[f1][tf]overlay=0:0:eof_action=pass,format=yuv420p[v]")
+    fc.append(f"[film][ti]overlay=0:0:eof_action=pass[f1];[f1][tf]overlay=0:0:eof_action=pass,format=yuv420p,trim=duration={total:.3f}[v0]")
 
     # --- son ---
     k = n + 2 + len(surimp)
@@ -383,7 +389,24 @@ def main():
                   f"apad[sx{j}]")
         etiq.append(f"[sx{j}]"); k += 1
     fc.append(f"[mu]{''.join(etiq)}amix=inputs={1 + len(etiq)}:normalize=0:duration=first,"
-              f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+              f"atrim=0:{total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11[a0]")
+    # --- bonus : un texte, puis les coulisses avec leur son ---
+    bd = duree(BONUS)
+    args += ["-f", "lavfi", "-i", f"color=c=0x141816:s={W}x{H}:r={FPS}:d={CARTON}", "-loop", "1", "-t", f"{CARTON}",
+             "-i", carton, "-i", BONUS]
+    kc, kt, kb = k, k + 1, k + 2
+    fc.append(f"[{kt}:v]format=rgba,fade=t=in:st=0.4:d=1.0:alpha=1,fade=t=out:st={CARTON - 1.2}:d=1.0:alpha=1[ct]")
+    fc.append(f"[{kc}:v][ct]overlay=0:0,setsar=1,format=yuv420p[cv]")
+    fc.append(f"[{kb}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"
+              f"format=yuv420p,trim=duration={bd:.3f},setpts=PTS-STARTPTS,fade=t=in:d=0.6,"
+              f"fade=t=out:st={bd - 1.5:.3f}:d=1.5[bv]")
+    fc.append(f"anullsrc=r=48000:cl=stereo,atrim=0:{CARTON}[ca]")
+    fc.append(f"[{kb}:a]aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5,"
+              f"aformat=sample_rates=48000,atrim=0:{bd:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,"
+              f"afade=t=out:st={bd - 1.5:.3f}:d=1.5[ba]")
+    fc.append("[v0]setsar=1[v1];[a0]aformat=sample_rates=48000:channel_layouts=stereo[a1]")
+    fc.append("[v1][a1][cv][ca][bv][ba]concat=n=3:v=1:a=1[v][a]")
+    total_film, total = total, total + CARTON + bd
     with open(f"{TRAV}/filtre2.txt", "w") as fh:
         fh.write(";\n".join(fc))
     sortie = (f"{TRAV}/apercu-mariage-v2.mp4" if APERCU
