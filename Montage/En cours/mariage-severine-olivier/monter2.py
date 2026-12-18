@@ -68,7 +68,7 @@ BLOCS = [
         ("MVI_4373", 3.0, 2.8, "glisse"), ("MVI_4373", 21.0, 2.8, "coupe"), ("MVI_4371", 7.5, 2.8, "coupe"),
         ("MVI_4372", 19.0, 2.3, "coupe"), ("MVI_4373", 30.0, 2.8, "coupe"),
         ("MVI_4371", 18.5, 2.8, "coupe"), ("MVI_4373", 46.0, 3.7, "flou"), ("IMG_7113", 1.0, 2.8, "coupe"),
-        ("IMG_7114", 10.0, 2.8, "coupe"), ("MVI_4375", 40.0, 0, "coupe"),
+        ("IMG_7114", 10.0, 2.8, "coupe"), ("IMG_7115", 2.5, 0, "coupe"),
     ]),
     dict(nom="voeux", musique_depuis=M_INTRO_FIN, boucle=(M_CALME, M_FETE), avance=3.5, fin_silence=5.5,
          intro=("IMG_7128", 4.0, "fondu"), queue=("OSMO_170657", 7.0, "fondu"),    # les mariés ensemble, dehors
