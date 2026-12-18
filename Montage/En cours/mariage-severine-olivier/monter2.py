@@ -288,6 +288,69 @@ def texte_png(chemin, lignes):
         final = final.resize((W, H), Image.LANCZOS)
     final.save(chemin)
 
+# ---------------------------------------------------------------- générique de fin (texte qui défile)
+GENERIQUE = [
+    ("titre", "Réalisation et montage"),
+    ("signe", "Par Pequous et Maritchu"),
+    ("blanc", 120),
+    ("texte", "Nous tenions à remercier l’ensemble des invités pour ces merveilleux instants partagés aux côtés des mariés."),
+    ("texte", "Nous espérons que ces quelques images vous auront permis de revivre cette magnifique journée et "
+              "qu’elles retranscrivent au mieux les émotions, les rires et les souvenirs que nous avons créés ensemble."),
+    ("texte", "Nous vous souhaitons à tous une vie remplie d’amour, de bonheur et de moments aussi précieux que "
+              "ceux que nous avons vécus."),
+    ("texte", "Et surtout, un immense merci à nos mariés pour leur accueil, leur joie de vivre et pour nous avoir "
+              "permis d’être les témoins de leur amour."),
+    ("texte", "Que cette belle aventure à deux ne cesse jamais de s’écrire."),
+    ("texte", "Merci pour ces souvenirs qui resteront à jamais gravés dans nos cœurs."),
+    ("blanc", 90),
+    ("aime", "On vous aime."),
+    ("blanc", 30),
+    ("signe", "Pequous & Maritchu"),
+]
+
+def generique_png(chemin):
+    """Dessine tout le générique sur une grande bande transparente ; renvoie (hauteur, y du dernier bloc)."""
+    LIN, TERRA = (245, 241, 234, 255), (179, 105, 58, 255)
+    f = lambda nom, t: ImageFont.truetype(f"{POL}/{nom}", t)
+    styles = {"titre": (f("Fraunces-600.ttf", 64), 90), "signe": (f("Caveat-500.ttf", 84), 110),
+              "texte": (f("OpenSans-400.ttf", 44), 70), "aime": (f("Fraunces-600-italique.ttf", 76), 100)}
+    coeur = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 70)
+    mesure = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    lignes, y = [], 0
+    for genre, val in GENERIQUE:
+        if genre == "blanc":
+            y += val; continue
+        police, pas = styles[genre]
+        mots, cour = val.split(), ""
+        morceaux = []
+        for m in mots:  # retour à la ligne à 1200 px
+            essai = (cour + " " + m).strip()
+            if genre == "texte" and mesure.textlength(essai, font=police) > 1200:
+                morceaux.append(cour); cour = m
+            else:
+                cour = essai
+        morceaux.append(cour)
+        for mo in morceaux:
+            lignes.append((genre, mo, police, y)); y += pas
+        if genre == "texte":
+            y += 44
+    dernier = lignes[-1][3]
+    haut = y + 40
+    img = Image.new("RGBA", (1920, haut), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for genre, mo, police, yy in lignes:
+        l = d.textlength(mo, font=police)
+        extra = 90 if genre == "aime" else 0
+        x = (1920 - l - extra) / 2
+        d.text((x, yy), mo, font=police, fill=LIN)
+        if genre == "aime":
+            d.text((x + l + 24, yy + 8), "\u2764", font=coeur, fill=TERRA)
+    if APERCU:
+        img = img.resize((W, round(haut * W / 1920)), Image.LANCZOS)
+    img.save(chemin)
+    k = W / 1920
+    return img.size[1], dernier * k
+
 # ---------------------------------------------------------------- assemblage
 def main():
     os.makedirs(PLANS_DIR, exist_ok=True)
@@ -316,6 +379,9 @@ def main():
     carton = f"{TRAV}/bonus2{suf}.png"
     texte_png(carton, [([("Vous pensiez que c'était terminé ?", "Fraunces-400-italique.ttf", 84)], 500),
                        ([("Voici un petit supplément pour votre plaisir visuel", "Caveat-500.ttf", 100)], 640)])
+
+    gen = f"{TRAV}/generique2{suf}.png"
+    gen_h, gen_dernier = generique_png(gen)
 
     args = ["ffmpeg", "-nostdin", "-y", "-loglevel", "error"]
     for f in fichiers:
@@ -405,8 +471,19 @@ def main():
               f"aformat=sample_rates=48000,atrim=0:{bd:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,"
               f"afade=t=out:st={bd - 1.5:.3f}:d=1.5[ba]")
     fc.append("[v0]setsar=1[v1];[a0]aformat=sample_rates=48000:channel_layouts=stereo[a1]")
-    fc.append("[v1][a1][cv][ca][bv][ba]concat=n=3:v=1:a=1[v][a]")
-    total_film, total = total, total + CARTON + bd
+    # --- générique qui défile, sur l'intro de la musique ---
+    vit = 62 * H / 1080                          # pixels par seconde
+    y_arret = H / 2 - 60 * H / 1080 - gen_dernier  # le dernier nom s'arrête au milieu de l'écran
+    gd = (H - y_arret) / vit + 4.0
+    kg0 = kb + 1
+    args += ["-f", "lavfi", "-i", f"color=c=0x141816:s={W}x{H}:r={FPS}:d={gd:.3f}",
+             "-loop", "1", "-t", f"{gd:.3f}", "-i", gen, "-t", f"{gd:.3f}", "-i", MUSIQUE]
+    fc.append(f"[{kg0}:v][{kg0 + 1}:v]overlay=x=0:y='max({H}-t*{vit:.3f},{y_arret:.3f})':eval=frame,"
+              f"setsar=1,format=yuv420p,fade=t=in:d=1.0,fade=t=out:st={gd - 1.8:.3f}:d=1.8[gv]")
+    fc.append(f"[{kg0 + 2}:a]aformat=sample_rates=48000:channel_layouts=stereo,loudnorm=I=-16:TP=-1.5,aformat=sample_rates=48000,afade=t=in:d=1.5,"
+              f"afade=t=out:st={gd - 3.5:.3f}:d=3.5[ga]")
+    fc.append("[v1][a1][cv][ca][bv][ba][gv][ga]concat=n=4:v=1:a=1[v][a]")
+    total_film, total = total, total + CARTON + bd + gd
     with open(f"{TRAV}/filtre2.txt", "w") as fh:
         fh.write(";\n".join(fc))
     sortie = (f"{TRAV}/apercu-mariage-v2.mp4" if APERCU
