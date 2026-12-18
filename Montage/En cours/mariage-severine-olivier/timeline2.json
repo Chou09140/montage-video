@@ -1,0 +1,668 @@
+[
+ {
+  "video": "DJI_0206",
+  "src": 0.5,
+  "debut": 0.0,
+  "duree": 7.44,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "DJI_0197",
+  "src": 13.0,
+  "debut": 6.76,
+  "duree": 3.5199999999999996,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4395",
+  "src": 12.0,
+  "debut": 9.56,
+  "duree": 3.5199999999999996,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "DJI_0198",
+  "src": 9.0,
+  "debut": 12.36,
+  "duree": 3.5200000000000014,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4369",
+  "src": 0.0,
+  "debut": 15.4,
+  "duree": 1.8800000000000008,
+  "tr": "flash",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4370",
+  "src": 4.0,
+  "debut": 17.24,
+  "duree": 2.84,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4373",
+  "src": 3.0,
+  "debut": 19.52,
+  "duree": 2.960000000000001,
+  "tr": "glisse",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4373",
+  "src": 21.0,
+  "debut": 22.44,
+  "duree": 2.84,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4371",
+  "src": 7.5,
+  "debut": 25.24,
+  "duree": 2.8800000000000026,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4372",
+  "src": 19.0,
+  "debut": 28.08,
+  "duree": 2.360000000000003,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4373",
+  "src": 30.0,
+  "debut": 30.4,
+  "duree": 2.8400000000000034,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4371",
+  "src": 18.5,
+  "debut": 33.2,
+  "duree": 2.8399999999999963,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "MVI_4373",
+  "src": 46.0,
+  "debut": 35.32,
+  "duree": 3.5600000000000023,
+  "tr": "flou",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "IMG_7113",
+  "src": 1.0,
+  "debut": 38.84,
+  "duree": 2.799999999999997,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "IMG_7114",
+  "src": 10.0,
+  "debut": 41.6,
+  "duree": 2.8399999999999963,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "IMG_7115",
+  "src": 2.5,
+  "debut": 44.4,
+  "duree": 4.759999999999998,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "ouverture"
+ },
+ {
+  "video": "IMG_7116",
+  "src": 2.3,
+  "debut": 48.44,
+  "duree": 4.200000000000003,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4376",
+  "src": 0.8,
+  "debut": 51.96,
+  "duree": 7.079999999999998,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4383",
+  "src": 0.0,
+  "debut": 58.36,
+  "duree": 5.680000000000007,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4376",
+  "src": 16.25,
+  "debut": 63.36,
+  "duree": 11.159999999999997,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4376",
+  "src": 42.8,
+  "debut": 73.8,
+  "duree": 8.320000000000007,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4378",
+  "src": 22.900000000000002,
+  "debut": 81.4,
+  "duree": 6.239999999999995,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4398",
+  "src": 14.3,
+  "debut": 86.96,
+  "duree": 7.960000000000008,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4393",
+  "src": 3.3,
+  "debut": 94.2,
+  "duree": 3.9200000000000017,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4378",
+  "src": 75.42391304347827,
+  "debut": 97.44,
+  "duree": 4.8799999999999955,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "DJI_0202",
+  "src": 12.3,
+  "debut": 101.64,
+  "duree": 3.0400000000000063,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4378",
+  "src": 86.58999999999999,
+  "debut": 103.96,
+  "duree": 3.760000000000005,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "IMG_7119",
+  "src": 10.3,
+  "debut": 107.04,
+  "duree": 3.039999999999992,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "IMG_7118",
+  "src": 59.3,
+  "debut": 109.36,
+  "duree": 3.0799999999999983,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4378",
+  "src": 94.34499999999997,
+  "debut": 111.72,
+  "duree": 4.560000000000002,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4379",
+  "src": 23.400000000000002,
+  "debut": 115.6,
+  "duree": 3.680000000000007,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "IMG_7118",
+  "src": 10.3,
+  "debut": 118.56,
+  "duree": 3.519999999999996,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4379",
+  "src": 49.65,
+  "debut": 121.4,
+  "duree": 7.439999999999998,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4380",
+  "src": 6.3,
+  "debut": 128.12,
+  "duree": 6.199999999999989,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "OSMO_170657",
+  "src": 6.3,
+  "debut": 133.64,
+  "duree": 6.0400000000000205,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "voeux"
+ },
+ {
+  "video": "MVI_4386",
+  "src": 9.0,
+  "debut": 139.2,
+  "duree": 3.7600000000000193,
+  "tr": "flash",
+  "opt": "amb:0.35",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4387",
+  "src": 3.0,
+  "debut": 142.92,
+  "duree": 2.3600000000000136,
+  "tr": "coupe",
+  "opt": "amb:0.3",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4385",
+  "src": 7.8,
+  "debut": 145.24,
+  "duree": 2.3999999999999773,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "DJI_0199",
+  "src": 30.0,
+  "debut": 147.12,
+  "duree": 3.319999999999993,
+  "tr": "zoom",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4389",
+  "src": 3.0,
+  "debut": 150.4,
+  "duree": 2.4000000000000057,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4398",
+  "src": 28.0,
+  "debut": 152.76,
+  "duree": 2.8799999999999955,
+  "tr": "coupe",
+  "opt": "amb:0.25",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4395",
+  "src": 1.5,
+  "debut": 155.08,
+  "duree": 2.8799999999999955,
+  "tr": "glisse",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4399",
+  "src": 2.0,
+  "debut": 157.92,
+  "duree": 2.4000000000000057,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4400",
+  "src": 14.0,
+  "debut": 160.28,
+  "duree": 2.8400000000000034,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4400",
+  "src": 24.5,
+  "debut": 163.08,
+  "duree": 2.839999999999975,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "DJI_0201",
+  "src": 5.0,
+  "debut": 165.36,
+  "duree": 2.9199999999999875,
+  "tr": "glisse_d",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4401",
+  "src": 7.0,
+  "debut": 167.56,
+  "duree": 2.1200000000000045,
+  "tr": "flou",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "IMG_7133",
+  "src": 5.0,
+  "debut": 169.64,
+  "duree": 1.8800000000000239,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4405",
+  "src": 4.0,
+  "debut": 171.04,
+  "duree": 2.3600000000000136,
+  "tr": "flash",
+  "opt": "amb:0.3",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4405",
+  "src": 12.0,
+  "debut": 173.36,
+  "duree": 2.3999999999999773,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4405",
+  "src": 20.0,
+  "debut": 175.72,
+  "duree": 2.4000000000000057,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4405",
+  "src": 80.0,
+  "debut": 178.08,
+  "duree": 2.3999999999999773,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4410",
+  "src": 27.0,
+  "debut": 179.92,
+  "duree": 2.4000000000000057,
+  "tr": "glisse",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "IMG_7130",
+  "src": 36.0,
+  "debut": 182.28,
+  "duree": 2.4000000000000057,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "IMG_7132",
+  "src": 12.0,
+  "debut": 184.64,
+  "duree": 1.8800000000000239,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4406",
+  "src": 15.0,
+  "debut": 186.48,
+  "duree": 2.4000000000000057,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4414",
+  "src": 22.0,
+  "debut": 188.4,
+  "duree": 2.8400000000000034,
+  "tr": "zoom",
+  "opt": "amb:0.25",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4417",
+  "src": 0.5,
+  "debut": 191.2,
+  "duree": 2.4000000000000057,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4407",
+  "src": 2.0,
+  "debut": 193.56,
+  "duree": 1.8799999999999955,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "fete"
+ },
+ {
+  "video": "MVI_4407",
+  "src": 3.86,
+  "debut": 195.4,
+  "duree": 3.039999999999992,
+  "tr": "coupe",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4413",
+  "src": 93.8,
+  "debut": 197.76,
+  "duree": 6.0,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4413",
+  "src": 43.3,
+  "debut": 203.08,
+  "duree": 4.759999999999991,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4413",
+  "src": 105.3,
+  "debut": 207.16,
+  "duree": 5.280000000000001,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4413",
+  "src": 127.25,
+  "debut": 211.76,
+  "duree": 4.920000000000016,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4413",
+  "src": 113.3,
+  "debut": 216.0,
+  "duree": 4.439999999999998,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4413",
+  "src": 155.25,
+  "debut": 219.76,
+  "duree": 2.5200000000000102,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4413",
+  "src": 162.3,
+  "debut": 221.6,
+  "duree": 5.280000000000001,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "maxime"
+ },
+ {
+  "video": "MVI_4420",
+  "src": 19.0,
+  "debut": 226.4,
+  "duree": 3.799999999999983,
+  "tr": "flash",
+  "opt": "",
+  "bloc": "fin"
+ },
+ {
+  "video": "MVI_4421",
+  "src": 26.0,
+  "debut": 229.52,
+  "duree": 3.4799999999999898,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "fin"
+ },
+ {
+  "video": "MVI_4420",
+  "src": 50.0,
+  "debut": 232.32,
+  "duree": 3.480000000000018,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "fin"
+ },
+ {
+  "video": "MVI_4419",
+  "src": 2.0,
+  "debut": 235.08,
+  "duree": 2.5999999999999943,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "fin"
+ },
+ {
+  "video": "MVI_4421",
+  "src": 34.0,
+  "debut": 236.96,
+  "duree": 3.519999999999982,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "fin"
+ },
+ {
+  "video": "MVI_4421",
+  "src": 42.0,
+  "debut": 239.8,
+  "duree": 3.4799999999999898,
+  "tr": "fondu",
+  "opt": "",
+  "bloc": "fin"
+ },
+ {
+  "video": "DJI_0204",
+  "src": 55.0,
+  "debut": 242.08,
+  "duree": 12.799999999999983,
+  "tr": "fondu_long",
+  "opt": "",
+  "bloc": "fin"
+ }
+]
