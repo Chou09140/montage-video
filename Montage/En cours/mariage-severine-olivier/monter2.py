@@ -109,7 +109,7 @@ BLOCS = [
          voix=[[("MVI_4413", 94.5, 108.0, ["S", ("MVI_4413", 44.0), ("MVI_4413", 106.0)]),
                 ("MVI_4413", 127.95, 135.45, ["S", ("MVI_4413", 114.0)]),
                 ("MVI_4413", 155.95, 157.5, ["S"])]]),
-    dict(nom="fin", musique=[(M_FIN, FIN_MUS)], caler=True, plans=[
+    dict(nom="fin", musique=[(M_FIN, FIN_MUS - 8.0)], caler=True, plans=[
         ("MVI_4420", 19.0, 3.7, "flash"), ("MVI_4421", 26.0, 3.7, "fondu"),
         ("MVI_4420", 50.0, 3.7, "fondu"), ("MVI_4419", 2.0, 2.8, "fondu"), ("MVI_4421", 34.0, 3.7, "fondu"), ("MVI_4421", 42.0, 3.5, "fondu"),
         ("DJI_0204", 55.0, 0, "fondu_long"),
