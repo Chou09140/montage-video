@@ -98,7 +98,7 @@ BLOCS = [
         ("MVI_4405", 4.0, 2.3, "flash", "amb:0.3"), ("MVI_4405", 12.0, 2.3, "coupe"),
         ("MVI_4405", 20.0, 2.3, "coupe"), ("MVI_4405", 80.0, 2.3, "coupe"),
         ("MVI_4410", 27.0, 2.3, "glisse"), ("IMG_7130", 36.0, 2.3, "coupe"),
-        ("MVI_4405", 44.0, 1.9, "coupe"), ("MVI_4406", 15.0, 2.3, "coupe"),
+        ("IMG_7132", 12.0, 1.9, "coupe"), ("MVI_4406", 15.0, 2.3, "coupe"),
         ("MVI_4414", 22.0, 2.8, "zoom", "amb:0.25"), ("MVI_4417", 0.5, 2.3, "coupe"), ("MVI_4407", 2.0, 0, "coupe"),
     ]),
     dict(nom="maxime", boucle=(M_CALME, M_FETE), avance=3.0, fin_silence=5.0,
