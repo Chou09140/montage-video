@@ -40,7 +40,6 @@ installer l'app Claude. Les outils s'installent tout seuls au début de chaque s
 - `.studio/` la mécanique (progression, aperçus, moteur d'origine du kit, installé dans `~/studio-outils/moteur`)
 
 
-<!-- kit-carrousel -->
 ## Widget « Aperçu du feed » (Notion, 21/12/2026)
 Sa grille Instagram de 3 colonnes dans les portails clients Notion : un Worker Cloudflare à elle
 (`https://apercu-feed.marichoux15.workers.dev/?db=<id de la base calendrier du client>`), code dans
@@ -51,6 +50,7 @@ Pour un nouveau client : elle coche son portail dans l'onglet « Accès » de la
 « Visuel du feed : » de sa page Calendrier éditorial par un embed avec l'id de SA base calendrier (dans le template :
 `2426f84ad78681b18de6eaadfd1e7e3e`).
 
+<!-- kit-carrousel -->
 ## Kit Carrousel : mes carrousels et mes sets de stories Instagram
 **Au début de chaque conversation, charge aussi le skill `studio-carrousel` et suis-le** (s'il n'apparaît pas dans
 tes skills, lis `.claude/skills/studio-carrousel/SKILL.md`) : il dit où on en est et quoi faire.
