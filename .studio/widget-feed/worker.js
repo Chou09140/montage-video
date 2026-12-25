@@ -8,6 +8,8 @@ const REGLAGES = {
   date: "Date de Publication",      // pour ranger du plus récent au plus ancien
   type: "Type de contenus",         // pour enlever les stories
   typesExclus: ["Instagram Stories", "Facebook Stories", "TikTok Stories"],
+  masquerPassees: true,             // une publication disparaît le lendemain de sa date
+  fuseau: "Europe/Paris",
   casesMinimum: 9,                  // 3 lignes de 3, même vides
   maxPublications: 60,
 };
@@ -34,6 +36,7 @@ async function lirePhotos(db, token) {
     and: [
       { property: REGLAGES.photo, files: { is_not_empty: true } },
       ...REGLAGES.typesExclus.map((t) => ({ property: REGLAGES.type, multi_select: { does_not_contain: t } })),
+      ...(REGLAGES.masquerPassees ? [{ property: REGLAGES.date, date: { on_or_after: aujourdhui() } }] : []),
     ],
   };
   const photos = [];
@@ -64,6 +67,11 @@ async function lirePhotos(db, token) {
     curseur = data.has_more ? data.next_cursor : null;
   } while (curseur && photos.length < REGLAGES.maxPublications);
   return photos.slice(0, REGLAGES.maxPublications);
+}
+
+function aujourdhui() {
+  // la date du jour en France, au format 2026-12-25
+  return new Intl.DateTimeFormat("en-CA", { timeZone: REGLAGES.fuseau }).format(new Date());
 }
 
 function echapper(s) {
