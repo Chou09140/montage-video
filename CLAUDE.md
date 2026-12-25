@@ -45,7 +45,8 @@ Sa grille Instagram de 3 colonnes dans les portails clients Notion : un Worker C
 (`https://apercu-feed.marichoux15.workers.dev/?db=<id de la base calendrier du client>`), code dans
 `.studio/widget-feed/worker.js` (elle le colle elle-même dans l'éditeur Cloudflare ; clé Notion en secret `NOTION_TOKEN`,
 connexion Notion « Aperçu du feed », lecture seule). Il lit la case « Photo du feed » (photo de couverture du Reel ou
-slide 1 du carrousel), trie par « Date de Publication », enlève les stories, montre toujours au moins 9 cases.
+slide 1 du carrousel), trie par « Date de Publication », enlève les stories et les publications passées (dès le
+lendemain de leur date, son choix du 25/12/2026), montre toujours au moins 9 cases.
 Pour un nouveau client : elle coche son portail dans l'onglet « Accès » de la connexion, puis on remplace la grille sous
 « Visuel du feed : » de sa page Calendrier éditorial par un embed avec l'id de SA base calendrier (dans le template :
 `2426f84ad78681b18de6eaadfd1e7e3e`).
